@@ -64,6 +64,7 @@ from refrain.history import HistoryEntry, HistorySnapshot
 from refrain.paths import assets_dir
 from refrain.ui import clock, icons
 from refrain.ui.cursors import apply_interactive_cursors
+from refrain.ui.dialog_default import only_dialog_buttons_take_enter
 from refrain.ui.external_link import confirm_and_open
 from refrain.ui.restyle import repolish
 from refrain.ui.tooltips import keep_on_window, show_on_window
@@ -807,6 +808,8 @@ class HistoryWindow(QDialog):
 
         # bottom bar
         close_btn = QPushButton(self.tr("Close"))
+        # The helper below takes autoDefault off, so name the Enter button.
+        close_btn.setDefault(True)
         close_btn.clicked.connect(self.hide)
         bottom = QHBoxLayout()
         bottom.addStretch(1)
@@ -821,6 +824,7 @@ class HistoryWindow(QDialog):
         self._apply_muted_colors()
         self._rebuild()
         apply_interactive_cursors(self)
+        only_dialog_buttons_take_enter(self)
 
     # public
 

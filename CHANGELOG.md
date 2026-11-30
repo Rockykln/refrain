@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Versions that no longer work were taken down; [docs/releases.md](docs/releases.md)
 lists every version and why.
 
+## [Unreleased]
+
+### Fixed
+
+- **Enter in Settings saves again instead of opening a web page.** In a
+  dialog, Qt lets any button answer Enter, and *Open Discord Developer
+  Portal* had taken that from OK — on every tab, even the ones that
+  button is not on. Desktops that fill the default button with the
+  accent colour, GNOME among them, also drew it as though it were
+  permanently pressed. Present since 0.2.1.
+- **Enter no longer reopens the Last.fm approval page** while Refrain
+  waits for it, and in the live log it closes the window rather than
+  copying the whole log to the clipboard.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

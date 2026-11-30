@@ -43,6 +43,7 @@ from refrain.cover_art import USER_AGENT
 from refrain.discord_app import looks_like_application_id
 from refrain.paths import assets_dir
 from refrain.ui.cursors import apply_interactive_cursors
+from refrain.ui.dialog_default import only_dialog_buttons_take_enter
 from refrain.ui.restyle import repolish
 
 log = logging.getLogger(__name__)
@@ -333,6 +334,7 @@ class WelcomeDialog(QDialog):
         # Every clickable child gets the pointing hand, in one place —
         # see refrain.ui.cursors.
         apply_interactive_cursors(self)
+        only_dialog_buttons_take_enter(self)
 
     def start_diagnostics(self) -> None:
         """Kick off Discord + iTunes probes on a background thread."""

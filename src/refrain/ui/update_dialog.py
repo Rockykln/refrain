@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 from refrain import __version__
 from refrain.paths import assets_dir
 from refrain.ui.cursors import apply_interactive_cursors
+from refrain.ui.dialog_default import only_dialog_buttons_take_enter
 from refrain.updater import (
     ReleaseInfo,
     UpdateResult,
@@ -145,6 +146,7 @@ class UpdateDialog(QDialog):
         # Every clickable child gets the pointing hand, in one place —
         # see refrain.ui.cursors.
         apply_interactive_cursors(self)
+        only_dialog_buttons_take_enter(self)
 
     # helpers
 

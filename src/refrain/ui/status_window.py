@@ -54,6 +54,7 @@ from refrain.service_status import DiscordStatus, LastfmStatus, StatusSnapshot
 from refrain.sources.base import PlaybackStatus, TrackInfo
 from refrain.ui import clock, icons
 from refrain.ui.cursors import apply_interactive_cursors
+from refrain.ui.dialog_default import only_dialog_buttons_take_enter
 from refrain.ui.external_link import confirm_and_open
 from refrain.ui.history_window import (
     _ElidedLabel,
@@ -649,9 +650,7 @@ class StatusWindow(QDialog):
         version_row.addWidget(self.github_btn)
         layout.addLayout(version_row)
 
-        # Enter must not fire whichever action happens to be first.
-        for push in self.findChildren(QPushButton):
-            push.setAutoDefault(False)
+        only_dialog_buttons_take_enter(self)
         # Nor should the first button open with a focus frame, as if chosen:
         # the window holds the focus until Tab moves it.
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)

@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 from refrain import dev_metrics
 from refrain.paths import assets_dir
 from refrain.ui.cursors import apply_interactive_cursors
+from refrain.ui.dialog_default import only_dialog_buttons_take_enter
 
 _MAX_LINES = 5000
 # (on a light background, on a dark one)
@@ -299,6 +300,7 @@ class DeveloperPanel(QWidget):
         copy_btn = QPushButton(self.tr("Copy"))
         copy_btn.clicked.connect(lambda: QGuiApplication.clipboard().setText(text))
         close_btn = QPushButton(self.tr("Close"))
+        close_btn.setDefault(True)
         close_btn.clicked.connect(box.accept)
         row = QHBoxLayout()
         row.addStretch(1)
@@ -309,6 +311,7 @@ class DeveloperPanel(QWidget):
         layout.addWidget(view, 1)
         layout.addLayout(row)
         apply_interactive_cursors(box)
+        only_dialog_buttons_take_enter(box)
         box.exec()
         box.deleteLater()
 
@@ -390,6 +393,7 @@ class LogWindow(QDialog):
 
         close_btn = QPushButton(self.tr("Close"))
         close_btn.setObjectName("close")
+        close_btn.setDefault(True)
         close_btn.clicked.connect(self.hide)
         bar.addWidget(close_btn)
 
@@ -427,6 +431,7 @@ class LogWindow(QDialog):
         # Every clickable child gets the pointing hand, in one place —
         # see refrain.ui.cursors.
         apply_interactive_cursors(self)
+        only_dialog_buttons_take_enter(self)
 
     def set_log_level(self, level: int) -> None:
         """Start at the level Refrain itself logs at, as set under Advanced."""

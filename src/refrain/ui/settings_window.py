@@ -72,6 +72,7 @@ from refrain.scrobble import (
 )
 from refrain.sources.bluetooth import BluetoothSource
 from refrain.ui.cursors import apply_interactive_cursors
+from refrain.ui.dialog_default import only_dialog_buttons_take_enter
 from refrain.ui.external_link import confirm_and_open
 from refrain.ui.restyle import repolish
 from refrain.ui.update_dialog import _open_https_link
@@ -501,6 +502,8 @@ class LastfmApprovalDialog(QDialog):
         buttons.addWidget(again)
         buttons.addWidget(cancel)
         layout.addLayout(buttons)
+        # Enter would otherwise reach "Open the page again".
+        only_dialog_buttons_take_enter(self)
         self._poll_timer = QTimer(self)
         self._poll_timer.timeout.connect(self._poll)
         self._poll_timer.start(poll_ms)
@@ -704,6 +707,7 @@ class SettingsWindow(QDialog):
         # Every clickable child gets the pointing hand, in one place —
         # see refrain.ui.cursors.
         apply_interactive_cursors(self)
+        only_dialog_buttons_take_enter(self)
 
     # General tab
 
