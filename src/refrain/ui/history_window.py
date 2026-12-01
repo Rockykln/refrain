@@ -61,7 +61,7 @@ from PySide6.QtWidgets import (
 
 from refrain.cover_art import image_path_for_url
 from refrain.history import HistoryEntry, HistorySnapshot
-from refrain.paths import assets_dir
+from refrain.paths import app_icon, assets_dir
 from refrain.ui import clock, icons
 from refrain.ui.cursors import apply_interactive_cursors
 from refrain.ui.dialog_default import only_dialog_buttons_take_enter
@@ -346,7 +346,7 @@ def _placeholder_cover(palette: QPalette, dpr: float) -> QPixmap:
     )
     icon = icons.themed_icon("audio-x-generic")
     if icon.isNull():
-        icon = QIcon(str(assets_dir() / "icons" / "refrain.svg"))
+        icon = QIcon(str(app_icon(round(px * 0.5))))
     glyph = round(px * 0.5)
     p.setOpacity(0.55)
     icon.paint(p, (px - glyph) // 2, (px - glyph) // 2, glyph, glyph)

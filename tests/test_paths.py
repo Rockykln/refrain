@@ -88,3 +88,14 @@ def test_covers_in_flight_fall_back_to_the_system_temp_dir(monkeypatch, tmp_path
     # A relative value is no more valid here than anywhere else.
     monkeypatch.setenv("XDG_RUNTIME_DIR", "relative/runtime")
     assert p.cover_temp_base() == Path(tempfile.gettempdir())
+
+
+def test_the_small_icon_is_used_where_the_icon_is_drawn_small():
+    """Below 64 px the grooves and the thin stroke turn to mush."""
+    from refrain.paths import app_icon
+
+    assert app_icon(256).name == "refrain.svg"
+    assert app_icon(64).name == "refrain.svg"
+    assert app_icon(48).name == "refrain-small.svg"
+    assert app_icon(16).name == "refrain-small.svg"
+    assert app_icon().exists() and app_icon(16).exists()

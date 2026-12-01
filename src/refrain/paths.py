@@ -115,6 +115,13 @@ def assets_dir() -> Path:
     return Path(__file__).parent / "assets"
 
 
+def app_icon(px: int = 256) -> Path:
+    """The app icon. Below 64 px the one drawn with a heavier stroke and
+    without the record grooves, which only turn to mush that small."""
+    name = "refrain.svg" if px >= 64 else "refrain-small.svg"
+    return assets_dir() / "icons" / name
+
+
 def cover_temp_base() -> Path:
     """$XDG_RUNTIME_DIR (private, gone at logout), else the system default."""
     runtime = os.environ.get("XDG_RUNTIME_DIR", "")

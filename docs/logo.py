@@ -1,0 +1,128 @@
+"""Draw the Refrain app icon.
+
+refrain.svg        full icon: white monoline R on an orange squircle with
+                   faint record grooves; for 64 px and up
+refrain-small.svg  same R with a heavier stroke and no grooves; below 64 px
+
+The output is deterministic: running this again gives byte-identical files.
+
+python docs/logo.py src/refrain/assets/icons
+"""
+
+import math
+import os
+import sys
+
+
+def squircle(cx, cy, a, n=4.6, steps=720):
+    pts = []
+    for i in range(steps):
+        t = 2 * math.pi * i / steps
+        c, s = math.cos(t), math.sin(t)
+        x = cx + a * math.copysign(abs(c) ** (2 / n), c)
+        y = cy + a * math.copysign(abs(s) ** (2 / n), s)
+        pts.append(f"{x:.2f},{y:.2f}")
+    return "M" + " L".join(pts) + " Z"
+
+
+def r_paths(x0, top, h, bowl_w):
+    """Monoline R: stem, round bowl over the top half, straight leg."""
+    mid = top + h / 2
+    rad = (mid - top) / 2
+    bx = x0 + bowl_w - rad
+    stem = f"M{x0:.1f},{top:.1f} L{x0:.1f},{top + h:.1f}"
+    bowl = f"M{x0:.1f},{top:.1f} H{bx:.1f} A{rad:.1f},{rad:.1f} 0 0 1 {bx:.1f},{mid:.1f} H{x0:.1f}"
+    leg = f"M{x0 + bowl_w * 0.52:.1f},{mid:.1f} L{x0 + bowl_w * 0.98:.1f},{top + h:.1f}"
+    return stem, bowl, leg
+
+
+def shadow_filter(fid, color, opacity, blur, dy, pad):
+    # Flood + composite rather than feComponentTransfer: Qt's SVG renderer
+    # draws this chain the same way librsvg and browsers do.
+    return (
+        f'<filter id="{fid}" x="-{pad}%" y="-{pad}%" width="{100 + 2 * pad}%" height="{100 + 2 * pad + 5}%">'
+        f'<feFlood flood-color="{color}" flood-opacity="{opacity}" result="c"/>'
+        '<feComposite in="c" in2="SourceAlpha" operator="in" result="s"/>'
+        f'<feGaussianBlur in="s" stdDeviation="{blur:.1f}" result="b"/>'
+        f'<feOffset in="b" dy="{dy:.1f}" result="o"/>'
+        '<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    )
+
+
+def grooves(size, c, out):
+    """Record grooves around a centre just off the lower right corner, so only
+    long arcs cross the icon; a mask lifts them along one diagonal band."""
+    gx, gy = c + size * 0.50, c + size * 0.52
+    step, sw = size * 0.018, size * 0.0038
+    rings = []
+    r, i = size * 0.10, 0
+    while r < size * 1.6:
+        op = 0.15 if i % 3 == 0 else 0.09
+        rings.append(
+            f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="{r:.1f}" fill="none" '
+            f'stroke="#FFFFFF" stroke-opacity="{op}" stroke-width="{sw:.1f}"/>'
+        )
+        r += step
+        i += 1
+    ang = math.atan2(c - gy, c - gx)
+    px, py = -math.sin(ang), math.cos(ang)
+    span = size * 0.62
+    out.append(
+        f'<defs><linearGradient id="sheengrad" gradientUnits="userSpaceOnUse" '
+        f'x1="{c - px * span:.1f}" y1="{c - py * span:.1f}" x2="{c + px * span:.1f}" y2="{c + py * span:.1f}">'
+        '<stop offset="0" stop-color="#2a2a2a"/><stop offset="0.5" stop-color="#FFFFFF"/>'
+        '<stop offset="1" stop-color="#2a2a2a"/></linearGradient>'
+        f'<mask id="sheen" maskUnits="userSpaceOnUse" x="0" y="0" width="{size}" height="{size}">'
+        f'<rect width="{size}" height="{size}" fill="url(#sheengrad)"/></mask></defs>'
+    )
+    out.append('<g clip-path="url(#clip)"><g mask="url(#sheen)">' + "".join(rings) + "</g></g>")
+
+
+def icon(size=1024, stroke=88, with_grooves=True):
+    margin = size * 0.055  # room for the drop shadow
+    a = (size - 2 * margin) / 2
+    c = size / 2
+    sq = squircle(c, c - size * 0.004, a)
+    s = stroke * size / 1024
+    h = size * 0.44
+    bowl_w = size * 0.30
+    top = c - h / 2
+    x0 = c - (s + bowl_w) / 2 + s * 0.5
+    paths = r_paths(x0, top, h, bowl_w)
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">',
+        "<defs>",
+        '<linearGradient id="bg" x1="0.15" y1="0.05" x2="0.85" y2="0.95">'
+        '<stop offset="0" stop-color="#FFB340"/><stop offset="0.55" stop-color="#FF7A1F"/>'
+        '<stop offset="1" stop-color="#EE4A0E"/></linearGradient>',
+        '<radialGradient id="shine" cx="0.28" cy="0.18" r="0.75">'
+        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>'
+        '<stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>',
+        '<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0.55" stop-color="#7A1E00" stop-opacity="0"/>'
+        '<stop offset="1" stop-color="#7A1E00" stop-opacity="0.14"/></linearGradient>',
+        f'<clipPath id="clip"><path d="{sq}"/></clipPath>',
+        shadow_filter("drop", "#000000", 0.26, size * 0.016, size * 0.012, 10),
+        shadow_filter("glyphshadow", "#8A2300", 0.30, size * 0.012, size * 0.010, 20),
+        "</defs>",
+        f'<g filter="url(#drop)"><path d="{sq}" fill="url(#bg)"/><path d="{sq}" fill="url(#shine)"/>'
+        f'<path d="{sq}" fill="url(#shade)"/></g>',
+    ]
+    if with_grooves:
+        grooves(size, c, out)
+    out.append(
+        f'<g filter="url(#glyphshadow)"><path d="{" ".join(paths)}" fill="none" stroke="#FFFFFF" '
+        f'stroke-width="{s:.1f}" stroke-linecap="round" stroke-linejoin="round"/></g>'
+    )
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+if __name__ == "__main__":
+    dest = sys.argv[1] if len(sys.argv) > 1 else "."
+    os.makedirs(dest, exist_ok=True)
+    with open(os.path.join(dest, "refrain.svg"), "w") as f:
+        f.write(icon(1024, stroke=88, with_grooves=True))
+    with open(os.path.join(dest, "refrain-small.svg"), "w") as f:
+        f.write(icon(1024, stroke=128, with_grooves=False))

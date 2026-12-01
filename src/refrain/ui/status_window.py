@@ -49,7 +49,7 @@ from refrain import __version__, dev_metrics
 from refrain.browser import names_its_page
 from refrain.cover_art import display_title, image_path_for_url
 from refrain.history import PAUSE_SHOWN_AFTER_S, HistoryEntry, HistorySnapshot
-from refrain.paths import assets_dir, state_dir, write_private
+from refrain.paths import app_icon, assets_dir, state_dir, write_private
 from refrain.service_status import DiscordStatus, LastfmStatus, StatusSnapshot
 from refrain.sources.base import PlaybackStatus, TrackInfo
 from refrain.ui import clock, icons
@@ -152,7 +152,7 @@ def _placeholder(px: int, dpr: float) -> QPixmap:
     out.fill(Qt.GlobalColor.transparent)
     p = QPainter(out)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    icon = QIcon(str(assets_dir() / "icons" / "refrain.svg"))
+    icon = QIcon(str(app_icon(px)))
     glyph = round(size * 0.8)
     icon.paint(p, (size - glyph) // 2, (size - glyph) // 2, glyph, glyph)
     p.end()
