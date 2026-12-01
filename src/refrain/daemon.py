@@ -23,7 +23,7 @@ from refrain.cover_fetcher import CoverFetcher
 from refrain.discord_app import application_icon_url
 from refrain.discord_rpc import DiscordRPC, RPCState
 from refrain.history import HistorySnapshot, PlayHistory
-from refrain.paths import assets_dir, desktop_entry
+from refrain.paths import assets_dir
 from refrain.scrobble import Scrobbler, mmss
 from refrain.service_status import discord_status, lastfm_status
 from refrain.song_lengths import LearnedLengths
@@ -346,10 +346,6 @@ def build_notify_argv(
     capture.
     """
     argv = [notify_bin, "-a", "Refrain", "-i", image_path or "refrain"]
-    # Without this GNOME has no app to go with the notification and puts
-    # the cover in the header, where its own stylesheet then paints it
-    # in one colour. Plasma is unaffected.
-    argv.extend(["--hint", f"string:desktop-entry:{desktop_entry()}"])
     if image_path:
         # file:// URI form works more reliably across compositors than
         # a bare path — older libnotify versions rejected schemeless
@@ -387,9 +383,11 @@ def notify_over_dbus(
         # dbus-glib connection corrupt the heap — see MPRISServer.
         bus = dbus.SessionBus(private=True, mainloop=dbus.mainloop.NULL_MAIN_LOOP)
         server = bus.get_object("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
-        hints: dict[str, str] = {"desktop-entry": desktop_entry()}
-        if image_path:
-            hints["image-path"] = f"file://{image_path}"
+        # No desktop-entry hint: GNOME ties a notification that names an
+        # application to the sender's bus name, and closes it the moment
+        # that name goes away — which is at once, for a connection this
+        # call opens and closes, and for notify-send.
+        hints = {"image-path": f"file://{image_path}"} if image_path else {}
         new_id = dbus.Interface(server, "org.freedesktop.Notifications").Notify(
             "Refrain",
             dbus.UInt32(replace_id or 0),

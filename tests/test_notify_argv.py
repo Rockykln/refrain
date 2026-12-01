@@ -33,10 +33,10 @@ def test_argv_without_image_uses_themed_name_and_no_cover_hint():
     assert argv[-2:] == ["Song", ""]
 
 
-def test_argv_names_the_desktop_entry():
-    """Without it GNOME finds no application and puts the cover in the header."""
+def test_argv_leaves_the_desktop_entry_out():
+    """GNOME closes a notification that names an app as soon as the sender goes."""
     argv = build_notify_argv("notify-send", "/c.jpg", "Song", "")
-    assert "string:desktop-entry:refrain" in argv
+    assert not [h for h in argv if h.startswith("string:desktop-entry:")]
 
 
 def test_argv_replace_id_and_print_id():
@@ -118,7 +118,7 @@ def test_without_notify_send_the_service_is_asked_directly(monkeypatch):
     assert int(replaces) == 4
     assert icon == "/tmp/cover.jpg"
     assert summary == "Song" and body == "Artist — Album"
-    assert hints == {"desktop-entry": "refrain", "image-path": "file:///tmp/cover.jpg"}
+    assert hints == {"image-path": "file:///tmp/cover.jpg"}
     assert actions == [] and timeout == -1
 
 
@@ -127,7 +127,7 @@ def test_without_a_cover_the_themed_name_is_used(monkeypatch):
     monkeypatch.setitem(sys.modules, "dbus", _FakeDbus(calls))
     notify_over_dbus(None, "Song", "")
     assert calls[0][2] == "refrain"
-    assert calls[0][6] == {"desktop-entry": "refrain"}
+    assert calls[0][6] == {}
 
 
 def test_a_service_that_is_not_there_is_not_an_error(monkeypatch):
