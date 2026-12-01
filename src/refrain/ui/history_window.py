@@ -936,6 +936,13 @@ class HistoryWindow(QDialog):
             self._clear_rows()
             self._apply_muted_colors()
             self._rebuild()
+        elif event.type() in (
+            event.Type.DevicePixelRatioChange,
+            event.Type.ScreenChangeInternal,
+        ):
+            # A screen that scales differently needs the covers decoded again.
+            self._clear_rows()
+            self._rebuild()
 
     # building
 
@@ -1014,7 +1021,7 @@ class HistoryWindow(QDialog):
         now_entry = snap.entries[0] if snap.now_playing else None
         words = _fold(query).split()
         meta_width = self._meta_width(snap)
-        dpr = self.devicePixelRatioF()
+        dpr = self._cover_dpr()
         today = QDate.currentDate()
         spare: dict[tuple, list[QWidget]] = {}
         for widget, key in zip(self._shown_widgets, self._shown_keys, strict=True):
@@ -1181,8 +1188,18 @@ class HistoryWindow(QDialog):
             self._covers[key] = _placeholder_cover(self.palette(), dpr)
         return self._covers[key]
 
+    def _cover_dpr(self) -> float:
+        """The ratio to decode for.
+
+        Not `devicePixelRatioF`: the first rebuild runs out of `showEvent`,
+        before the compositor has mapped the window, and that reports 1.0
+        whatever the screen does — every cover in the list stays soft.
+        """
+        screen = self.screen()
+        return screen.devicePixelRatio() if screen is not None else self.devicePixelRatioF()
+
     def _forget_old_covers(self) -> None:
-        dpr = self.devicePixelRatioF()
+        dpr = self._cover_dpr()
         keep = {(e.cover_url, dpr) for e in self._snapshot.entries}
         keep.add(("", dpr))
         self._covers = {k: v for k, v in self._covers.items() if k in keep}

@@ -621,3 +621,18 @@ def test_a_rebuilt_list_leaves_an_open_tooltip_alone(win):
         QToolTip.hideText()
         tip.deleteLater()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+def test_the_covers_are_decoded_for_the_screen_not_for_a_window_still_hidden(win, monkeypatch):
+    """The first rebuild runs before the compositor has mapped the window."""
+    monkeypatch.setattr(type(win), "devicePixelRatioF", lambda _self: 1.0)
+    assert win._cover_dpr() == win.screen().devicePixelRatio()
+
+
+def test_a_screen_that_scales_differently_rebuilds_the_list(win, monkeypatch):
+    win.set_snapshot(HistorySnapshot(entries=_scrobbled(2)))
+    seen = []
+    monkeypatch.setattr(type(win), "_rebuild", lambda self: seen.append(self._cover_dpr()))
+    monkeypatch.setattr(type(win), "_cover_dpr", lambda _self: 2.0)
+    win.changeEvent(QEvent(QEvent.Type.DevicePixelRatioChange))
+    assert seen == [2.0]

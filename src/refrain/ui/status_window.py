@@ -764,7 +764,7 @@ class StatusWindow(QDialog):
         for label in (self.artist, self.source, self.hint):
             _set_color(label, muted)
         track = self._track
-        dpr = self.devicePixelRatioF()
+        dpr = self._cover_dpr()
         if not track.has_track:
             self.title.setText(self.tr("Nothing playing"))
             self.artist.setText("")
@@ -839,10 +839,20 @@ class StatusWindow(QDialog):
             return False
         return True
 
+    def _cover_dpr(self) -> float:
+        """The ratio to decode for.
+
+        Not `devicePixelRatioF`: a window the compositor has not mapped
+        yet reports 1.0 whatever its screen does, and a cover decoded at
+        1.0 stays soft on a scaled screen. The screen knows from the start.
+        """
+        screen = self.screen()
+        return screen.devicePixelRatio() if screen is not None else self.devicePixelRatioF()
+
     def set_cover(self, url: str, local_path: str = "") -> None:
         self._cover_source = url
         self._cover_file = local_path
-        self._show_cover(self.devicePixelRatioF())
+        self._show_cover(self._cover_dpr())
 
     def _refresh_controls(self) -> None:
         playing = self._track.status == PlaybackStatus.PLAYING
@@ -1117,3 +1127,10 @@ class StatusWindow(QDialog):
         if event.type() == event.Type.PaletteChange:
             self._cover_url = ""
             self._refresh()
+        elif event.type() in (
+            event.Type.DevicePixelRatioChange,
+            event.Type.ScreenChangeInternal,
+        ):
+            # A screen that scales differently needs the cover decoded again.
+            self._cover_url = ""
+            self._show_cover(self._cover_dpr())

@@ -424,6 +424,29 @@ def test_a_cover_pushed_in_live_shows_up_even_without_a_history_entry(window):
     assert window._cover_url == COVER
 
 
+def test_the_cover_is_decoded_for_the_screen_not_for_a_window_still_hidden(window, monkeypatch):
+    """Before the compositor maps it, a window reports 1.0 whatever its screen does."""
+    monkeypatch.setattr(type(window), "devicePixelRatioF", lambda _self: 1.0)
+    assert window._cover_dpr() == window.screen().devicePixelRatio()
+
+
+def test_a_screen_that_scales_differently_has_the_cover_decoded_again(window, monkeypatch):
+    path = image_path_for_url(COVER)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image = QImage(240, 240, QImage.Format.Format_RGB32)
+    image.fill(QColor("#3a6ea5"))
+    image.save(str(path), "PNG")
+    window.set_track(_playing())
+    sizes = []
+    real = sw._read_scaled
+    monkeypatch.setattr(sw, "_read_scaled", lambda p, px: sizes.append(px) or real(p, px))
+    monkeypatch.setattr(type(window), "_cover_dpr", lambda _self: 1.0)
+    window.set_cover(COVER)
+    monkeypatch.setattr(type(window), "_cover_dpr", lambda _self: 2.0)
+    window.changeEvent(QEvent(QEvent.Type.DevicePixelRatioChange))
+    assert sizes == [sw._COVER_PX, sw._COVER_PX * 2]
+
+
 def test_a_cover_shows_from_the_fetcher_s_own_file(window, tmp_path):
     """With the history off the image never reaches the cache, so the window
     has to take the file the fetcher is still holding."""
