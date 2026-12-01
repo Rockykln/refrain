@@ -50,10 +50,13 @@ def test_the_rule_is_written_where_plasma_reads_it(rules):
     assert rule["desktops"] == "\\\\0all\\\\0", "the spelling KConfig round-trips"
     assert rule["desktopsrule"] == "3"
     assert rule["title"] == "Refrain"
+    assert rule["titlematch"] == "1", "exact: the other Refrain windows are not this one"
+    assert rule["wmclass"] == "refrain"
+    assert rule["wmclassmatch"] == "1"
     assert rule["positionrule"] == "4", "Remember: KWin puts it back where it was"
     assert parser["General"]["Order"] == name
-    assert parser["General"]["rules"] == name
-    assert parser["General"]["count"] == "1"
+    assert "rules" not in parser["General"], "Plasma 6 lists them in Order alone"
+    assert "count" not in parser["General"]
 
 
 def test_asking_twice_leaves_one_rule(rules):
@@ -61,7 +64,6 @@ def test_asking_twice_leaves_one_rule(rules):
     first = _ours(_read(rules))
     kwin_rule.install()
     assert _ours(_read(rules)) == first
-    assert _read(rules)["General"]["count"] == "1"
     assert _read(rules)["General"]["Order"] == first[0]
 
 
@@ -77,8 +79,9 @@ def test_the_rules_someone_already_had_are_kept(rules, listing):
     assert parser["abc"]["opacityactive"] == "90"
     (ours,) = _ours(parser)
     assert parser["General"]["Order"].split(",") == ["abc", ours]
-    assert parser["General"]["rules"].split(",") == ["abc", ours]
-    assert parser["General"]["count"] == "2"
+    if "rules" in parser["General"]:
+        assert parser["General"]["rules"].split(",") == ["abc", ours], "kept in step"
+        assert parser["General"]["count"] == "2"
 
 
 def test_a_file_that_is_already_there_keeps_its_mode(rules):
@@ -101,10 +104,50 @@ def test_nothing_is_claimed_when_the_write_fails(rules, monkeypatch):
     assert kwin_rule.install() is False
 
 
-def test_an_unreadable_file_is_not_a_crash(rules):
+def test_a_file_that_cannot_be_read_is_left_alone(rules):
+    """It still holds the user's own rules; writing over it would drop them."""
     rules.write_text("this is not an ini file\n= broken\n", encoding="utf-8")
+    before = rules.read_bytes()
     assert kwin_rule.is_installed() is False
+    assert kwin_rule.install() is False
+    assert rules.read_bytes() == before
+
+
+def test_a_file_that_is_not_utf8_is_left_alone(rules):
+    rules.write_bytes("[abc]\nDescription=Caf\xe9\n".encode("latin-1"))
+    before = rules.read_bytes()
+    assert kwin_rule.is_installed() is False
+    assert kwin_rule.install() is False
+    assert rules.read_bytes() == before
+
+
+def test_a_section_nobody_listed_is_added_to_the_order(rules):
+    """KWin drops a section that the list leaves out, so every one is named."""
+    rules.write_text(
+        "[General]\nOrder=abc\n\n[abc]\nDescription=A\n\n[zzz]\nDescription=B\n", encoding="utf-8"
+    )
     assert kwin_rule.install() is True
+    parser = _read(rules)
+    (ours,) = _ours(parser)
+    assert parser["General"]["Order"].split(",") == ["abc", "zzz", ours]
+    assert parser.has_section("zzz")
+
+
+def test_a_symlinked_file_is_written_through(rules, tmp_path):
+    """A dotfile manager points the name at the real file; follow it."""
+    real = tmp_path / "real-kwinrulesrc"
+    real.write_text("[General]\nOrder=abc\n\n[abc]\nDescription=A\n", encoding="utf-8")
+    rules.symlink_to(real)
+    assert kwin_rule.install() is True
+    assert rules.is_symlink(), "the link stays a link"
+    assert "Refrain overlay" in real.read_text(encoding="utf-8")
+
+
+def test_the_rule_names_the_window_class_this_copy_runs_under(rules, monkeypatch):
+    monkeypatch.setenv("FLATPAK_ID", "io.github.Rockykln.Refrain")
+    kwin_rule.install()
+    (name,) = _ours(_read(rules))
+    assert _read(rules)[name]["wmclass"] == "io.github.Rockykln.Refrain"
 
 
 def test_the_rule_is_recognised_again_afterwards(rules):
@@ -173,3 +216,53 @@ def test_a_first_run_leaves_the_spot_to_kwin(rules):
     parser = _read(rules)
     (name,) = _ours(parser)
     assert "position" not in parser[name], "no corner to start in — KWin picks the first spot"
+
+
+def test_a_write_that_only_gets_part_way_is_finished(rules, monkeypatch):
+    """A full disk takes less than it was handed; the rest still has to go."""
+    real = kwin_rule.os.write
+    calls = []
+
+    def _stingy(fd, data):
+        calls.append(len(data))
+        return real(fd, data[:64])
+
+    monkeypatch.setattr(kwin_rule.os, "write", _stingy)
+    assert kwin_rule.install() is True
+    assert len(calls) > 1, "it came back for the rest"
+    assert kwin_rule.is_installed() is True
+
+
+def test_a_file_kept_readable_for_everyone_stays_that_way_under_a_strict_umask(rules):
+    rules.write_text("[General]\nOrder=\n", encoding="utf-8")
+    os.chmod(rules, 0o644)
+    old = os.umask(0o077)
+    try:
+        kwin_rule.install()
+    finally:
+        os.umask(old)
+    assert rules.stat().st_mode & 0o777 == 0o644
+
+
+def test_a_write_that_fails_leaves_no_half_file_behind(rules, monkeypatch):
+    def _refuse(_fd, _data):
+        raise OSError("no space left on device")
+
+    monkeypatch.setattr(kwin_rule.os, "write", _refuse)
+    assert kwin_rule.install() is False
+    assert not list(rules.parent.glob("*.refrain-tmp"))
+    assert not rules.exists(), "and nothing was put in its place"
+
+
+def test_a_bookkeeping_group_is_not_listed_as_a_rule(rules):
+    """KConfig writes [$Version] into some files; it is not a window rule."""
+    rules.write_text(
+        "[General]\nOrder=abc\n\n[$Version]\nupdate_info=kwin.upd:replace-scalein\n"
+        "\n[abc]\nDescription=A\n",
+        encoding="utf-8",
+    )
+    assert kwin_rule.install() is True
+    parser = _read(rules)
+    (ours,) = _ours(parser)
+    assert parser["General"]["Order"].split(",") == ["abc", ours]
+    assert parser.has_section("$Version"), "and it stays in the file"

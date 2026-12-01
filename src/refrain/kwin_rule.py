@@ -14,33 +14,37 @@ import os
 import uuid
 from pathlib import Path
 
-from refrain.paths import kwin_rules_path
+from refrain.paths import desktop_entry, kwin_rules_path
 
 log = logging.getLogger(__name__)
 
 DESCRIPTION = "Refrain overlay"
 
-# Force (3) rather than Apply Initially: the point is that nothing can
-# push the overlay down later. `\\0all\\0` is how KWin writes "every
-# virtual desktop" — KConfig escapes the backslashes, and this is the
-# spelling it round-trips. The title is the overlay's alone, the Status
-# window is called "Status — Refrain".
-_RULE = {
-    "Description": DESCRIPTION,
-    "above": "true",
-    "aboverule": "3",
-    "desktops": "\\\\0all\\\\0",
-    "desktopsrule": "3",
-    # 4 is Remember: KWin puts the overlay back where it was last time
-    # and writes that spot into this file itself. Wayland gives a window
-    # no way to place itself, so this is the only way to keep a spot.
-    "positionrule": "4",
-    "title": "Refrain",
-    "titlematch": "1",
-    "wmclass": "refrain",
-    "wmclasscomplete": "false",
-    "wmclassmatch": "1",
-}
+
+# The rule kinds are KWin's own numbers (src/rules.h): 2 Force, 3 Apply
+# Initially, 4 Remember. Apply leaves the user free to move the window
+# out of the way afterwards; Force would not. `\\0all\\0` is how KWin
+# writes "every virtual desktop" — KConfig escapes the backslashes, and
+# this is the spelling it round-trips. Both matches are exact (1), so
+# the rule takes the overlay and no other Refrain window.
+def _rule() -> dict[str, str]:
+    """The rule as KWin spells it; a Flatpak's window class is its app ID."""
+    return {
+        "Description": DESCRIPTION,
+        "above": "true",
+        "aboverule": "3",
+        "desktops": "\\\\0all\\\\0",
+        "desktopsrule": "3",
+        # 4 is Remember: KWin puts the overlay back where it was last time
+        # and writes that spot into this file itself. Wayland gives a window
+        # no way to place itself, so this is the only way to keep a spot.
+        "positionrule": "4",
+        "title": "Refrain",
+        "titlematch": "1",
+        "wmclass": desktop_entry(),
+        "wmclasscomplete": "false",
+        "wmclassmatch": "1",
+    }
 
 
 def is_plasma() -> bool:
@@ -55,11 +59,24 @@ def _parser() -> configparser.ConfigParser:
     return parser
 
 
-def _read(path: Path) -> configparser.ConfigParser:
+def _read(path: Path) -> configparser.ConfigParser | None:
+    """The file as it stands, or None when it cannot be read — which is
+    not the same as empty: it still holds the user's own rules."""
     parser = _parser()
-    with contextlib.suppress(OSError, configparser.Error):
-        parser.read(path, encoding="utf-8")
+    try:
+        with path.open(encoding="utf-8") as handle:
+            parser.read_file(handle)
+    except FileNotFoundError:
+        return parser
+    except (OSError, UnicodeDecodeError, configparser.Error) as e:
+        log.warning("Leaving %s alone, it cannot be read: %s", path, e)
+        return None
     return parser
+
+
+def _looks_like_a_rule(section: configparser.SectionProxy) -> bool:
+    """A rule carries at least one of the keys KWin writes for every rule."""
+    return any(key in section for key in ("Description", "wmclass", "title", "types"))
 
 
 def _ours(parser: configparser.ConfigParser) -> str | None:
@@ -70,7 +87,8 @@ def _ours(parser: configparser.ConfigParser) -> str | None:
 
 
 def is_installed(path: Path | None = None) -> bool:
-    return _ours(_read(path or kwin_rules_path())) is not None
+    parser = _read(path or kwin_rules_path())
+    return parser is not None and _ours(parser) is not None
 
 
 def _write(path: Path, parser: configparser.ConfigParser) -> None:
@@ -82,6 +100,9 @@ def _write(path: Path, parser: configparser.ConfigParser) -> None:
     buffer = io.StringIO()
     parser.write(buffer, space_around_delimiters=False)
     data = buffer.getvalue().encode("utf-8")
+    # A symlink is the user's doing — a dotfile manager, say. Replacing
+    # it would leave the real file without the rule.
+    path = path.resolve() if path.is_symlink() else path
     mode = 0o600
     with contextlib.suppress(OSError):
         mode = path.stat().st_mode & 0o777
@@ -91,9 +112,18 @@ def _write(path: Path, parser: configparser.ConfigParser) -> None:
         os.unlink(tmp)
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
     try:
-        os.write(fd, data)
-    finally:
+        # A full disk takes less than it was handed, without an error.
+        written = 0
+        while written < len(data):
+            written += os.write(fd, data[written:])
+        os.fsync(fd)
+        os.fchmod(fd, mode)
+    except BaseException:
         os.close(fd)
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+    os.close(fd)
     try:
         os.replace(tmp, path)
     except OSError:
@@ -124,26 +154,34 @@ def install(path: Path | None = None) -> bool:
     """
     path = path or kwin_rules_path()
     parser = _read(path)
+    if parser is None:
+        return False
     name = _ours(parser) or str(uuid.uuid4())
-    # Whatever KWin remembered stays: rewriting the rule must not send
-    # the overlay back to a corner.
+    # What KWin remembered stays, or every rewrite loses the spot.
     remembered = parser[name].get("position") if parser.has_section(name) else None
-    parser[name] = dict(_RULE)
+    parser[name] = _rule()
     if remembered:
         parser[name]["position"] = remembered
     if not parser.has_section("General"):
         parser.add_section("General")
     general = parser["General"]
-    # KWin 6 lists its rules in `Order`; older files use `rules` and a
-    # count. Whichever the file already has decides what is there, and
-    # both are written back so either version finds the rule.
-    listed = general.get("Order") or general.get("rules") or ""
-    names = [n for n in listed.split(",") if n]
-    if name not in names:
-        names.append(name)
+    # KWin 6 lists its rules in `Order`; older files used `rules` and a
+    # count, and KWin deletes every section that `rules` leaves out. So
+    # the list has to name each section the file holds, and `rules` is
+    # only written back to a file that already had it.
+    listed = [n for n in (general.get("Order") or general.get("rules") or "").split(",") if n]
+    names = list(listed)
+    for section in parser.sections():
+        # Only rules: KConfig keeps bookkeeping groups like [$Version]
+        # in some files, and listing one as a rule would be a lie.
+        if section == "General" or section in names or not _looks_like_a_rule(parser[section]):
+            continue
+        names.append(section)
     general["Order"] = ",".join(names)
-    general["rules"] = ",".join(names)
-    general["count"] = str(len(names))
+    if "rules" in general:
+        general["rules"] = ",".join(names)
+    if "count" in general:
+        general["count"] = str(len(names))
     try:
         _write(path, parser)
     except OSError as e:
