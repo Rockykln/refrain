@@ -59,9 +59,13 @@ def shadow_filter(fid, color, opacity, blur, dy, pad):
     )
 
 
-def grooves(size, c, out):
+def grooves(size, c, sq, out):
     """Record grooves around a centre just off the lower right corner, so only
-    long arcs cross the icon; a mask lifts them along one diagonal band."""
+    long arcs cross the icon; a mask lifts them along one diagonal band.
+
+    The mask is cut to the icon's own shape, which is what keeps the rings
+    inside it. A clip-path would say the same, but Qt's SVG renderer ignores
+    clip-path on a group and the rings then show in the transparent margin."""
     gx, gy = c + size * 0.50, c + size * 0.52
     step, sw = size * 0.018, size * 0.0038
     rings = []
@@ -83,9 +87,9 @@ def grooves(size, c, out):
         '<stop offset="0" stop-color="#2a2a2a"/><stop offset="0.5" stop-color="#FFFFFF"/>'
         '<stop offset="1" stop-color="#2a2a2a"/></linearGradient>'
         f'<mask id="sheen" maskUnits="userSpaceOnUse" x="0" y="0" width="{size}" height="{size}">'
-        f'<rect width="{size}" height="{size}" fill="url(#sheengrad)"/></mask></defs>'
+        f'<path d="{sq}" fill="url(#sheengrad)"/></mask></defs>'
     )
-    out.append('<g clip-path="url(#clip)"><g mask="url(#sheen)">' + "".join(rings) + "</g></g>")
+    out.append('<g mask="url(#sheen)">' + "".join(rings) + "</g>")
 
 
 def icon(size=1024, stroke=88, with_grooves=True, full_bleed=False):
@@ -113,7 +117,6 @@ def icon(size=1024, stroke=88, with_grooves=True, full_bleed=False):
         '<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0.55" stop-color="#7A1E00" stop-opacity="0"/>'
         '<stop offset="1" stop-color="#7A1E00" stop-opacity="0.14"/></linearGradient>',
-        f'<clipPath id="clip"><path d="{sq}"/></clipPath>',
         shadow_filter("drop", "#000000", 0.26, size * 0.016, size * 0.012, 10),
         shadow_filter("glyphshadow", "#8A2300", 0.30, size * 0.012, size * 0.010, 20),
         "</defs>",
@@ -121,7 +124,7 @@ def icon(size=1024, stroke=88, with_grooves=True, full_bleed=False):
         f'<path d="{sq}" fill="url(#shine)"/><path d="{sq}" fill="url(#shade)"/></g>',
     ]
     if with_grooves:
-        grooves(size, c, out)
+        grooves(size, c, sq, out)
     out.append(
         f'<g filter="url(#glyphshadow)"><path d="{" ".join(paths)}" fill="none" stroke="#FFFFFF" '
         f'stroke-width="{s:.1f}" stroke-linecap="round" stroke-linejoin="round"/></g>'
