@@ -228,7 +228,7 @@
     </message>
     <message>
         <location filename="../ui/history_window.py" line="449"/>
-        <location filename="../ui/history_window.py" line="1153"/>
+        <location filename="../ui/history_window.py" line="1160"/>
         <source>Now playing</source>
         <translation>Зараз грає</translation>
     </message>
@@ -326,7 +326,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/history_window.py" line="987"/>
+        <location filename="../ui/history_window.py" line="994"/>
         <source>%1 of %n song(s)</source>
         <translation>
             <numerusform>%1 з %n пісні</numerusform>
@@ -335,7 +335,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/history_window.py" line="990"/>
+        <location filename="../ui/history_window.py" line="997"/>
         <source>Last %n song(s)</source>
         <translation>
             <numerusform>%n остання пісня</numerusform>
@@ -344,68 +344,68 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="997"/>
+        <location filename="../ui/history_window.py" line="1004"/>
         <source>History is turned off</source>
         <translation>Історію вимкнено</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="998"/>
+        <location filename="../ui/history_window.py" line="1005"/>
         <source>Turn it on under Settings → Recently played to see what you played.</source>
         <translation>Увімкніть її в розділі Налаштування → Нещодавно прослухане, щоб бачити, що ви слухали.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1001"/>
+        <location filename="../ui/history_window.py" line="1008"/>
         <source>No songs yet</source>
         <translation>Ще немає пісень</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1001"/>
+        <location filename="../ui/history_window.py" line="1008"/>
         <source>Play something and it shows up here.</source>
         <translation>Відтворіть щось — і воно з’явиться тут.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1003"/>
+        <location filename="../ui/history_window.py" line="1010"/>
         <source>No matches</source>
         <translation>Нічого не знайдено</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1003"/>
+        <location filename="../ui/history_window.py" line="1010"/>
         <source>Try a different search or source.</source>
         <translation>Спробуйте інший запит або інше джерело.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1116"/>
+        <location filename="../ui/history_window.py" line="1123"/>
         <source>All sources</source>
         <translation>Усі джерела</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1134"/>
+        <location filename="../ui/history_window.py" line="1141"/>
         <source>Today</source>
         <translation>Сьогодні</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1136"/>
+        <location filename="../ui/history_window.py" line="1143"/>
         <source>Yesterday</source>
         <translation>Учора</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1195"/>
-        <location filename="../ui/history_window.py" line="1198"/>
+        <location filename="../ui/history_window.py" line="1212"/>
+        <location filename="../ui/history_window.py" line="1215"/>
         <source>Clear history</source>
         <translation>Очистити історію</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1196"/>
+        <location filename="../ui/history_window.py" line="1213"/>
         <source>Remove every song from the history?</source>
         <translation>Вилучити всі пісні з історії?</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1197"/>
+        <location filename="../ui/history_window.py" line="1214"/>
         <source>This cannot be undone.</source>
         <translation>Цю дію не можна скасувати.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1201"/>
+        <location filename="../ui/history_window.py" line="1218"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
@@ -518,32 +518,32 @@
 <context>
     <name>OverlayWindow</name>
     <message>
-        <location filename="../ui/overlay_window.py" line="244"/>
+        <location filename="../ui/overlay_window.py" line="260"/>
         <source>Previous song</source>
         <translation>Попередня пісня</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="247"/>
+        <location filename="../ui/overlay_window.py" line="263"/>
         <source>Play or pause</source>
         <translation>Відтворити або призупинити</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="250"/>
+        <location filename="../ui/overlay_window.py" line="266"/>
         <source>Next song</source>
         <translation>Наступна пісня</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="253"/>
+        <location filename="../ui/overlay_window.py" line="269"/>
         <source>Back to the Status window</source>
         <translation>Повернутися до вікна «Статус»</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="388"/>
+        <location filename="../ui/overlay_window.py" line="403"/>
         <source>Nothing playing</source>
         <translation>Нічого не грає</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="440"/>
+        <location filename="../ui/overlay_window.py" line="455"/>
         <source>Estimated from where the song was before Refrain restarted</source>
         <translation>Оцінка за місцем пісні до перезапуску Refrain</translation>
     </message>
@@ -583,8 +583,8 @@
     <message>
         <location filename="../ui/settings_window.py" line="639"/>
         <location filename="../ui/settings_window.py" line="969"/>
-        <location filename="../ui/settings_window.py" line="1771"/>
-        <location filename="../ui/settings_window.py" line="1846"/>
+        <location filename="../ui/settings_window.py" line="1772"/>
+        <location filename="../ui/settings_window.py" line="1847"/>
         <source>Last.fm</source>
         <translation>Last.fm</translation>
     </message>
@@ -603,10 +603,10 @@
         <location filename="../ui/settings_window.py" line="933"/>
         <location filename="../ui/settings_window.py" line="944"/>
         <location filename="../ui/settings_window.py" line="961"/>
-        <location filename="../ui/settings_window.py" line="1535"/>
-        <location filename="../ui/settings_window.py" line="1634"/>
-        <location filename="../ui/settings_window.py" line="1708"/>
-        <location filename="../ui/settings_window.py" line="2147"/>
+        <location filename="../ui/settings_window.py" line="1536"/>
+        <location filename="../ui/settings_window.py" line="1635"/>
+        <location filename="../ui/settings_window.py" line="1709"/>
+        <location filename="../ui/settings_window.py" line="2148"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
@@ -819,7 +819,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="943"/>
-        <location filename="../ui/settings_window.py" line="1729"/>
+        <location filename="../ui/settings_window.py" line="1730"/>
         <source>Disconnect</source>
         <translation>Відключити</translation>
     </message>
@@ -890,7 +890,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1036"/>
-        <location filename="../ui/settings_window.py" line="1739"/>
+        <location filename="../ui/settings_window.py" line="1740"/>
         <source>Not connected</source>
         <translation>Не підключено</translation>
     </message>
@@ -901,8 +901,8 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1039"/>
-        <location filename="../ui/settings_window.py" line="1737"/>
-        <location filename="../ui/settings_window.py" line="1740"/>
+        <location filename="../ui/settings_window.py" line="1738"/>
+        <location filename="../ui/settings_window.py" line="1741"/>
         <source>Connect…</source>
         <translation>Підключити…</translation>
     </message>
@@ -969,7 +969,7 @@
     <message>
         <location filename="../ui/settings_window.py" line="1173"/>
         <location filename="../ui/settings_window.py" line="1185"/>
-        <location filename="../ui/settings_window.py" line="1985"/>
+        <location filename="../ui/settings_window.py" line="1986"/>
         <source>(auto-detect)</source>
         <translation>(автовизначення)</translation>
     </message>
@@ -1146,42 +1146,37 @@
         <translation>Створити правило вікна</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1426"/>
-        <source>On Wayland a window cannot keep itself above the others. This adds a Plasma window rule that holds the overlay on top and shows it on every virtual desktop.</source>
-        <translation>У Wayland вікно не може саме лишатися поверх інших. Це додасть правило вікна в Plasma, яке тримає оверлей зверху та показує його на кожній віртуальній стільниці.</translation>
-    </message>
-    <message>
-        <location filename="../ui/settings_window.py" line="1450"/>
+        <location filename="../ui/settings_window.py" line="1449"/>
         <source>Uninstall deletes all Refrain data and the Last.fm credentials, then shows the command that removes the program. This cannot be undone.</source>
         <translation>Видалення стирає всі дані Refrain та облікові дані Last.fm, а потім показує команду для видалення самої програми. Цю дію не можна скасувати.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1478"/>
+        <location filename="../ui/settings_window.py" line="1477"/>
         <source>The window rule is set up</source>
         <translation>Правило вікна створено</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1485"/>
+        <location filename="../ui/settings_window.py" line="1486"/>
         <source>The window rule could not be written. The live log says why.</source>
         <translation>Не вдалося записати правило вікна. Причина — у журналі.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1780"/>
+        <location filename="../ui/settings_window.py" line="1781"/>
         <source>Requesting authorization token…</source>
         <translation>Запит токена авторизації…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1839"/>
+        <location filename="../ui/settings_window.py" line="1840"/>
         <source>Connected as {user}. Scrobbling starts with the next song.</source>
         <translation>Підключено як {user}. Скроблінг почнеться з наступної пісні.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1843"/>
+        <location filename="../ui/settings_window.py" line="1844"/>
         <source>Connected. Scrobbling starts with the next song.</source>
         <translation>Підключено. Скроблінг почнеться з наступної пісні.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1845"/>
+        <location filename="../ui/settings_window.py" line="1846"/>
         <source>It stays paused while Privacy is set to Off.</source>
         <translation>Залишається на паузі, поки в «Конфіденційність» вибрано «Вимкнено».</translation>
     </message>
@@ -1266,49 +1261,54 @@
         <translation>Відкрити теку журналів</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1438"/>
+        <location filename="../ui/settings_window.py" line="1425"/>
+        <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
+        <translation>У Wayland вікно не може саме лишатися поверх інших і не може запам’ятати, де його розмістили. Це додасть правило вікна в Plasma, яке тримає оверлей зверху, показує його на кожній віртуальній стільниці та повертає на те саме місце.</translation>
+    </message>
+    <message>
+        <location filename="../ui/settings_window.py" line="1437"/>
         <source>Maintenance</source>
         <translation>Обслуговування</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1439"/>
-        <location filename="../ui/settings_window.py" line="2144"/>
+        <location filename="../ui/settings_window.py" line="1438"/>
+        <location filename="../ui/settings_window.py" line="2145"/>
         <source>Restart Refrain</source>
         <translation>Перезапустити Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1441"/>
+        <location filename="../ui/settings_window.py" line="1440"/>
         <source>Reset all settings to defaults</source>
         <translation>Скинути всі налаштування до типових</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1444"/>
+        <location filename="../ui/settings_window.py" line="1443"/>
         <source>Uninstall Refrain…</source>
         <translation>Видалити Refrain…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1459"/>
+        <location filename="../ui/settings_window.py" line="1458"/>
         <source>Developer</source>
         <translation>Розробник</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1460"/>
-        <location filename="../ui/settings_window.py" line="1522"/>
+        <location filename="../ui/settings_window.py" line="1459"/>
+        <location filename="../ui/settings_window.py" line="1523"/>
         <source>Developer mode</source>
         <translation>Режим розробника</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1465"/>
+        <location filename="../ui/settings_window.py" line="1464"/>
         <source>Measures timings and how you use Refrain, on this computer only. Nothing is ever sent. The results are in the live-log window.</source>
         <translation>Вимірює час і те, як ви користуєтеся Refrain, лише на цьому комп’ютері. Нічого ніколи не надсилається. Результати — у вікні журналу в реальному часі.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1523"/>
+        <location filename="../ui/settings_window.py" line="1524"/>
         <source>Turn on developer mode?</source>
         <translation>Увімкнути режим розробника?</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1526"/>
+        <location filename="../ui/settings_window.py" line="1527"/>
         <source>Refrain then measures its own timings and how you use it: which windows, tabs and buttons, and for how long. Never song titles or anything you type.
 
 Everything stays on this computer and is never sent anywhere. Measuring costs a little performance. You can turn it off again under Advanced.</source>
@@ -1317,22 +1317,22 @@ Everything stays on this computer and is never sent anywhere. Measuring costs a 
 Усе залишається на цьому комп’ютері й ніколи нікуди не надсилається. Вимірювання трохи знижує продуктивність. Вимкнути його знову можна в розділі «Додатково».</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1534"/>
+        <location filename="../ui/settings_window.py" line="1535"/>
         <source>Turn on</source>
         <translation>Увімкнути</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1598"/>
+        <location filename="../ui/settings_window.py" line="1599"/>
         <source>Checking…</source>
         <translation>Перевірка…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1618"/>
+        <location filename="../ui/settings_window.py" line="1619"/>
         <source>Reset all settings</source>
         <translation>Скинути всі налаштування</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1621"/>
+        <location filename="../ui/settings_window.py" line="1622"/>
         <source>Reset every setting to its default? All three Discord Application IDs (default + per-source), your connected Last.fm account and your Recently played list stay untouched — everything else (sources, privacy, autostart, advanced) goes back to the shipped defaults.
 
 The reset is saved right away, and changes you haven&apos;t saved yet are dropped.</source>
@@ -1341,47 +1341,47 @@ The reset is saved right away, and changes you haven&apos;t saved yet are droppe
 Скидання зберігається одразу, а незбережені зміни буде втрачено.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1633"/>
+        <location filename="../ui/settings_window.py" line="1634"/>
         <source>Reset</source>
         <translation>Скинути</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1660"/>
+        <location filename="../ui/settings_window.py" line="1661"/>
         <source>Unsaved changes</source>
         <translation>Незбережені зміни</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1661"/>
+        <location filename="../ui/settings_window.py" line="1662"/>
         <source>You changed settings that aren&apos;t saved yet.</source>
         <translation>Ви змінили налаштування, які ще не збережено.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1662"/>
+        <location filename="../ui/settings_window.py" line="1663"/>
         <source>Save</source>
         <translation>Зберегти</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1663"/>
+        <location filename="../ui/settings_window.py" line="1664"/>
         <source>Discard</source>
         <translation>Відхилити</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1664"/>
+        <location filename="../ui/settings_window.py" line="1665"/>
         <source>Keep editing</source>
         <translation>Продовжити редагування</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1691"/>
+        <location filename="../ui/settings_window.py" line="1692"/>
         <source>(no data files found)</source>
         <translation>(файлів даних не знайдено)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1697"/>
+        <location filename="../ui/settings_window.py" line="1698"/>
         <source>Uninstall Refrain</source>
         <translation>Видалення Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1700"/>
+        <location filename="../ui/settings_window.py" line="1701"/>
         <source>This permanently deletes all Refrain data and the Last.fm credentials from your keyring:
 
 {listing}
@@ -1404,38 +1404,38 @@ Refrain will close. This cannot be undone.</source>
 Refrain закриється. Цю дію не можна скасувати.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1707"/>
+        <location filename="../ui/settings_window.py" line="1708"/>
         <source>Uninstall</source>
         <translation>Видалити</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1725"/>
+        <location filename="../ui/settings_window.py" line="1726"/>
         <source>Connected as {user}</source>
         <translation>Підключено як {user}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1728"/>
+        <location filename="../ui/settings_window.py" line="1729"/>
         <source>Connected</source>
         <translation>Підключено</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1735"/>
+        <location filename="../ui/settings_window.py" line="1736"/>
         <source>Not connected — re-enter the API key + secret, then Connect</source>
         <translation>Не підключено — повторно введіть ключ API і Shared secret, а тоді натисніть «Підключити…»</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1773"/>
+        <location filename="../ui/settings_window.py" line="1774"/>
         <source>Enter your Last.fm API key and shared secret first. Use “Create API account” to register one (free).</source>
         <translation>Спершу введіть ключ API Last.fm і Shared secret. Зареєструвати їх (безкоштовно) можна кнопкою «Створити обліковий запис API».</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1819"/>
-        <location filename="../ui/settings_window.py" line="1863"/>
+        <location filename="../ui/settings_window.py" line="1820"/>
+        <location filename="../ui/settings_window.py" line="1864"/>
         <source>Last.fm connection failed</source>
         <translation>Помилка підключення до Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1864"/>
+        <location filename="../ui/settings_window.py" line="1865"/>
         <source>Could not connect to Last.fm:
 
 {error}</source>
@@ -1444,32 +1444,32 @@ Refrain закриється. Цю дію не можна скасувати.</t
 {error}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2138"/>
+        <location filename="../ui/settings_window.py" line="2139"/>
         <source>Refrain restarts to apply the new language.</source>
         <translation>Refrain перезапуститься, щоб застосувати нову мову.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2146"/>
+        <location filename="../ui/settings_window.py" line="2147"/>
         <source>Save and restart</source>
         <translation>Зберегти й перезапустити</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2172"/>
+        <location filename="../ui/settings_window.py" line="2173"/>
         <source>No browser selected</source>
         <translation>Браузер не вибрано</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2174"/>
+        <location filename="../ui/settings_window.py" line="2175"/>
         <source>Pick at least one browser, or turn the browser source off to read none at all.</source>
         <translation>Виберіть хоча б один браузер або вимкніть браузер як джерело, щоб не читати жодного.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2213"/>
+        <location filename="../ui/settings_window.py" line="2214"/>
         <source>Could not save settings</source>
         <translation>Не вдалося зберегти налаштування</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2215"/>
+        <location filename="../ui/settings_window.py" line="2216"/>
         <source>Refrain could not write to {path}:
 
 {error}
@@ -1482,12 +1482,12 @@ The settings you just changed will apply for this session but won&apos;t persist
 Щойно змінені налаштування діятимуть у цьому сеансі, але не збережуться після перезапуску.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2227"/>
+        <location filename="../ui/settings_window.py" line="2228"/>
         <source>Could not store Last.fm credentials</source>
         <translation>Не вдалося зберегти облікові дані Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2229"/>
+        <location filename="../ui/settings_window.py" line="2230"/>
         <source>Refrain could not store your Last.fm credentials, neither in the system keyring nor in {path}.
 
 Scrobbling works for this session, but you will have to connect Last.fm again after a restart.</source>
@@ -1551,7 +1551,7 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
     </message>
     <message>
         <location filename="../ui/status_window.py" line="619"/>
-        <location filename="../ui/status_window.py" line="1058"/>
+        <location filename="../ui/status_window.py" line="1068"/>
         <source>Songs you play show up here.</source>
         <translation>Пісні, які ви слухаєте, з’являтимуться тут.</translation>
     </message>
@@ -1611,94 +1611,94 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
         <translation>Призупинено · {source}</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="903"/>
+        <location filename="../ui/status_window.py" line="913"/>
         <source>Not set up yet</source>
         <translation>Ще не налаштовано</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="904"/>
-        <location filename="../ui/status_window.py" line="935"/>
-        <location filename="../ui/status_window.py" line="941"/>
+        <location filename="../ui/status_window.py" line="914"/>
+        <location filename="../ui/status_window.py" line="945"/>
+        <location filename="../ui/status_window.py" line="951"/>
         <source>Set up…</source>
         <translation>Налаштувати…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="906"/>
+        <location filename="../ui/status_window.py" line="916"/>
         <source>The Discord app isn&apos;t running</source>
         <translation>Застосунок Discord не запущено</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="908"/>
+        <location filename="../ui/status_window.py" line="918"/>
         <source>Application ID rejected</source>
         <translation>Application ID відхилено</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="909"/>
+        <location filename="../ui/status_window.py" line="919"/>
         <source>Fix…</source>
         <translation>Виправити…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="912"/>
+        <location filename="../ui/status_window.py" line="922"/>
         <source>Discord is open but not logged in. Log in to Discord to show your status.</source>
         <translation>Discord відкрито, але вхід не виконано. Увійдіть у Discord, щоб показувати статус.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="915"/>
+        <location filename="../ui/status_window.py" line="925"/>
         <source>Discord isn&apos;t answering right now</source>
         <translation>Discord зараз не відповідає</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="917"/>
+        <location filename="../ui/status_window.py" line="927"/>
         <source>Ready — waiting for music</source>
         <translation>Готово — очікування музики</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="919"/>
+        <location filename="../ui/status_window.py" line="929"/>
         <source>Visible on your profile</source>
         <translation>Видно у вашому профілі</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="921"/>
+        <location filename="../ui/status_window.py" line="931"/>
         <source>Showing “Listening to music”</source>
         <translation>Показує «Listening to music»</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="923"/>
+        <location filename="../ui/status_window.py" line="933"/>
         <source>Showing the song as paused</source>
         <translation>Показує пісню на паузі</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="925"/>
+        <location filename="../ui/status_window.py" line="935"/>
         <source>Hidden — sharing is off</source>
         <translation>Приховано — поширення вимкнено</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="927"/>
+        <location filename="../ui/status_window.py" line="937"/>
         <source>Checking…</source>
         <translation>Перевірка…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="934"/>
+        <location filename="../ui/status_window.py" line="944"/>
         <source>Off</source>
         <translation>Вимкнено</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="937"/>
+        <location filename="../ui/status_window.py" line="947"/>
         <source>Connected, but scrobbling is off</source>
         <translation>Підключено, але скроблінг вимкнено</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="938"/>
+        <location filename="../ui/status_window.py" line="948"/>
         <source>Open Last.fm settings…</source>
         <translation>Відкрити налаштування Last.fm…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="940"/>
+        <location filename="../ui/status_window.py" line="950"/>
         <source>Not connected yet</source>
         <translation>Ще не підключено</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/status_window.py" line="944"/>
+        <location filename="../ui/status_window.py" line="954"/>
         <source>%n scrobble(s) waiting to be sent</source>
         <translation>
             <numerusform>Очікує на надсилання %n скробл</numerusform>
@@ -1707,77 +1707,77 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
         </translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="946"/>
+        <location filename="../ui/status_window.py" line="956"/>
         <source>Sign-in expired</source>
         <translation>Термін дії входу минув</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="947"/>
+        <location filename="../ui/status_window.py" line="957"/>
         <source>Reconnect…</source>
         <translation>Перепідключити…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="949"/>
+        <location filename="../ui/status_window.py" line="959"/>
         <source>Paused — sharing is off</source>
         <translation>Призупинено — поширення вимкнено</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="951"/>
+        <location filename="../ui/status_window.py" line="961"/>
         <source>Scrobbling as {user}</source>
         <translation>Скроблінг від імені {user}</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="953"/>
+        <location filename="../ui/status_window.py" line="963"/>
         <source>Scrobbling</source>
         <translation>Скроблінг</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="961"/>
+        <location filename="../ui/status_window.py" line="971"/>
         <source>Refrain closed unexpectedly last time.</source>
         <translation>Минулого разу Refrain несподівано закрився.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="962"/>
+        <location filename="../ui/status_window.py" line="972"/>
         <source>The report is in &lt;a href=&quot;crash&quot;&gt;{path}&lt;/a&gt;.</source>
         <translation>Звіт — у &lt;a href=&quot;crash&quot;&gt;{path}&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="978"/>
+        <location filename="../ui/status_window.py" line="988"/>
         <source>You&apos;re all set.</source>
         <translation>Усе готово.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="980"/>
+        <location filename="../ui/status_window.py" line="990"/>
         <source>Play a song in Apple Music — it shows up in Discord within a few seconds.</source>
         <translation>Увімкніть пісню в Apple Music — вона з’явиться в Discord за кілька секунд.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1060"/>
+        <location filename="../ui/status_window.py" line="1070"/>
         <source>Recently played is off, so Refrain keeps no list of your songs.</source>
         <translation>Нещодавно прослухане вимкнено, тому Refrain не веде список ваших пісень.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1070"/>
+        <location filename="../ui/status_window.py" line="1080"/>
         <source>Resume sharing</source>
         <translation>Відновити поширення</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1073"/>
+        <location filename="../ui/status_window.py" line="1083"/>
         <source>Show your song in Discord and scrobble to Last.fm again.</source>
         <translation>Знову показувати вашу пісню в Discord і скроблити в Last.fm.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1076"/>
+        <location filename="../ui/status_window.py" line="1086"/>
         <source>Pause sharing</source>
         <translation>Призупинити поширення</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1079"/>
+        <location filename="../ui/status_window.py" line="1089"/>
         <source>Hide your Discord status and stop scrobbling until you resume.</source>
         <translation>Приховати ваш статус Discord і зупинити скроблінг, доки ви не відновите поширення.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1087"/>
+        <location filename="../ui/status_window.py" line="1097"/>
         <source>Refrain {version} is available.</source>
         <translation>Доступний Refrain {version}.</translation>
     </message>

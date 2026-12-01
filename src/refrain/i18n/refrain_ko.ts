@@ -228,7 +228,7 @@
     </message>
     <message>
         <location filename="../ui/history_window.py" line="449"/>
-        <location filename="../ui/history_window.py" line="1153"/>
+        <location filename="../ui/history_window.py" line="1160"/>
         <source>Now playing</source>
         <translation>지금 재생 중</translation>
     </message>
@@ -320,82 +320,82 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/history_window.py" line="987"/>
+        <location filename="../ui/history_window.py" line="994"/>
         <source>%1 of %n song(s)</source>
         <translation>
             <numerusform>%n곡 중 %1곡</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/history_window.py" line="990"/>
+        <location filename="../ui/history_window.py" line="997"/>
         <source>Last %n song(s)</source>
         <translation>
             <numerusform>최근 %n곡</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="997"/>
+        <location filename="../ui/history_window.py" line="1004"/>
         <source>History is turned off</source>
         <translation>기록이 꺼져 있습니다</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="998"/>
+        <location filename="../ui/history_window.py" line="1005"/>
         <source>Turn it on under Settings → Recently played to see what you played.</source>
         <translation>재생한 곡을 보려면 설정 → 최근 재생한 곡에서 켜세요.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1001"/>
+        <location filename="../ui/history_window.py" line="1008"/>
         <source>No songs yet</source>
         <translation>아직 곡이 없습니다</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1001"/>
+        <location filename="../ui/history_window.py" line="1008"/>
         <source>Play something and it shows up here.</source>
         <translation>곡을 재생하면 여기에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1003"/>
+        <location filename="../ui/history_window.py" line="1010"/>
         <source>No matches</source>
         <translation>일치하는 항목 없음</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1003"/>
+        <location filename="../ui/history_window.py" line="1010"/>
         <source>Try a different search or source.</source>
         <translation>다른 검색어나 소스로 시도해 보세요.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1116"/>
+        <location filename="../ui/history_window.py" line="1123"/>
         <source>All sources</source>
         <translation>모든 소스</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1134"/>
+        <location filename="../ui/history_window.py" line="1141"/>
         <source>Today</source>
         <translation>오늘</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1136"/>
+        <location filename="../ui/history_window.py" line="1143"/>
         <source>Yesterday</source>
         <translation>어제</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1195"/>
-        <location filename="../ui/history_window.py" line="1198"/>
+        <location filename="../ui/history_window.py" line="1212"/>
+        <location filename="../ui/history_window.py" line="1215"/>
         <source>Clear history</source>
         <translation>기록 지우기</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1196"/>
+        <location filename="../ui/history_window.py" line="1213"/>
         <source>Remove every song from the history?</source>
         <translation>기록에서 모든 곡을 제거할까요?</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1197"/>
+        <location filename="../ui/history_window.py" line="1214"/>
         <source>This cannot be undone.</source>
         <translation>이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1201"/>
+        <location filename="../ui/history_window.py" line="1218"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -508,32 +508,32 @@
 <context>
     <name>OverlayWindow</name>
     <message>
-        <location filename="../ui/overlay_window.py" line="244"/>
+        <location filename="../ui/overlay_window.py" line="260"/>
         <source>Previous song</source>
         <translation>이전 곡</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="247"/>
+        <location filename="../ui/overlay_window.py" line="263"/>
         <source>Play or pause</source>
         <translation>재생 또는 일시 정지</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="250"/>
+        <location filename="../ui/overlay_window.py" line="266"/>
         <source>Next song</source>
         <translation>다음 곡</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="253"/>
+        <location filename="../ui/overlay_window.py" line="269"/>
         <source>Back to the Status window</source>
         <translation>상태 창으로 돌아가기</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="388"/>
+        <location filename="../ui/overlay_window.py" line="403"/>
         <source>Nothing playing</source>
         <translation>재생 중인 항목 없음</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="440"/>
+        <location filename="../ui/overlay_window.py" line="455"/>
         <source>Estimated from where the song was before Refrain restarted</source>
         <translation>Refrain 재시작 전 재생 위치 기준 추정값</translation>
     </message>
@@ -573,8 +573,8 @@
     <message>
         <location filename="../ui/settings_window.py" line="639"/>
         <location filename="../ui/settings_window.py" line="969"/>
-        <location filename="../ui/settings_window.py" line="1771"/>
-        <location filename="../ui/settings_window.py" line="1846"/>
+        <location filename="../ui/settings_window.py" line="1772"/>
+        <location filename="../ui/settings_window.py" line="1847"/>
         <source>Last.fm</source>
         <translation>Last.fm</translation>
     </message>
@@ -593,10 +593,10 @@
         <location filename="../ui/settings_window.py" line="933"/>
         <location filename="../ui/settings_window.py" line="944"/>
         <location filename="../ui/settings_window.py" line="961"/>
-        <location filename="../ui/settings_window.py" line="1535"/>
-        <location filename="../ui/settings_window.py" line="1634"/>
-        <location filename="../ui/settings_window.py" line="1708"/>
-        <location filename="../ui/settings_window.py" line="2147"/>
+        <location filename="../ui/settings_window.py" line="1536"/>
+        <location filename="../ui/settings_window.py" line="1635"/>
+        <location filename="../ui/settings_window.py" line="1709"/>
+        <location filename="../ui/settings_window.py" line="2148"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -809,7 +809,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="943"/>
-        <location filename="../ui/settings_window.py" line="1729"/>
+        <location filename="../ui/settings_window.py" line="1730"/>
         <source>Disconnect</source>
         <translation>연결 해제</translation>
     </message>
@@ -880,7 +880,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1036"/>
-        <location filename="../ui/settings_window.py" line="1739"/>
+        <location filename="../ui/settings_window.py" line="1740"/>
         <source>Not connected</source>
         <translation>연결되지 않음</translation>
     </message>
@@ -891,8 +891,8 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1039"/>
-        <location filename="../ui/settings_window.py" line="1737"/>
-        <location filename="../ui/settings_window.py" line="1740"/>
+        <location filename="../ui/settings_window.py" line="1738"/>
+        <location filename="../ui/settings_window.py" line="1741"/>
         <source>Connect…</source>
         <translation>연결…</translation>
     </message>
@@ -959,7 +959,7 @@
     <message>
         <location filename="../ui/settings_window.py" line="1173"/>
         <location filename="../ui/settings_window.py" line="1185"/>
-        <location filename="../ui/settings_window.py" line="1985"/>
+        <location filename="../ui/settings_window.py" line="1986"/>
         <source>(auto-detect)</source>
         <translation>(자동 감지)</translation>
     </message>
@@ -1130,42 +1130,37 @@
         <translation>창 규칙 설정</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1426"/>
-        <source>On Wayland a window cannot keep itself above the others. This adds a Plasma window rule that holds the overlay on top and shows it on every virtual desktop.</source>
-        <translation>Wayland에서는 창이 스스로 맨 앞에 머무를 수 없습니다. 오버레이를 항상 위에 두고 모든 가상 데스크톱에 표시하는 Plasma 창 규칙을 추가합니다.</translation>
-    </message>
-    <message>
-        <location filename="../ui/settings_window.py" line="1450"/>
+        <location filename="../ui/settings_window.py" line="1449"/>
         <source>Uninstall deletes all Refrain data and the Last.fm credentials, then shows the command that removes the program. This cannot be undone.</source>
         <translation>제거하면 모든 Refrain 데이터와 Last.fm 인증 정보가 삭제되고, 이어서 프로그램을 제거하는 명령어가 표시됩니다. 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1478"/>
+        <location filename="../ui/settings_window.py" line="1477"/>
         <source>The window rule is set up</source>
         <translation>창 규칙이 설정되었습니다</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1485"/>
+        <location filename="../ui/settings_window.py" line="1486"/>
         <source>The window rule could not be written. The live log says why.</source>
         <translation>창 규칙을 쓸 수 없습니다. 이유는 실시간 로그에 있습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1780"/>
+        <location filename="../ui/settings_window.py" line="1781"/>
         <source>Requesting authorization token…</source>
         <translation>인증 토큰 요청 중…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1839"/>
+        <location filename="../ui/settings_window.py" line="1840"/>
         <source>Connected as {user}. Scrobbling starts with the next song.</source>
         <translation>{user}(으)로 연결됨. 다음 곡부터 스크로블이 시작됩니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1843"/>
+        <location filename="../ui/settings_window.py" line="1844"/>
         <source>Connected. Scrobbling starts with the next song.</source>
         <translation>연결됨. 다음 곡부터 스크로블이 시작됩니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1845"/>
+        <location filename="../ui/settings_window.py" line="1846"/>
         <source>It stays paused while Privacy is set to Off.</source>
         <translation>개인정보 보호가 ‘꺼짐’으로 설정되어 있는 동안은 계속 일시 중지됩니다.</translation>
     </message>
@@ -1250,49 +1245,54 @@
         <translation>로그 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1438"/>
+        <location filename="../ui/settings_window.py" line="1425"/>
+        <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
+        <translation>Wayland에서는 창이 스스로 맨 앞에 머무를 수도, 놓인 위치를 기억할 수도 없습니다. 오버레이를 항상 위에 두고 모든 가상 데스크톱에 표시하며 같은 위치로 되돌려 놓는 Plasma 창 규칙을 추가합니다.</translation>
+    </message>
+    <message>
+        <location filename="../ui/settings_window.py" line="1437"/>
         <source>Maintenance</source>
         <translation>유지 관리</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1439"/>
-        <location filename="../ui/settings_window.py" line="2144"/>
+        <location filename="../ui/settings_window.py" line="1438"/>
+        <location filename="../ui/settings_window.py" line="2145"/>
         <source>Restart Refrain</source>
         <translation>Refrain 다시 시작</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1441"/>
+        <location filename="../ui/settings_window.py" line="1440"/>
         <source>Reset all settings to defaults</source>
         <translation>모든 설정을 기본값으로 초기화</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1444"/>
+        <location filename="../ui/settings_window.py" line="1443"/>
         <source>Uninstall Refrain…</source>
         <translation>Refrain 제거…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1459"/>
+        <location filename="../ui/settings_window.py" line="1458"/>
         <source>Developer</source>
         <translation>개발자</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1460"/>
-        <location filename="../ui/settings_window.py" line="1522"/>
+        <location filename="../ui/settings_window.py" line="1459"/>
+        <location filename="../ui/settings_window.py" line="1523"/>
         <source>Developer mode</source>
         <translation>개발자 모드</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1465"/>
+        <location filename="../ui/settings_window.py" line="1464"/>
         <source>Measures timings and how you use Refrain, on this computer only. Nothing is ever sent. The results are in the live-log window.</source>
         <translation>이 컴퓨터에서만 시간과 Refrain 사용 방식을 측정합니다. 어떤 것도 전송되지 않습니다. 결과는 실시간 로그 창에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1523"/>
+        <location filename="../ui/settings_window.py" line="1524"/>
         <source>Turn on developer mode?</source>
         <translation>개발자 모드를 켤까요?</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1526"/>
+        <location filename="../ui/settings_window.py" line="1527"/>
         <source>Refrain then measures its own timings and how you use it: which windows, tabs and buttons, and for how long. Never song titles or anything you type.
 
 Everything stays on this computer and is never sent anywhere. Measuring costs a little performance. You can turn it off again under Advanced.</source>
@@ -1301,22 +1301,22 @@ Everything stays on this computer and is never sent anywhere. Measuring costs a 
 모든 데이터는 이 컴퓨터에만 남고 어디로도 전송되지 않습니다. 측정에는 약간의 성능 비용이 듭니다. ‘고급’에서 언제든 다시 끌 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1534"/>
+        <location filename="../ui/settings_window.py" line="1535"/>
         <source>Turn on</source>
         <translation>켜기</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1598"/>
+        <location filename="../ui/settings_window.py" line="1599"/>
         <source>Checking…</source>
         <translation>확인 중…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1618"/>
+        <location filename="../ui/settings_window.py" line="1619"/>
         <source>Reset all settings</source>
         <translation>모든 설정 초기화</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1621"/>
+        <location filename="../ui/settings_window.py" line="1622"/>
         <source>Reset every setting to its default? All three Discord Application IDs (default + per-source), your connected Last.fm account and your Recently played list stay untouched — everything else (sources, privacy, autostart, advanced) goes back to the shipped defaults.
 
 The reset is saved right away, and changes you haven&apos;t saved yet are dropped.</source>
@@ -1325,47 +1325,47 @@ The reset is saved right away, and changes you haven&apos;t saved yet are droppe
 초기화는 즉시 저장되며, 아직 저장하지 않은 변경 사항은 사라집니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1633"/>
+        <location filename="../ui/settings_window.py" line="1634"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1660"/>
+        <location filename="../ui/settings_window.py" line="1661"/>
         <source>Unsaved changes</source>
         <translation>저장하지 않은 변경 사항</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1661"/>
+        <location filename="../ui/settings_window.py" line="1662"/>
         <source>You changed settings that aren&apos;t saved yet.</source>
         <translation>아직 저장하지 않은 설정 변경 사항이 있습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1662"/>
+        <location filename="../ui/settings_window.py" line="1663"/>
         <source>Save</source>
         <translation>저장</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1663"/>
+        <location filename="../ui/settings_window.py" line="1664"/>
         <source>Discard</source>
         <translation>저장 안 함</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1664"/>
+        <location filename="../ui/settings_window.py" line="1665"/>
         <source>Keep editing</source>
         <translation>계속 편집</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1691"/>
+        <location filename="../ui/settings_window.py" line="1692"/>
         <source>(no data files found)</source>
         <translation>(데이터 파일 없음)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1697"/>
+        <location filename="../ui/settings_window.py" line="1698"/>
         <source>Uninstall Refrain</source>
         <translation>Refrain 제거</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1700"/>
+        <location filename="../ui/settings_window.py" line="1701"/>
         <source>This permanently deletes all Refrain data and the Last.fm credentials from your keyring:
 
 {listing}
@@ -1388,38 +1388,38 @@ Refrain will close. This cannot be undone.</source>
 Refrain이 종료됩니다. 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1707"/>
+        <location filename="../ui/settings_window.py" line="1708"/>
         <source>Uninstall</source>
         <translation>제거</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1725"/>
+        <location filename="../ui/settings_window.py" line="1726"/>
         <source>Connected as {user}</source>
         <translation>연결됨: {user}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1728"/>
+        <location filename="../ui/settings_window.py" line="1729"/>
         <source>Connected</source>
         <translation>연결됨</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1735"/>
+        <location filename="../ui/settings_window.py" line="1736"/>
         <source>Not connected — re-enter the API key + secret, then Connect</source>
         <translation>연결되지 않음 — API 키와 Shared secret을 다시 입력한 후 ‘연결…’을 클릭하세요</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1773"/>
+        <location filename="../ui/settings_window.py" line="1774"/>
         <source>Enter your Last.fm API key and shared secret first. Use “Create API account” to register one (free).</source>
         <translation>먼저 Last.fm API 키와 Shared secret을 입력하세요. “API 계정 만들기”에서 무료로 등록할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1819"/>
-        <location filename="../ui/settings_window.py" line="1863"/>
+        <location filename="../ui/settings_window.py" line="1820"/>
+        <location filename="../ui/settings_window.py" line="1864"/>
         <source>Last.fm connection failed</source>
         <translation>Last.fm 연결 실패</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1864"/>
+        <location filename="../ui/settings_window.py" line="1865"/>
         <source>Could not connect to Last.fm:
 
 {error}</source>
@@ -1428,32 +1428,32 @@ Refrain이 종료됩니다. 이 작업은 되돌릴 수 없습니다.</translati
 {error}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2138"/>
+        <location filename="../ui/settings_window.py" line="2139"/>
         <source>Refrain restarts to apply the new language.</source>
         <translation>새 언어를 적용하려면 Refrain을 다시 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2146"/>
+        <location filename="../ui/settings_window.py" line="2147"/>
         <source>Save and restart</source>
         <translation>저장하고 다시 시작</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2172"/>
+        <location filename="../ui/settings_window.py" line="2173"/>
         <source>No browser selected</source>
         <translation>선택된 브라우저가 없습니다</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2174"/>
+        <location filename="../ui/settings_window.py" line="2175"/>
         <source>Pick at least one browser, or turn the browser source off to read none at all.</source>
         <translation>브라우저를 하나 이상 선택하거나, 전혀 읽지 않으려면 브라우저 소스를 끄세요.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2213"/>
+        <location filename="../ui/settings_window.py" line="2214"/>
         <source>Could not save settings</source>
         <translation>설정을 저장할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2215"/>
+        <location filename="../ui/settings_window.py" line="2216"/>
         <source>Refrain could not write to {path}:
 
 {error}
@@ -1466,12 +1466,12 @@ The settings you just changed will apply for this session but won&apos;t persist
 방금 변경한 설정은 이번 세션에는 적용되지만 다시 시작하면 유지되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2227"/>
+        <location filename="../ui/settings_window.py" line="2228"/>
         <source>Could not store Last.fm credentials</source>
         <translation>Last.fm 인증 정보를 저장할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2229"/>
+        <location filename="../ui/settings_window.py" line="2230"/>
         <source>Refrain could not store your Last.fm credentials, neither in the system keyring nor in {path}.
 
 Scrobbling works for this session, but you will have to connect Last.fm again after a restart.</source>
@@ -1535,7 +1535,7 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
     </message>
     <message>
         <location filename="../ui/status_window.py" line="619"/>
-        <location filename="../ui/status_window.py" line="1058"/>
+        <location filename="../ui/status_window.py" line="1068"/>
         <source>Songs you play show up here.</source>
         <translation>재생한 곡이 여기에 표시됩니다.</translation>
     </message>
@@ -1595,171 +1595,171 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
         <translation>일시 정지됨 · {source}</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="903"/>
+        <location filename="../ui/status_window.py" line="913"/>
         <source>Not set up yet</source>
         <translation>아직 설정하지 않음</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="904"/>
-        <location filename="../ui/status_window.py" line="935"/>
-        <location filename="../ui/status_window.py" line="941"/>
+        <location filename="../ui/status_window.py" line="914"/>
+        <location filename="../ui/status_window.py" line="945"/>
+        <location filename="../ui/status_window.py" line="951"/>
         <source>Set up…</source>
         <translation>설정…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="906"/>
+        <location filename="../ui/status_window.py" line="916"/>
         <source>The Discord app isn&apos;t running</source>
         <translation>Discord 앱이 실행되고 있지 않습니다</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="908"/>
+        <location filename="../ui/status_window.py" line="918"/>
         <source>Application ID rejected</source>
         <translation>Application ID가 거부되었습니다</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="909"/>
+        <location filename="../ui/status_window.py" line="919"/>
         <source>Fix…</source>
         <translation>수정…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="912"/>
+        <location filename="../ui/status_window.py" line="922"/>
         <source>Discord is open but not logged in. Log in to Discord to show your status.</source>
         <translation>Discord가 열려 있지만 로그인되어 있지 않습니다. 상태를 표시하려면 Discord에 로그인하세요.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="915"/>
+        <location filename="../ui/status_window.py" line="925"/>
         <source>Discord isn&apos;t answering right now</source>
         <translation>Discord가 지금 응답하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="917"/>
+        <location filename="../ui/status_window.py" line="927"/>
         <source>Ready — waiting for music</source>
         <translation>준비됨 — 음악 대기 중</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="919"/>
+        <location filename="../ui/status_window.py" line="929"/>
         <source>Visible on your profile</source>
         <translation>프로필에 표시 중</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="921"/>
+        <location filename="../ui/status_window.py" line="931"/>
         <source>Showing “Listening to music”</source>
         <translation>“Listening to music” 표시 중</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="923"/>
+        <location filename="../ui/status_window.py" line="933"/>
         <source>Showing the song as paused</source>
         <translation>곡을 일시정지 상태로 표시 중</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="925"/>
+        <location filename="../ui/status_window.py" line="935"/>
         <source>Hidden — sharing is off</source>
         <translation>숨김 — 공유가 꺼져 있음</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="927"/>
+        <location filename="../ui/status_window.py" line="937"/>
         <source>Checking…</source>
         <translation>확인 중…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="934"/>
+        <location filename="../ui/status_window.py" line="944"/>
         <source>Off</source>
         <translation>꺼짐</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="937"/>
+        <location filename="../ui/status_window.py" line="947"/>
         <source>Connected, but scrobbling is off</source>
         <translation>연결됨, 하지만 스크로블이 꺼져 있음</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="938"/>
+        <location filename="../ui/status_window.py" line="948"/>
         <source>Open Last.fm settings…</source>
         <translation>Last.fm 설정 열기…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="940"/>
+        <location filename="../ui/status_window.py" line="950"/>
         <source>Not connected yet</source>
         <translation>아직 연결되지 않음</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/status_window.py" line="944"/>
+        <location filename="../ui/status_window.py" line="954"/>
         <source>%n scrobble(s) waiting to be sent</source>
         <translation>
             <numerusform>전송 대기 중인 스크로블 %n개</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="946"/>
+        <location filename="../ui/status_window.py" line="956"/>
         <source>Sign-in expired</source>
         <translation>로그인이 만료됨</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="947"/>
+        <location filename="../ui/status_window.py" line="957"/>
         <source>Reconnect…</source>
         <translation>다시 연결…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="949"/>
+        <location filename="../ui/status_window.py" line="959"/>
         <source>Paused — sharing is off</source>
         <translation>일시 중지됨 — 공유가 꺼져 있음</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="951"/>
+        <location filename="../ui/status_window.py" line="961"/>
         <source>Scrobbling as {user}</source>
         <translation>{user}(으)로 스크로블 중</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="953"/>
+        <location filename="../ui/status_window.py" line="963"/>
         <source>Scrobbling</source>
         <translation>스크로블 중</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="961"/>
+        <location filename="../ui/status_window.py" line="971"/>
         <source>Refrain closed unexpectedly last time.</source>
         <translation>지난번에 Refrain이 예기치 않게 종료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="962"/>
+        <location filename="../ui/status_window.py" line="972"/>
         <source>The report is in &lt;a href=&quot;crash&quot;&gt;{path}&lt;/a&gt;.</source>
         <translation>보고서는 &lt;a href=&quot;crash&quot;&gt;{path}&lt;/a&gt;에 있습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="978"/>
+        <location filename="../ui/status_window.py" line="988"/>
         <source>You&apos;re all set.</source>
         <translation>모든 준비가 끝났습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="980"/>
+        <location filename="../ui/status_window.py" line="990"/>
         <source>Play a song in Apple Music — it shows up in Discord within a few seconds.</source>
         <translation>Apple Music에서 곡을 재생해 보세요 — 몇 초 안에 Discord에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1060"/>
+        <location filename="../ui/status_window.py" line="1070"/>
         <source>Recently played is off, so Refrain keeps no list of your songs.</source>
         <translation>최근 재생한 곡이 꺼져 있어 Refrain이 곡 목록을 보관하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1070"/>
+        <location filename="../ui/status_window.py" line="1080"/>
         <source>Resume sharing</source>
         <translation>공유 재개</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1073"/>
+        <location filename="../ui/status_window.py" line="1083"/>
         <source>Show your song in Discord and scrobble to Last.fm again.</source>
         <translation>Discord에 곡을 다시 표시하고 Last.fm 스크로블도 다시 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1076"/>
+        <location filename="../ui/status_window.py" line="1086"/>
         <source>Pause sharing</source>
         <translation>공유 일시 중지</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1079"/>
+        <location filename="../ui/status_window.py" line="1089"/>
         <source>Hide your Discord status and stop scrobbling until you resume.</source>
         <translation>다시 시작할 때까지 Discord 상태를 숨기고 스크로블을 중지합니다.</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1087"/>
+        <location filename="../ui/status_window.py" line="1097"/>
         <source>Refrain {version} is available.</source>
         <translation>Refrain {version}을(를) 사용할 수 있습니다.</translation>
     </message>

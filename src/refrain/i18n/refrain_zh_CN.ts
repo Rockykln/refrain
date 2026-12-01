@@ -228,7 +228,7 @@
     </message>
     <message>
         <location filename="../ui/history_window.py" line="449"/>
-        <location filename="../ui/history_window.py" line="1153"/>
+        <location filename="../ui/history_window.py" line="1160"/>
         <source>Now playing</source>
         <translation>正在播放</translation>
     </message>
@@ -280,26 +280,26 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/history_window.py" line="987"/>
+        <location filename="../ui/history_window.py" line="994"/>
         <source>%1 of %n song(s)</source>
         <translation>
             <numerusform>%n 首中的 %1 首</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/history_window.py" line="990"/>
+        <location filename="../ui/history_window.py" line="997"/>
         <source>Last %n song(s)</source>
         <translation>
             <numerusform>最近 %n 首歌曲</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="998"/>
+        <location filename="../ui/history_window.py" line="1005"/>
         <source>Turn it on under Settings → Recently played to see what you played.</source>
         <translation>在“设置 → 最近播放”中开启，即可查看播放过的内容。</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1201"/>
+        <location filename="../ui/history_window.py" line="1218"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -344,58 +344,58 @@
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="997"/>
+        <location filename="../ui/history_window.py" line="1004"/>
         <source>History is turned off</source>
         <translation>历史记录已关闭</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1001"/>
+        <location filename="../ui/history_window.py" line="1008"/>
         <source>No songs yet</source>
         <translation>还没有歌曲</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1001"/>
+        <location filename="../ui/history_window.py" line="1008"/>
         <source>Play something and it shows up here.</source>
         <translation>播放点什么，就会显示在这里。</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1003"/>
+        <location filename="../ui/history_window.py" line="1010"/>
         <source>No matches</source>
         <translation>没有匹配项</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1003"/>
+        <location filename="../ui/history_window.py" line="1010"/>
         <source>Try a different search or source.</source>
         <translation>请尝试其他搜索词或来源。</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1116"/>
+        <location filename="../ui/history_window.py" line="1123"/>
         <source>All sources</source>
         <translation>所有来源</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1134"/>
+        <location filename="../ui/history_window.py" line="1141"/>
         <source>Today</source>
         <translation>今天</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1136"/>
+        <location filename="../ui/history_window.py" line="1143"/>
         <source>Yesterday</source>
         <translation>昨天</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1195"/>
-        <location filename="../ui/history_window.py" line="1198"/>
+        <location filename="../ui/history_window.py" line="1212"/>
+        <location filename="../ui/history_window.py" line="1215"/>
         <source>Clear history</source>
         <translation>清除历史记录</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1196"/>
+        <location filename="../ui/history_window.py" line="1213"/>
         <source>Remove every song from the history?</source>
         <translation>要从历史记录中移除所有歌曲吗？</translation>
     </message>
     <message>
-        <location filename="../ui/history_window.py" line="1197"/>
+        <location filename="../ui/history_window.py" line="1214"/>
         <source>This cannot be undone.</source>
         <translation>此操作无法撤销。</translation>
     </message>
@@ -508,32 +508,32 @@
 <context>
     <name>OverlayWindow</name>
     <message>
-        <location filename="../ui/overlay_window.py" line="244"/>
+        <location filename="../ui/overlay_window.py" line="260"/>
         <source>Previous song</source>
         <translation>上一首</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="247"/>
+        <location filename="../ui/overlay_window.py" line="263"/>
         <source>Play or pause</source>
         <translation>播放或暂停</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="250"/>
+        <location filename="../ui/overlay_window.py" line="266"/>
         <source>Next song</source>
         <translation>下一首</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="253"/>
+        <location filename="../ui/overlay_window.py" line="269"/>
         <source>Back to the Status window</source>
         <translation>返回状态窗口</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="388"/>
+        <location filename="../ui/overlay_window.py" line="403"/>
         <source>Nothing playing</source>
         <translation>未在播放</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="440"/>
+        <location filename="../ui/overlay_window.py" line="455"/>
         <source>Estimated from where the song was before Refrain restarted</source>
         <translation>根据 Refrain 重启前的播放位置估算</translation>
     </message>
@@ -573,8 +573,8 @@
     <message>
         <location filename="../ui/settings_window.py" line="639"/>
         <location filename="../ui/settings_window.py" line="969"/>
-        <location filename="../ui/settings_window.py" line="1771"/>
-        <location filename="../ui/settings_window.py" line="1846"/>
+        <location filename="../ui/settings_window.py" line="1772"/>
+        <location filename="../ui/settings_window.py" line="1847"/>
         <source>Last.fm</source>
         <translation>Last.fm</translation>
     </message>
@@ -593,10 +593,10 @@
         <location filename="../ui/settings_window.py" line="933"/>
         <location filename="../ui/settings_window.py" line="944"/>
         <location filename="../ui/settings_window.py" line="961"/>
-        <location filename="../ui/settings_window.py" line="1535"/>
-        <location filename="../ui/settings_window.py" line="1634"/>
-        <location filename="../ui/settings_window.py" line="1708"/>
-        <location filename="../ui/settings_window.py" line="2147"/>
+        <location filename="../ui/settings_window.py" line="1536"/>
+        <location filename="../ui/settings_window.py" line="1635"/>
+        <location filename="../ui/settings_window.py" line="1709"/>
+        <location filename="../ui/settings_window.py" line="2148"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -874,7 +874,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1036"/>
-        <location filename="../ui/settings_window.py" line="1739"/>
+        <location filename="../ui/settings_window.py" line="1740"/>
         <source>Not connected</source>
         <translation>未连接</translation>
     </message>
@@ -885,8 +885,8 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1039"/>
-        <location filename="../ui/settings_window.py" line="1737"/>
-        <location filename="../ui/settings_window.py" line="1740"/>
+        <location filename="../ui/settings_window.py" line="1738"/>
+        <location filename="../ui/settings_window.py" line="1741"/>
         <source>Connect…</source>
         <translation>连接…</translation>
     </message>
@@ -958,7 +958,7 @@
     <message>
         <location filename="../ui/settings_window.py" line="1173"/>
         <location filename="../ui/settings_window.py" line="1185"/>
-        <location filename="../ui/settings_window.py" line="1985"/>
+        <location filename="../ui/settings_window.py" line="1986"/>
         <source>(auto-detect)</source>
         <translation>（自动检测）</translation>
     </message>
@@ -1169,64 +1169,59 @@
         <translation>设置窗口规则</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1426"/>
-        <source>On Wayland a window cannot keep itself above the others. This adds a Plasma window rule that holds the overlay on top and shows it on every virtual desktop.</source>
-        <translation>在 Wayland 下，窗口无法让自己始终置顶。此操作会添加一条 Plasma 窗口规则，让悬浮窗保持在最前，并显示在每个虚拟桌面上。</translation>
-    </message>
-    <message>
-        <location filename="../ui/settings_window.py" line="1438"/>
+        <location filename="../ui/settings_window.py" line="1437"/>
         <source>Maintenance</source>
         <translation>维护</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1439"/>
-        <location filename="../ui/settings_window.py" line="2144"/>
+        <location filename="../ui/settings_window.py" line="1438"/>
+        <location filename="../ui/settings_window.py" line="2145"/>
         <source>Restart Refrain</source>
         <translation>重启 Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1441"/>
+        <location filename="../ui/settings_window.py" line="1440"/>
         <source>Reset all settings to defaults</source>
         <translation>将所有设置重置为默认值</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1444"/>
+        <location filename="../ui/settings_window.py" line="1443"/>
         <source>Uninstall Refrain…</source>
         <translation>卸载 Refrain…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1459"/>
+        <location filename="../ui/settings_window.py" line="1458"/>
         <source>Developer</source>
         <translation>开发者</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1460"/>
-        <location filename="../ui/settings_window.py" line="1522"/>
+        <location filename="../ui/settings_window.py" line="1459"/>
+        <location filename="../ui/settings_window.py" line="1523"/>
         <source>Developer mode</source>
         <translation>开发者模式</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1465"/>
+        <location filename="../ui/settings_window.py" line="1464"/>
         <source>Measures timings and how you use Refrain, on this computer only. Nothing is ever sent. The results are in the live-log window.</source>
         <translation>仅在这台电脑上测量时间和你使用 Refrain 的方式，绝不会发送到任何地方。结果显示在实时日志窗口中。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1478"/>
+        <location filename="../ui/settings_window.py" line="1477"/>
         <source>The window rule is set up</source>
         <translation>窗口规则已设置</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1485"/>
+        <location filename="../ui/settings_window.py" line="1486"/>
         <source>The window rule could not be written. The live log says why.</source>
         <translation>无法写入窗口规则。实时日志中有原因。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1523"/>
+        <location filename="../ui/settings_window.py" line="1524"/>
         <source>Turn on developer mode?</source>
         <translation>要开启开发者模式吗？</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1526"/>
+        <location filename="../ui/settings_window.py" line="1527"/>
         <source>Refrain then measures its own timings and how you use it: which windows, tabs and buttons, and for how long. Never song titles or anything you type.
 
 Everything stays on this computer and is never sent anywhere. Measuring costs a little performance. You can turn it off again under Advanced.</source>
@@ -1235,22 +1230,22 @@ Everything stays on this computer and is never sent anywhere. Measuring costs a 
 所有数据都只留在这台电脑上，绝不会发送到任何地方。测量会消耗一点性能。你可以随时在“高级”中重新关闭。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1534"/>
+        <location filename="../ui/settings_window.py" line="1535"/>
         <source>Turn on</source>
         <translation>开启</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1598"/>
+        <location filename="../ui/settings_window.py" line="1599"/>
         <source>Checking…</source>
         <translation>正在检查…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1618"/>
+        <location filename="../ui/settings_window.py" line="1619"/>
         <source>Reset all settings</source>
         <translation>重置所有设置</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1621"/>
+        <location filename="../ui/settings_window.py" line="1622"/>
         <source>Reset every setting to its default? All three Discord Application IDs (default + per-source), your connected Last.fm account and your Recently played list stay untouched — everything else (sources, privacy, autostart, advanced) goes back to the shipped defaults.
 
 The reset is saved right away, and changes you haven&apos;t saved yet are dropped.</source>
@@ -1259,47 +1254,47 @@ The reset is saved right away, and changes you haven&apos;t saved yet are droppe
 重置会立即保存，你尚未保存的更改将被丢弃。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1633"/>
+        <location filename="../ui/settings_window.py" line="1634"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1660"/>
+        <location filename="../ui/settings_window.py" line="1661"/>
         <source>Unsaved changes</source>
         <translation>未保存的更改</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1661"/>
+        <location filename="../ui/settings_window.py" line="1662"/>
         <source>You changed settings that aren&apos;t saved yet.</source>
         <translation>你更改了一些尚未保存的设置。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1662"/>
+        <location filename="../ui/settings_window.py" line="1663"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1663"/>
+        <location filename="../ui/settings_window.py" line="1664"/>
         <source>Discard</source>
         <translation>放弃</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1664"/>
+        <location filename="../ui/settings_window.py" line="1665"/>
         <source>Keep editing</source>
         <translation>继续编辑</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1691"/>
+        <location filename="../ui/settings_window.py" line="1692"/>
         <source>(no data files found)</source>
         <translation>（未找到数据文件）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1697"/>
+        <location filename="../ui/settings_window.py" line="1698"/>
         <source>Uninstall Refrain</source>
         <translation>卸载 Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1700"/>
+        <location filename="../ui/settings_window.py" line="1701"/>
         <source>This permanently deletes all Refrain data and the Last.fm credentials from your keyring:
 
 {listing}
@@ -1322,67 +1317,67 @@ Refrain will close. This cannot be undone.</source>
 Refrain 将会关闭。此操作无法撤销。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1707"/>
+        <location filename="../ui/settings_window.py" line="1708"/>
         <source>Uninstall</source>
         <translation>卸载</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1725"/>
+        <location filename="../ui/settings_window.py" line="1726"/>
         <source>Connected as {user}</source>
         <translation>已以 {user} 身份连接</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1728"/>
+        <location filename="../ui/settings_window.py" line="1729"/>
         <source>Connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1780"/>
+        <location filename="../ui/settings_window.py" line="1781"/>
         <source>Requesting authorization token…</source>
         <translation>正在请求授权令牌…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1839"/>
+        <location filename="../ui/settings_window.py" line="1840"/>
         <source>Connected as {user}. Scrobbling starts with the next song.</source>
         <translation>已以 {user} 身份连接。将从下一首歌曲开始记录播放。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1843"/>
+        <location filename="../ui/settings_window.py" line="1844"/>
         <source>Connected. Scrobbling starts with the next song.</source>
         <translation>已连接。将从下一首歌曲开始记录播放。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1845"/>
+        <location filename="../ui/settings_window.py" line="1846"/>
         <source>It stays paused while Privacy is set to Off.</source>
         <translation>只要“隐私”设置为“关闭”，就会一直保持暂停。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2138"/>
+        <location filename="../ui/settings_window.py" line="2139"/>
         <source>Refrain restarts to apply the new language.</source>
         <translation>Refrain 将重启以应用新语言。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2146"/>
+        <location filename="../ui/settings_window.py" line="2147"/>
         <source>Save and restart</source>
         <translation>保存并重启</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2172"/>
+        <location filename="../ui/settings_window.py" line="2173"/>
         <source>No browser selected</source>
         <translation>未选择浏览器</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2174"/>
+        <location filename="../ui/settings_window.py" line="2175"/>
         <source>Pick at least one browser, or turn the browser source off to read none at all.</source>
         <translation>请至少选择一个浏览器，或关闭浏览器来源以完全不读取。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2227"/>
+        <location filename="../ui/settings_window.py" line="2228"/>
         <source>Could not store Last.fm credentials</source>
         <translation>无法保存 Last.fm 凭据</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2229"/>
+        <location filename="../ui/settings_window.py" line="2230"/>
         <source>Refrain could not store your Last.fm credentials, neither in the system keyring nor in {path}.
 
 Scrobbling works for this session, but you will have to connect Last.fm again after a restart.</source>
@@ -1392,7 +1387,7 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="943"/>
-        <location filename="../ui/settings_window.py" line="1729"/>
+        <location filename="../ui/settings_window.py" line="1730"/>
         <source>Disconnect</source>
         <translation>断开连接</translation>
     </message>
@@ -1432,28 +1427,33 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
         <translation>新语言需要重启；Refrain 会在重启前询问你。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1450"/>
+        <location filename="../ui/settings_window.py" line="1425"/>
+        <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
+        <translation>在 Wayland 下，窗口既无法让自己始终置顶，也无法记住自己被放在哪里。此操作会添加一条 Plasma 窗口规则，让悬浮窗保持在最前，显示在每个虚拟桌面上，并把它恢复到同一位置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/settings_window.py" line="1449"/>
         <source>Uninstall deletes all Refrain data and the Last.fm credentials, then shows the command that removes the program. This cannot be undone.</source>
         <translation>卸载会删除所有 Refrain 数据和 Last.fm 凭据，然后显示用于移除程序本身的命令。此操作无法撤销。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1735"/>
+        <location filename="../ui/settings_window.py" line="1736"/>
         <source>Not connected — re-enter the API key + secret, then Connect</source>
         <translation>未连接——请重新输入 API 密钥和共享密钥，然后点击“连接”</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1773"/>
+        <location filename="../ui/settings_window.py" line="1774"/>
         <source>Enter your Last.fm API key and shared secret first. Use “Create API account” to register one (free).</source>
         <translation>请先输入你的 Last.fm API 密钥和共享密钥。可通过“创建 API 账户”免费注册一个。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1819"/>
-        <location filename="../ui/settings_window.py" line="1863"/>
+        <location filename="../ui/settings_window.py" line="1820"/>
+        <location filename="../ui/settings_window.py" line="1864"/>
         <source>Last.fm connection failed</source>
         <translation>Last.fm 连接失败</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1864"/>
+        <location filename="../ui/settings_window.py" line="1865"/>
         <source>Could not connect to Last.fm:
 
 {error}</source>
@@ -1462,12 +1462,12 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
 {error}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2213"/>
+        <location filename="../ui/settings_window.py" line="2214"/>
         <source>Could not save settings</source>
         <translation>无法保存设置</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2215"/>
+        <location filename="../ui/settings_window.py" line="2216"/>
         <source>Refrain could not write to {path}:
 
 {error}
@@ -1535,7 +1535,7 @@ The settings you just changed will apply for this session but won&apos;t persist
     </message>
     <message>
         <location filename="../ui/status_window.py" line="619"/>
-        <location filename="../ui/status_window.py" line="1058"/>
+        <location filename="../ui/status_window.py" line="1068"/>
         <source>Songs you play show up here.</source>
         <translation>你播放的歌曲会显示在这里。</translation>
     </message>
@@ -1595,171 +1595,171 @@ The settings you just changed will apply for this session but won&apos;t persist
         <translation>已暂停 · {source}</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="903"/>
+        <location filename="../ui/status_window.py" line="913"/>
         <source>Not set up yet</source>
         <translation>尚未设置</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="904"/>
-        <location filename="../ui/status_window.py" line="935"/>
-        <location filename="../ui/status_window.py" line="941"/>
+        <location filename="../ui/status_window.py" line="914"/>
+        <location filename="../ui/status_window.py" line="945"/>
+        <location filename="../ui/status_window.py" line="951"/>
         <source>Set up…</source>
         <translation>设置…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="906"/>
+        <location filename="../ui/status_window.py" line="916"/>
         <source>The Discord app isn&apos;t running</source>
         <translation>Discord 应用未运行</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="908"/>
+        <location filename="../ui/status_window.py" line="918"/>
         <source>Application ID rejected</source>
         <translation>Application ID 被拒绝</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="909"/>
+        <location filename="../ui/status_window.py" line="919"/>
         <source>Fix…</source>
         <translation>修复…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="912"/>
+        <location filename="../ui/status_window.py" line="922"/>
         <source>Discord is open but not logged in. Log in to Discord to show your status.</source>
         <translation>Discord 已打开，但尚未登录。请登录 Discord 以显示你的状态。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="915"/>
+        <location filename="../ui/status_window.py" line="925"/>
         <source>Discord isn&apos;t answering right now</source>
         <translation>Discord 目前没有响应</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="917"/>
+        <location filename="../ui/status_window.py" line="927"/>
         <source>Ready — waiting for music</source>
         <translation>已就绪——等待音乐</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="919"/>
+        <location filename="../ui/status_window.py" line="929"/>
         <source>Visible on your profile</source>
         <translation>资料中可见</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="921"/>
+        <location filename="../ui/status_window.py" line="931"/>
         <source>Showing “Listening to music”</source>
         <translation>正在显示“Listening to music”</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="923"/>
+        <location filename="../ui/status_window.py" line="933"/>
         <source>Showing the song as paused</source>
         <translation>歌曲显示为已暂停</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="925"/>
+        <location filename="../ui/status_window.py" line="935"/>
         <source>Hidden — sharing is off</source>
         <translation>已隐藏——共享已关闭</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="927"/>
+        <location filename="../ui/status_window.py" line="937"/>
         <source>Checking…</source>
         <translation>正在检查…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="934"/>
+        <location filename="../ui/status_window.py" line="944"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="937"/>
+        <location filename="../ui/status_window.py" line="947"/>
         <source>Connected, but scrobbling is off</source>
         <translation>已连接，但记录播放已关闭</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="938"/>
+        <location filename="../ui/status_window.py" line="948"/>
         <source>Open Last.fm settings…</source>
         <translation>打开 Last.fm 设置…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="940"/>
+        <location filename="../ui/status_window.py" line="950"/>
         <source>Not connected yet</source>
         <translation>尚未连接</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/status_window.py" line="944"/>
+        <location filename="../ui/status_window.py" line="954"/>
         <source>%n scrobble(s) waiting to be sent</source>
         <translation>
             <numerusform>%n 条待发送的播放记录</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="946"/>
+        <location filename="../ui/status_window.py" line="956"/>
         <source>Sign-in expired</source>
         <translation>登录已过期</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="947"/>
+        <location filename="../ui/status_window.py" line="957"/>
         <source>Reconnect…</source>
         <translation>重新连接…</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="949"/>
+        <location filename="../ui/status_window.py" line="959"/>
         <source>Paused — sharing is off</source>
         <translation>已暂停——共享已关闭</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="951"/>
+        <location filename="../ui/status_window.py" line="961"/>
         <source>Scrobbling as {user}</source>
         <translation>正在以 {user} 身份记录播放</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="953"/>
+        <location filename="../ui/status_window.py" line="963"/>
         <source>Scrobbling</source>
         <translation>正在记录播放</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="961"/>
+        <location filename="../ui/status_window.py" line="971"/>
         <source>Refrain closed unexpectedly last time.</source>
         <translation>Refrain 上次意外关闭。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="962"/>
+        <location filename="../ui/status_window.py" line="972"/>
         <source>The report is in &lt;a href=&quot;crash&quot;&gt;{path}&lt;/a&gt;.</source>
         <translation>报告位于 &lt;a href=&quot;crash&quot;&gt;{path}&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="978"/>
+        <location filename="../ui/status_window.py" line="988"/>
         <source>You&apos;re all set.</source>
         <translation>一切就绪。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="980"/>
+        <location filename="../ui/status_window.py" line="990"/>
         <source>Play a song in Apple Music — it shows up in Discord within a few seconds.</source>
         <translation>在 Apple Music 中播放一首歌——几秒内就会出现在 Discord 里。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1060"/>
+        <location filename="../ui/status_window.py" line="1070"/>
         <source>Recently played is off, so Refrain keeps no list of your songs.</source>
         <translation>最近播放已关闭，因此 Refrain 不会保留你的歌曲列表。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1070"/>
+        <location filename="../ui/status_window.py" line="1080"/>
         <source>Resume sharing</source>
         <translation>恢复共享</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1073"/>
+        <location filename="../ui/status_window.py" line="1083"/>
         <source>Show your song in Discord and scrobble to Last.fm again.</source>
         <translation>重新在 Discord 中显示你的歌曲，并恢复向 Last.fm 记录播放。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1076"/>
+        <location filename="../ui/status_window.py" line="1086"/>
         <source>Pause sharing</source>
         <translation>暂停共享</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1079"/>
+        <location filename="../ui/status_window.py" line="1089"/>
         <source>Hide your Discord status and stop scrobbling until you resume.</source>
         <translation>隐藏你的 Discord 状态并停止记录播放，直到你恢复共享。</translation>
     </message>
     <message>
-        <location filename="../ui/status_window.py" line="1087"/>
+        <location filename="../ui/status_window.py" line="1097"/>
         <source>Refrain {version} is available.</source>
         <translation>Refrain {version} 现已可用。</translation>
     </message>

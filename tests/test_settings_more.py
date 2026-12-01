@@ -496,6 +496,17 @@ def test_a_rule_that_cannot_be_written_says_where_to_look(monkeypatch, win):
     assert "live log" in win.overlay_rule_hint.text()
 
 
+def test_a_complaint_goes_away_once_the_rule_is_written(monkeypatch, win):
+    """The hint is the explanation again, not an error from a try before."""
+    monkeypatch.setattr(sw.kwin_rule, "install", lambda: False)
+    win.overlay_rule_btn.click()
+    assert "live log" in win.overlay_rule_hint.text()
+    monkeypatch.setattr(sw.kwin_rule, "install", lambda: True)
+    win.overlay_rule_btn.click()
+    assert "live log" not in win.overlay_rule_hint.text()
+    assert "window rule" in win.overlay_rule_hint.text()
+
+
 def test_a_rule_that_is_already_there_is_not_offered_again(monkeypatch):
     monkeypatch.setattr(sw.kwin_rule, "is_installed", lambda: True)
     window = sw.SettingsWindow(Config())

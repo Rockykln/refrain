@@ -1421,13 +1421,12 @@ class SettingsWindow(QDialog):
         self.overlay_rule_btn = QPushButton(self.tr("Set up the window rule"))
         self.overlay_rule_btn.clicked.connect(self._on_overlay_rule_clicked)
         of.addRow(_row_with_buttons(self.overlay_rule_btn))
-        self.overlay_rule_hint = _hint(
-            self.tr(
-                "On Wayland a window cannot keep itself above the others. This adds a "
-                "Plasma window rule that holds the overlay on top and shows it on every "
-                "virtual desktop."
-            )
+        self._overlay_rule_text = self.tr(
+            "On Wayland a window cannot keep itself above the others, or remember where "
+            "it was put. This adds a Plasma window rule that holds the overlay on top, "
+            "shows it on every virtual desktop and brings it back to the same spot."
         )
+        self.overlay_rule_hint = _hint(self._overlay_rule_text)
         of.addRow(self.overlay_rule_hint)
         self.overlay_group.setVisible(kwin_rule.is_plasma())
         if kwin_rule.is_installed():
@@ -1476,6 +1475,8 @@ class SettingsWindow(QDialog):
     def _overlay_rule_is_set(self) -> None:
         self.overlay_rule_btn.setEnabled(False)
         self.overlay_rule_btn.setText(self.tr("The window rule is set up"))
+        # A complaint from an earlier try has no business standing here.
+        self.overlay_rule_hint.setText(self._overlay_rule_text)
 
     def _on_overlay_rule_clicked(self) -> None:
         if kwin_rule.install():
