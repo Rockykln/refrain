@@ -44,6 +44,10 @@ lists every version and why.
 
 ### Fixed
 
+- **The Refrain icon on the Discord card is the current one again.**
+  It had been pinned to the drawing from v0.2.1, whose own rounded
+  corners left dark gaps inside Discord's. The card now gets a drawing
+  that goes edge to edge, so Discord can round it itself.
 - **Covers are sharp on a scaled screen, and stay put between two songs
   off one album.** A cover was prepared for the screen the window
   reported before the compositor had put it anywhere, which is never a

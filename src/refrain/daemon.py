@@ -59,10 +59,12 @@ _BUTTON_URL_MAX = 512
 # Refrain's own icon, for the Discord cover. Discord fetches it, so it has to
 # be a public address; it is pinned to the commit that last changed the file,
 # because a moving address would empty that corner in every running copy of
-# Refrain the day the file is renamed.
+# Refrain the day the file is renamed. It is a drawing of its own: Discord
+# rounds the card images itself, so this one goes edge to edge, where the app
+# icon is a squircle with a shadow.
 _REFRAIN_ICON_URL = (
     "https://raw.githubusercontent.com/Rockykln/refrain/"
-    "6b339ba8939ec7314de6ab07f58d6daab5dfbb1b/src/refrain/assets/icons/refrain.png"
+    "26107a7ea175a54e23e8bb4d454ce89de008d1a5/docs/discord-card-icon.png"
 )
 _REFRAIN_URL = "https://refrain.rockykln.com"
 
