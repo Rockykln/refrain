@@ -103,9 +103,11 @@ def _write(path: Path, parser: configparser.ConfigParser) -> None:
     # A symlink is the user's doing — a dotfile manager, say. Replacing
     # it would leave the real file without the rule.
     path = path.resolve() if path.is_symlink() else path
-    mode = 0o600
-    with contextlib.suppress(OSError):
+    try:
         mode = path.stat().st_mode & 0o777
+    except OSError:
+        # No mode to keep: the file is new, or stat refused to say.
+        mode = 0o600
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".refrain-tmp")
     with contextlib.suppress(FileNotFoundError):
