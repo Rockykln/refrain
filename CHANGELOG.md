@@ -9,8 +9,44 @@ lists every version and why.
 
 ## [Unreleased]
 
+### Added
+
+- **An overlay window with the controls.** The button next to Previous,
+  Play and Next in the Status window switches to a small frameless
+  window that holds the cover, the song, a seek bar with both times and
+  the same controls. The Refrain windows step aside while it is up, and
+  its right-hand button brings them back. Desktops can bind a key to it:
+  `ToggleOverlay` on `io.github.Rockykln.Refrain` shows it and hides it
+  again. Notifications stay quiet while it is on screen, as they already
+  do for the Status window. Keeping it above other windows and on every
+  virtual desktop is the desktop's to grant — on Plasma, *Settings →
+  Advanced → Overlay* writes that window rule for you, and
+  [docs/interface.md](docs/interface.md) shows the manual way. The same
+  rule keeps the spot you drag it to: Wayland gives a window no way to
+  place itself, so the compositor is asked to remember it. The panel has
+  one size and no handles, and a song title too long for it scrolls past
+  twice, the way the Status window does it.
+- **The tray menu switches to the overlay too.** The entry under Next
+  says where the click leads and turns into *Back to the Status window*
+  while the overlay is up.
+- **The seek bar seeks.** Click anywhere on it, or drag it, and the song
+  jumps there. The player it came from is the only one asked: a position
+  belongs to one song, unlike Play or Next. A player that says it cannot
+  seek is not asked at all, and a position past the end lands on the end.
+
 ### Fixed
 
+- **Covers are sharp on a scaled screen, and stay put between two songs
+  off one album.** A cover was prepared for the screen the window
+  reported before the compositor had put it anywhere, which is never a
+  scaled one, and in the overlay it then covered a quarter of its
+  square. The cover is now read for the screen it will appear on, again
+  if that screen changes, and the overlay keeps the picture it has until
+  a different one is announced.
+- **A new icon for your Discord application shows up at once.** Refrain
+  remembers the application's name and icon for four hours, and an icon
+  changed in the Developer Portal left the old picture on the card until
+  that ran out. Apply in Settings now always asks Discord again.
 - **Enter in Settings saves again instead of opening a web page.** In a
   dialog, Qt lets any button answer Enter, and *Open Discord Developer
   Portal* had taken that from OK — on every tab, even the ones that

@@ -15,6 +15,7 @@ control, a reworded hint).
 | `settings-updates.png`  | Auto-check, current / latest version, last-checked, the inline release-notes pane |
 | `settings-advanced.png` | Poll interval, notification delay, language, log level, restart / reset / uninstall |
 | `status.png`            | The Status window: the song playing now, player controls, the Discord and Last.fm lines, Recently played, *Pause sharing*, *Settings…* |
+| `overlay.png`           | The overlay: cover, song, seek bar with both times, the controls and the button back to the Status window |
 | `legal.png`             | The Legal notice behind the footer's *Legal* button                           |
 | `welcome.png`           | First-run wizard, with both live diagnostics resolved rather than mid-check    |
 | `update-dialog.png`     | The update-available popup                                                    |

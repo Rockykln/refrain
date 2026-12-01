@@ -174,6 +174,7 @@ def render(version: str, suffix: str) -> None:
     from refrain.ui.history_window import HistoryWindow
     from refrain.ui.legal_dialog import LegalDialog
     from refrain.ui.log_window import LogWindow
+    from refrain.ui.overlay_window import OverlayWindow
     from refrain.ui.status_window import StatusWindow
     from refrain.ui.tray import TrayIcon
     from refrain.ui.welcome_dialog import WelcomeDialog
@@ -321,6 +322,15 @@ def render(version: str, suffix: str) -> None:
     window.set_progress(45_000, 214_000)
     window.resize(520, 520)
     shot(window, "status")
+
+    overlay = OverlayWindow()
+    overlay.set_track(playing)
+    overlay.set_cover("https://example.invalid/cover/0.jpg")
+    overlay.set_progress(45_000, 214_000)
+    shot(overlay, "overlay")
+    # Its marquee drives a timer; a timer outliving its widget takes the
+    # process down on the way out.
+    overlay.deleteLater()
 
     class Bridge(QObject):
         log_record = Signal(str, int)

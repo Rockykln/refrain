@@ -1,7 +1,8 @@
 # Interface
 
 A tour of what Refrain puts on your screen: the tray icon and its menu,
-the Status window, the Recently played list and the desktop notifications.
+the Status window, the overlay, the Recently played list and the desktop
+notifications.
 
 ## Tray
 
@@ -89,6 +90,71 @@ icon, and when you start Refrain again while it is already running. A
 start at login (`--silent`, what autostart uses) stays in the tray and
 opens it only when something needs you — Discord not set up, the
 Application ID rejected, the Last.fm sign-in expired — once per problem.
+
+## Overlay
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/overlay-light.png"/>
+    <img src="screenshots/overlay.png" alt="The overlay" width="520"/>
+  </picture>
+</p>
+
+The button to the right of the player controls swaps the Status window
+for a small frameless strip: the cover, the song, a seek bar with the
+time played and the song's length, and the same Previous, Play/Pause and
+Next. The tray menu has the same switch, under Next. The other Refrain
+windows step aside while it is up; the button on its right brings the
+Status window back. Drag it by its background to move it. Notifications
+stay quiet while it is on screen, as they do for the Status window.
+
+The strip has one size and cannot be resized. A song title or artist too
+long for it scrolls past twice and then stands elided, and hovering it
+sends it round once more.
+
+Click anywhere on the seek bar, or drag it, to jump to that point in the
+song. The grip only appears while the pointer is on the bar. A player
+that cannot seek — Bluetooth, for one — shows the bar without it.
+
+### A key of your own
+
+Refrain claims no key combination: on Wayland those belong to the
+desktop. It offers the switch on its session-bus name instead, so the
+desktop can bind a key to this command:
+
+```sh
+gdbus call --session --dest io.github.Rockykln.Refrain \
+  --object-path /io/github/Rockykln/Refrain \
+  --method io.github.Rockykln.Refrain.ToggleOverlay
+```
+
+On Plasma: *System Settings → Keyboard → Shortcuts → Add Command*.
+
+### Above everything, on every desktop
+
+Whether a window may stay above others, or follow you to every virtual
+desktop, is the desktop's call — a Wayland application cannot take
+either for itself. On X11 the overlay stays on top by itself.
+
+On Plasma a window rule grants both, and *Settings → Advanced →
+Overlay → Set up the window rule* writes it for you: it adds one rule
+to your own `kwinrulesrc`, next to any rule you already have, and asks
+KWin to read the file again. The rule matches the window titled
+`Refrain`, so it leaves the other Refrain windows alone.
+
+It also asks KWin to **remember the position**. A Wayland window cannot
+place itself or even read where it is, so the spot you drag the overlay
+to is the compositor's to keep — with the rule in place, it comes back
+there every time you call it up again. Without the rule it lands
+wherever the compositor puts it. KWin keeps that spot for as long as it
+runs; after a logout it starts over.
+
+By hand it is *System Settings → Window Management → Window Rules*: add
+a rule, use *Detect Window Properties*, pick the overlay, then set
+*Keep above other windows* to **Force / Yes**, *Virtual Desktops* to
+**Force / All Desktops** and *Position* to **Remember**.
+
+Other desktops have no equivalent, so the group is not shown there.
 
 ## Recently played
 
