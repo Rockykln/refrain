@@ -352,8 +352,25 @@ def test_the_players_clock_leaves_a_bar_in_hand_alone(window, app):
     window.set_progress(1000, 200000)
     assert window.bar.value() == held
     QTest.mouseRelease(window.bar, Qt.MouseButton.LeftButton, pos=QPoint(window.bar.width() - 5, 6))
+    asked = window.bar.value()
     window.set_progress(1000, 200000)
-    assert window.bar.value() == 1000, "and takes over again once it is let go"
+    assert window.bar.value() == asked, "a tick from before the jump does not pull it back"
+    window.set_progress(asked - 500, 200000)
+    assert window.bar.value() == asked - 500, "the player caught up, so it takes over again"
+
+
+def test_the_bar_waits_only_so_long_for_the_player(window, app, monkeypatch):
+    """A player that never moves must not leave the bar stuck where it was asked."""
+    window.set_track(_track(duration_ms=200000, position_ms=0))
+    window.show()
+    app.processEvents()
+    QTest.mouseClick(window.bar, Qt.MouseButton.LeftButton, pos=QPoint(window.bar.width() - 5, 6))
+    asked = window.bar.value()
+    window.set_progress(1000, 200000)
+    assert window.bar.value() == asked
+    monkeypatch.setattr(ow.time, "monotonic", lambda: window._asked_until + 0.1)
+    window.set_progress(1000, 200000)
+    assert window.bar.value() == 1000
 
 
 def test_a_click_beyond_the_ends_stays_within_the_range(bar, app):

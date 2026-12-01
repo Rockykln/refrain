@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import time
 from dataclasses import replace
 from pathlib import Path
 
@@ -14,7 +15,15 @@ from PySide6.QtCore import (
     Qt,
     Signal,
 )
-from PySide6.QtGui import QColor, QFont, QMouseEvent, QPainter, QPainterPath, QPixmap
+from PySide6.QtGui import (
+    QColor,
+    QFont,
+    QMouseEvent,
+    QPainter,
+    QPainterPath,
+    QPalette,
+    QPixmap,
+)
 from PySide6.QtWidgets import (
     QGraphicsOpacityEffect,
     QHBoxLayout,
@@ -43,6 +52,9 @@ _ICON_PX = 18
 _CORNER = 18
 _WIDTH = 440
 _GROOVE_PX = 4
+# How long the bar stays where it was let go, waiting for the player.
+_SEEK_WAIT_S = 1.0
+_SEEK_NEAR_MS = 2000
 _EDGE = 1
 # The window is larger than the panel by this much on every side: the
 # shadow is painted there, and a frameless window gets none from a
@@ -105,10 +117,14 @@ class _SeekBar(QSlider):
         # these margins — `height` on the handle is ignored. Anything but
         # this leaves the grip an oval rather than a dot.
         margin = -(size - _GROOVE_PX) // 2 if self._grip else 0
+        # Not palette(mid): some themes put it at white, and the part
+        # of the song still to come then vanishes into the panel.
+        text = self.palette().color(QPalette.ColorGroup.Active, QPalette.ColorRole.WindowText)
+        rest = f"rgba({text.red()}, {text.green()}, {text.blue()}, 0.18)"
         self.setStyleSheet(
             "QSlider::groove:horizontal {"
             f"  height: {_GROOVE_PX}px; border-radius: {_GROOVE_PX // 2}px;"
-            "  background: palette(mid);"
+            f"  background: {rest};"
             "}"
             "QSlider::sub-page:horizontal {"
             f"  height: {_GROOVE_PX}px; border-radius: {_GROOVE_PX // 2}px;"
@@ -247,6 +263,8 @@ class OverlayWindow(QWidget):
         self._estimated = False
         self._seekable = False
         self._cover_given = False
+        self._asked_for = -1
+        self._asked_until = 0.0
 
         self.cover = QLabel()
         self.cover.setFixedSize(_COVER_PX, _COVER_PX)
@@ -292,7 +310,7 @@ class OverlayWindow(QWidget):
             button.setFixedSize(_BUTTON_PX, _BUTTON_PX)
 
         self.bar = _SeekBar()
-        self.bar.sliderReleased.connect(lambda: self.seekRequested.emit(self.bar.value()))
+        self.bar.sliderReleased.connect(self._on_seek_let_go)
 
         timeline = QHBoxLayout()
         timeline.setContentsMargins(0, 0, 0, 0)
@@ -329,6 +347,9 @@ class OverlayWindow(QWidget):
         # Coming and going is a fade: under Wayland a window cannot place
         # itself, so sliding it in is not ours to do.
         self._opacity = QGraphicsOpacityEffect(self.body)
+        # Qt starts an effect at 0.7; anything that shows the window
+        # without fading it in would draw the panel see-through.
+        self._opacity.setOpacity(1.0)
         self.body.setGraphicsEffect(self._opacity)
         self._fade = QPropertyAnimation(self._opacity, b"opacity", self)
         self._fade.setEasingCurve(QEasingCurve.Type.InOutQuad)
@@ -457,10 +478,22 @@ class OverlayWindow(QWidget):
         for button in (self.previous_btn, self.play_btn, self.next_btn):
             button.setEnabled(track.has_track)
 
+    def _on_seek_let_go(self) -> None:
+        """Ask the player to jump, and hold the bar there until it does."""
+        self._asked_for = self.bar.value()
+        self._asked_until = time.monotonic() + _SEEK_WAIT_S
+        self.seekRequested.emit(self._asked_for)
+
     def set_progress(self, position_ms: int, duration_ms: int) -> None:
         """The player's own clock, the same signal the Status window reads."""
         if duration_ms <= 0 or position_ms < 0:
             return
+        if time.monotonic() < self._asked_until:
+            # A tick from before the jump would pull the bar back to
+            # where the song was, a moment after it was asked to move.
+            if abs(position_ms - self._asked_for) > _SEEK_NEAR_MS:
+                return
+            self._asked_until = 0.0
         self._track = replace(self._track, position_ms=position_ms, duration_ms=duration_ms)
         # A length the track lacked still makes the bar usable.
         self._seekable = self._track.source != "bluetooth"
