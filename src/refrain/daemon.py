@@ -64,7 +64,7 @@ _BUTTON_URL_MAX = 512
 # icon is a squircle with a shadow.
 _REFRAIN_ICON_URL = (
     "https://raw.githubusercontent.com/Rockykln/refrain/"
-    "26107a7ea175a54e23e8bb4d454ce89de008d1a5/docs/discord-card-icon.png"
+    "4a5c3fa9902d55bed92f80ba410d5f50cfbafd5a/docs/discord-card-icon.png"
 )
 _REFRAIN_URL = "https://refrain.rockykln.com"
 
