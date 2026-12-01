@@ -1133,6 +1133,11 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     _startup_check_refs: list = []
     startup_check_stopped = False
 
+    def _show_lastfm_pro_notice(lastfm, _discord=None) -> None:
+        from refrain.startup_check import PRO_REQUIRED
+
+        settings.set_lastfm_pro_required(lastfm.state == PRO_REQUIRED)
+
     def _run_startup_check() -> None:
         if startup_check_stopped:
             return
@@ -1145,6 +1150,7 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
         _startup_check_refs.extend((thread, worker))
         thread.started.connect(worker.run)
         worker.finished.connect(services.set_startup_check)
+        worker.finished.connect(_show_lastfm_pro_notice)
         worker.finished.connect(thread.quit)
         thread.start()
 

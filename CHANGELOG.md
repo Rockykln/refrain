@@ -49,8 +49,9 @@ lists every version and why.
   API key has a Pro subscription. Scrobbling therefore carries on
   untouched, but the second source for a song's length is gone. Refrain
   recognises the refusal: it stops asking for lengths until the
-  credentials change, and the check at startup now says what is actually
-  the matter instead of reporting Last.fm as unreachable.
+  credentials change, the check at startup says what is actually the
+  matter instead of reporting Last.fm as unreachable, and the Last.fm
+  tab in Settings carries a line about it for as long as it lasts.
 - **The record grooves stayed inside the icon.** Qt's SVG renderer
   ignores a clip path on a group, so the faint rings also showed in the
   transparent margin around the rounded square — in the window switcher,

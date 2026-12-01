@@ -518,32 +518,32 @@
 <context>
     <name>OverlayWindow</name>
     <message>
-        <location filename="../ui/overlay_window.py" line="260"/>
+        <location filename="../ui/overlay_window.py" line="295"/>
         <source>Previous song</source>
         <translation>Předchozí skladba</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="263"/>
+        <location filename="../ui/overlay_window.py" line="298"/>
         <source>Play or pause</source>
         <translation>Přehrát nebo pozastavit</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="266"/>
+        <location filename="../ui/overlay_window.py" line="301"/>
         <source>Next song</source>
         <translation>Další skladba</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="269"/>
+        <location filename="../ui/overlay_window.py" line="304"/>
         <source>Back to the Status window</source>
         <translation>Zpět na okno Stav</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="403"/>
+        <location filename="../ui/overlay_window.py" line="445"/>
         <source>Nothing playing</source>
         <translation>Nic nehraje</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="455"/>
+        <location filename="../ui/overlay_window.py" line="514"/>
         <source>Estimated from where the song was before Refrain restarted</source>
         <translation>Odhadnuto podle pozice skladby před restartem Refrain</translation>
     </message>
@@ -583,8 +583,8 @@
     <message>
         <location filename="../ui/settings_window.py" line="639"/>
         <location filename="../ui/settings_window.py" line="969"/>
-        <location filename="../ui/settings_window.py" line="1772"/>
-        <location filename="../ui/settings_window.py" line="1847"/>
+        <location filename="../ui/settings_window.py" line="1795"/>
+        <location filename="../ui/settings_window.py" line="1870"/>
         <source>Last.fm</source>
         <translation>Last.fm</translation>
     </message>
@@ -603,10 +603,10 @@
         <location filename="../ui/settings_window.py" line="933"/>
         <location filename="../ui/settings_window.py" line="944"/>
         <location filename="../ui/settings_window.py" line="961"/>
-        <location filename="../ui/settings_window.py" line="1536"/>
-        <location filename="../ui/settings_window.py" line="1635"/>
-        <location filename="../ui/settings_window.py" line="1709"/>
-        <location filename="../ui/settings_window.py" line="2148"/>
+        <location filename="../ui/settings_window.py" line="1559"/>
+        <location filename="../ui/settings_window.py" line="1658"/>
+        <location filename="../ui/settings_window.py" line="1732"/>
+        <location filename="../ui/settings_window.py" line="2171"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
@@ -819,7 +819,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="943"/>
-        <location filename="../ui/settings_window.py" line="1730"/>
+        <location filename="../ui/settings_window.py" line="1753"/>
         <source>Disconnect</source>
         <translation>Odpojit</translation>
     </message>
@@ -890,7 +890,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1036"/>
-        <location filename="../ui/settings_window.py" line="1740"/>
+        <location filename="../ui/settings_window.py" line="1763"/>
         <source>Not connected</source>
         <translation>Nepřipojeno</translation>
     </message>
@@ -901,8 +901,8 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1039"/>
-        <location filename="../ui/settings_window.py" line="1738"/>
-        <location filename="../ui/settings_window.py" line="1741"/>
+        <location filename="../ui/settings_window.py" line="1761"/>
+        <location filename="../ui/settings_window.py" line="1764"/>
         <source>Connect…</source>
         <translation>Připojit…</translation>
     </message>
@@ -917,79 +917,79 @@
         <translation>Odesílat také stav „Právě hraje“</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1060"/>
+        <location filename="../ui/settings_window.py" line="1074"/>
         <source>Scrobbling via Last.fm</source>
         <translation>Scrobblování přes Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1080"/>
+        <location filename="../ui/settings_window.py" line="1094"/>
         <source>Apple Music Web (browser)</source>
         <translation>Apple Music Web (prohlížeč)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1081"/>
+        <location filename="../ui/settings_window.py" line="1095"/>
         <source>Enable browser source</source>
         <translation>Zapnout zdroj z prohlížeče</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1126"/>
+        <location filename="../ui/settings_window.py" line="1140"/>
         <source>e.g. waterfox, palemoon</source>
         <translation>např. waterfox, palemoon</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1127"/>
+        <location filename="../ui/settings_window.py" line="1141"/>
         <source>Other (comma-separated):</source>
         <translation>Další (oddělené čárkami):</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1141"/>
+        <location filename="../ui/settings_window.py" line="1155"/>
         <source>Bluetooth (AVRCP)</source>
         <translation>Bluetooth (AVRCP)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1142"/>
+        <location filename="../ui/settings_window.py" line="1156"/>
         <source>Enable Bluetooth source</source>
         <translation>Zapnout zdroj Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1148"/>
+        <location filename="../ui/settings_window.py" line="1162"/>
         <source>Refresh</source>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1156"/>
+        <location filename="../ui/settings_window.py" line="1170"/>
         <source>Device:</source>
         <translation>Zařízení:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1160"/>
+        <location filename="../ui/settings_window.py" line="1174"/>
         <source>Pick a paired device, or leave on auto-detect to read whichever AVRCP-capable source is currently connected.</source>
         <translation>Vyberte spárované zařízení, nebo ponechte automatické rozpoznání a bude se číst ten zdroj s podporou AVRCP, který je právě připojen.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1173"/>
-        <location filename="../ui/settings_window.py" line="1185"/>
-        <location filename="../ui/settings_window.py" line="1986"/>
+        <location filename="../ui/settings_window.py" line="1187"/>
+        <location filename="../ui/settings_window.py" line="1199"/>
+        <location filename="../ui/settings_window.py" line="2009"/>
         <source>(auto-detect)</source>
         <translation>(rozpoznat automaticky)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1187"/>
+        <location filename="../ui/settings_window.py" line="1201"/>
         <source>(unknown device)</source>
         <translation>(neznámé zařízení)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1190"/>
+        <location filename="../ui/settings_window.py" line="1204"/>
         <source>● {label} (connected)</source>
         <translation>● {label} (připojeno)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1210"/>
+        <location filename="../ui/settings_window.py" line="1224"/>
         <source>just now</source>
         <translation>právě teď</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1213"/>
+        <location filename="../ui/settings_window.py" line="1227"/>
         <source>%n minute(s) ago</source>
         <translation>
             <numerusform>před %n minutou</numerusform>
@@ -998,7 +998,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1216"/>
+        <location filename="../ui/settings_window.py" line="1230"/>
         <source>%n hour(s) ago</source>
         <translation>
             <numerusform>před %n hodinou</numerusform>
@@ -1007,7 +1007,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1218"/>
+        <location filename="../ui/settings_window.py" line="1232"/>
         <source>%n day(s) ago</source>
         <translation>
             <numerusform>před %n dnem</numerusform>
@@ -1016,172 +1016,172 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1231"/>
+        <location filename="../ui/settings_window.py" line="1245"/>
         <source>never</source>
         <translation>nikdy</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1243"/>
+        <location filename="../ui/settings_window.py" line="1257"/>
         <source>Update checking</source>
         <translation>Kontrola aktualizací</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1246"/>
+        <location filename="../ui/settings_window.py" line="1260"/>
         <source>Automatically check on startup (max once per day)</source>
         <translation>Kontrolovat automaticky při spuštění (nejvýše jednou denně)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1251"/>
+        <location filename="../ui/settings_window.py" line="1265"/>
         <source>Current version:</source>
         <translation>Aktuální verze:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1253"/>
+        <location filename="../ui/settings_window.py" line="1267"/>
         <source>—</source>
         <translation>—</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1254"/>
+        <location filename="../ui/settings_window.py" line="1268"/>
         <source>Latest known:</source>
         <translation>Nejnovější známá:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1257"/>
+        <location filename="../ui/settings_window.py" line="1271"/>
         <source>Last checked:</source>
         <translation>Naposledy zkontrolováno:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1261"/>
+        <location filename="../ui/settings_window.py" line="1275"/>
         <source>Check for updates now</source>
         <translation>Zkontrolovat aktualizace nyní</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1268"/>
+        <location filename="../ui/settings_window.py" line="1282"/>
         <source>Refrain queries the GitHub Releases API. Update behavior depends on how Refrain was installed (AppImage / pip / Flatpak / AUR).</source>
         <translation>Refrain se dotazuje GitHub Releases API. Způsob aktualizace závisí na tom, jak byl Refrain nainstalován (AppImage / pip / Flatpak / AUR).</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1287"/>
+        <location filename="../ui/settings_window.py" line="1301"/>
         <source>Latest release notes</source>
         <translation>Poznámky k nejnovějšímu vydání</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1293"/>
+        <location filename="../ui/settings_window.py" line="1307"/>
         <source>_Click_ **Check for updates now** _to fetch the latest changelog from GitHub._</source>
         <translation>_Klikněte na_ **Zkontrolovat aktualizace nyní** _a z GitHubu se načte nejnovější seznam změn._</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1316"/>
+        <location filename="../ui/settings_window.py" line="1339"/>
         <source>(check failed)</source>
         <translation>(kontrola selhala)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1318"/>
+        <location filename="../ui/settings_window.py" line="1341"/>
         <source>_Could not reach GitHub. Check your network and try again._</source>
         <translation>_Nelze se spojit s GitHubem. Zkontrolujte připojení k síti a zkuste to znovu._</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1323"/>
+        <location filename="../ui/settings_window.py" line="1346"/>
         <source>{version} (update available)</source>
         <translation>{version} (k dispozici aktualizace)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1327"/>
+        <location filename="../ui/settings_window.py" line="1350"/>
         <source>{version} (up to date)</source>
         <translation>{version} (aktuální)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1329"/>
+        <location filename="../ui/settings_window.py" line="1352"/>
         <source>_No release notes provided._</source>
         <translation>_Poznámky k vydání nejsou k dispozici._</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1339"/>
+        <location filename="../ui/settings_window.py" line="1362"/>
         <source>Performance</source>
         <translation>Výkon</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1345"/>
+        <location filename="../ui/settings_window.py" line="1368"/>
         <source>Poll interval:</source>
         <translation>Interval dotazování:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1352"/>
+        <location filename="../ui/settings_window.py" line="1375"/>
         <source>Notification delay:</source>
         <translation>Zpoždění oznámení:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1356"/>
+        <location filename="../ui/settings_window.py" line="1379"/>
         <source>The poll interval is how often Refrain asks the player what&apos;s playing: lower reacts faster but uses a little more CPU. The notification delay gives the cover time to load.</source>
         <translation>Interval dotazování určuje, jak často se Refrain ptá přehrávače, co hraje: nižší hodnota reaguje rychleji, ale trochu víc zatěžuje procesor. Zpoždění oznámení dává čas na načtení obalu.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1369"/>
+        <location filename="../ui/settings_window.py" line="1392"/>
         <source>Localization</source>
         <translation>Jazyk</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1372"/>
+        <location filename="../ui/settings_window.py" line="1395"/>
         <source>System default</source>
         <translation>Podle systému</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1389"/>
+        <location filename="../ui/settings_window.py" line="1412"/>
         <source>Language:</source>
         <translation>Jazyk:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1391"/>
+        <location filename="../ui/settings_window.py" line="1414"/>
         <source>A new language needs a restart; Refrain asks before it restarts.</source>
         <translation>Nový jazyk vyžaduje restart; Refrain se předtím zeptá.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1420"/>
+        <location filename="../ui/settings_window.py" line="1443"/>
         <source>Overlay</source>
         <translation>Překryvné okno</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1421"/>
+        <location filename="../ui/settings_window.py" line="1444"/>
         <source>Set up the window rule</source>
         <translation>Nastavit pravidlo okna</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1449"/>
+        <location filename="../ui/settings_window.py" line="1472"/>
         <source>Uninstall deletes all Refrain data and the Last.fm credentials, then shows the command that removes the program. This cannot be undone.</source>
         <translation>Odinstalování smaže všechna data Refrainu a přihlašovací údaje Last.fm a poté zobrazí příkaz, který odstraní program. Tuto akci nelze vrátit zpět.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1477"/>
+        <location filename="../ui/settings_window.py" line="1500"/>
         <source>The window rule is set up</source>
         <translation>Pravidlo okna je nastaveno</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1486"/>
+        <location filename="../ui/settings_window.py" line="1509"/>
         <source>The window rule could not be written. The live log says why.</source>
         <translation>Pravidlo okna se nepodařilo zapsat. Důvod je v živém protokolu.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1781"/>
+        <location filename="../ui/settings_window.py" line="1804"/>
         <source>Requesting authorization token…</source>
         <translation>Vyžaduje se autorizační token…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1840"/>
+        <location filename="../ui/settings_window.py" line="1863"/>
         <source>Connected as {user}. Scrobbling starts with the next song.</source>
         <translation>Připojeno jako {user}. Scrobblování začne od další skladby.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1844"/>
+        <location filename="../ui/settings_window.py" line="1867"/>
         <source>Connected. Scrobbling starts with the next song.</source>
         <translation>Připojeno. Scrobblování začne od další skladby.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1846"/>
+        <location filename="../ui/settings_window.py" line="1869"/>
         <source>It stays paused while Privacy is set to Off.</source>
         <translation>Zůstává pozastaveno, dokud je Soukromí nastaveno na Vypnuto.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1396"/>
+        <location filename="../ui/settings_window.py" line="1419"/>
         <source>Logging</source>
         <translation>Protokolování</translation>
     </message>
@@ -1206,109 +1206,114 @@
         <translation>Co Refrain sdílí během přehrávání. Vypnuto zastaví i Last.fm.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1051"/>
+        <location filename="../ui/settings_window.py" line="1052"/>
+        <source>Last.fm answers the song-length lookup only while the owner of the API key has Pro. Scrobbling is unaffected; lengths then come from Apple’s catalog alone.</source>
+        <translation>Last.fm odpovídá na dotaz na délku skladby, jen dokud má vlastník klíče API Pro. Scrobblování to neovlivní; délky pak pocházejí pouze z katalogu Apple.</translation>
+    </message>
+    <message>
+        <location filename="../ui/settings_window.py" line="1065"/>
         <source>Register a free API account, paste the key + secret, then Connect to authorize in your browser. The shared secret and the session token are stored in your system keyring, never in plain text.</source>
         <translation>Zaregistrujte si zdarma účet API, vložte klíč a Shared secret, a pak se kliknutím na Připojit… autorizujte v prohlížeči. Shared secret a token relace se ukládají v systémové klíčence, nikdy v čitelné podobě.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1086"/>
+        <location filename="../ui/settings_window.py" line="1100"/>
         <source>Browsers Refrain knows:</source>
         <translation>Prohlížeče, které Refrain zná:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1131"/>
+        <location filename="../ui/settings_window.py" line="1145"/>
         <source>Refrain only picks up browsers whose process name or desktop entry contains one of these substrings. Tick what you use. One has to stay — to read no browser at all, turn the source off above.</source>
         <translation>Refrain rozpozná jen prohlížeče, jejichž název procesu nebo soubor .desktop obsahuje některý z těchto podřetězců. Zaškrtněte ty, které používáte. Jeden musí zůstat — pokud nechcete číst žádný prohlížeč, vypněte zdroj výše.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1400"/>
+        <location filename="../ui/settings_window.py" line="1423"/>
         <source>Detailed (DEBUG)</source>
         <translation>Podrobné (DEBUG)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1401"/>
+        <location filename="../ui/settings_window.py" line="1424"/>
         <source>Normal (INFO)</source>
         <translation>Normální (INFO)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1402"/>
+        <location filename="../ui/settings_window.py" line="1425"/>
         <source>Warnings only</source>
         <translation>Jen varování</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1403"/>
+        <location filename="../ui/settings_window.py" line="1426"/>
         <source>Errors only</source>
         <translation>Jen chyby</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1406"/>
+        <location filename="../ui/settings_window.py" line="1429"/>
         <source>Choose Detailed when you report a bug.</source>
         <translation>Při hlášení chyby zvolte Podrobné.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1407"/>
+        <location filename="../ui/settings_window.py" line="1430"/>
         <source>Log level:</source>
         <translation>Úroveň protokolování:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1409"/>
+        <location filename="../ui/settings_window.py" line="1432"/>
         <source>Open live-log window</source>
         <translation>Otevřít okno živého protokolu</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1411"/>
+        <location filename="../ui/settings_window.py" line="1434"/>
         <source>Open log folder</source>
         <translation>Otevřít složku s protokoly</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1425"/>
+        <location filename="../ui/settings_window.py" line="1448"/>
         <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
         <translation>Ve Waylandu se okno nemůže samo držet nad ostatními ani si zapamatovat, kam bylo umístěno. Tímto vznikne pravidlo oken v Plasmě, které překryvné okno drží nahoře, ukáže je na každé virtuální ploše a vrátí je na stejné místo.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1437"/>
+        <location filename="../ui/settings_window.py" line="1460"/>
         <source>Maintenance</source>
         <translation>Údržba</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1438"/>
-        <location filename="../ui/settings_window.py" line="2145"/>
+        <location filename="../ui/settings_window.py" line="1461"/>
+        <location filename="../ui/settings_window.py" line="2168"/>
         <source>Restart Refrain</source>
         <translation>Restartovat Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1440"/>
+        <location filename="../ui/settings_window.py" line="1463"/>
         <source>Reset all settings to defaults</source>
         <translation>Obnovit výchozí hodnoty všech nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1443"/>
+        <location filename="../ui/settings_window.py" line="1466"/>
         <source>Uninstall Refrain…</source>
         <translation>Odinstalovat Refrain…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1458"/>
+        <location filename="../ui/settings_window.py" line="1481"/>
         <source>Developer</source>
         <translation>Vývojář</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1459"/>
-        <location filename="../ui/settings_window.py" line="1523"/>
+        <location filename="../ui/settings_window.py" line="1482"/>
+        <location filename="../ui/settings_window.py" line="1546"/>
         <source>Developer mode</source>
         <translation>Režim vývojáře</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1464"/>
+        <location filename="../ui/settings_window.py" line="1487"/>
         <source>Measures timings and how you use Refrain, on this computer only. Nothing is ever sent. The results are in the live-log window.</source>
         <translation>Měří časování a to, jak Refrain používáte, pouze na tomto počítači. Nic se nikdy neodesílá. Výsledky jsou v okně živého protokolu.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1524"/>
+        <location filename="../ui/settings_window.py" line="1547"/>
         <source>Turn on developer mode?</source>
         <translation>Zapnout režim vývojáře?</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1527"/>
+        <location filename="../ui/settings_window.py" line="1550"/>
         <source>Refrain then measures its own timings and how you use it: which windows, tabs and buttons, and for how long. Never song titles or anything you type.
 
 Everything stays on this computer and is never sent anywhere. Measuring costs a little performance. You can turn it off again under Advanced.</source>
@@ -1317,22 +1322,22 @@ Everything stays on this computer and is never sent anywhere. Measuring costs a 
 Vše zůstává na tomto počítači a nikam se neodesílá. Měření stojí trochu výkonu. Znovu ho můžete vypnout v Pokročilém.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1535"/>
+        <location filename="../ui/settings_window.py" line="1558"/>
         <source>Turn on</source>
         <translation>Zapnout</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1599"/>
+        <location filename="../ui/settings_window.py" line="1622"/>
         <source>Checking…</source>
         <translation>Kontroluje se…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1619"/>
+        <location filename="../ui/settings_window.py" line="1642"/>
         <source>Reset all settings</source>
         <translation>Obnovit výchozí nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1622"/>
+        <location filename="../ui/settings_window.py" line="1645"/>
         <source>Reset every setting to its default? All three Discord Application IDs (default + per-source), your connected Last.fm account and your Recently played list stay untouched — everything else (sources, privacy, autostart, advanced) goes back to the shipped defaults.
 
 The reset is saved right away, and changes you haven&apos;t saved yet are dropped.</source>
@@ -1341,47 +1346,47 @@ The reset is saved right away, and changes you haven&apos;t saved yet are droppe
 Obnovení se uloží ihned a změny, které jste ještě neuložili, budou zahozeny.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1634"/>
+        <location filename="../ui/settings_window.py" line="1657"/>
         <source>Reset</source>
         <translation>Obnovit výchozí</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1661"/>
+        <location filename="../ui/settings_window.py" line="1684"/>
         <source>Unsaved changes</source>
         <translation>Neuložené změny</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1662"/>
+        <location filename="../ui/settings_window.py" line="1685"/>
         <source>You changed settings that aren&apos;t saved yet.</source>
         <translation>Změnili jste nastavení, která ještě nejsou uložena.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1663"/>
+        <location filename="../ui/settings_window.py" line="1686"/>
         <source>Save</source>
         <translation>Uložit</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1664"/>
+        <location filename="../ui/settings_window.py" line="1687"/>
         <source>Discard</source>
         <translation>Zahodit</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1665"/>
+        <location filename="../ui/settings_window.py" line="1688"/>
         <source>Keep editing</source>
         <translation>Pokračovat v úpravách</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1692"/>
+        <location filename="../ui/settings_window.py" line="1715"/>
         <source>(no data files found)</source>
         <translation>(nenalezeny žádné datové soubory)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1698"/>
+        <location filename="../ui/settings_window.py" line="1721"/>
         <source>Uninstall Refrain</source>
         <translation>Odinstalovat Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1701"/>
+        <location filename="../ui/settings_window.py" line="1724"/>
         <source>This permanently deletes all Refrain data and the Last.fm credentials from your keyring:
 
 {listing}
@@ -1404,38 +1409,38 @@ Samotný program se NEODSTRANÍ – poté spusťte:
 Refrain se zavře. Tuto akci nelze vrátit zpět.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1708"/>
+        <location filename="../ui/settings_window.py" line="1731"/>
         <source>Uninstall</source>
         <translation>Odinstalovat</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1726"/>
+        <location filename="../ui/settings_window.py" line="1749"/>
         <source>Connected as {user}</source>
         <translation>Připojeno jako {user}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1729"/>
+        <location filename="../ui/settings_window.py" line="1752"/>
         <source>Connected</source>
         <translation>Připojeno</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1736"/>
+        <location filename="../ui/settings_window.py" line="1759"/>
         <source>Not connected — re-enter the API key + secret, then Connect</source>
         <translation>Nepřipojeno – znovu zadejte klíč API + secret a klikněte na Připojit…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1774"/>
+        <location filename="../ui/settings_window.py" line="1797"/>
         <source>Enter your Last.fm API key and shared secret first. Use “Create API account” to register one (free).</source>
         <translation>Nejprve zadejte klíč API a shared secret pro Last.fm. Bezplatný účet si zaregistrujete přes „Vytvořit účet API“.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1820"/>
-        <location filename="../ui/settings_window.py" line="1864"/>
+        <location filename="../ui/settings_window.py" line="1843"/>
+        <location filename="../ui/settings_window.py" line="1887"/>
         <source>Last.fm connection failed</source>
         <translation>Připojení k Last.fm selhalo</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1865"/>
+        <location filename="../ui/settings_window.py" line="1888"/>
         <source>Could not connect to Last.fm:
 
 {error}</source>
@@ -1444,32 +1449,32 @@ Refrain se zavře. Tuto akci nelze vrátit zpět.</translation>
 {error}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2139"/>
+        <location filename="../ui/settings_window.py" line="2162"/>
         <source>Refrain restarts to apply the new language.</source>
         <translation>Refrain se restartuje, aby použil nový jazyk.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2147"/>
+        <location filename="../ui/settings_window.py" line="2170"/>
         <source>Save and restart</source>
         <translation>Uložit a restartovat</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2173"/>
+        <location filename="../ui/settings_window.py" line="2196"/>
         <source>No browser selected</source>
         <translation>Není vybrán žádný prohlížeč</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2175"/>
+        <location filename="../ui/settings_window.py" line="2198"/>
         <source>Pick at least one browser, or turn the browser source off to read none at all.</source>
         <translation>Vyberte alespoň jeden prohlížeč, nebo vypněte zdroj z prohlížeče, pokud nechcete číst žádný.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2214"/>
+        <location filename="../ui/settings_window.py" line="2237"/>
         <source>Could not save settings</source>
         <translation>Nastavení nelze uložit</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2216"/>
+        <location filename="../ui/settings_window.py" line="2239"/>
         <source>Refrain could not write to {path}:
 
 {error}
@@ -1482,12 +1487,12 @@ The settings you just changed will apply for this session but won&apos;t persist
 Právě změněná nastavení platí pro tuto relaci, ale po restartu se neuchovají.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2228"/>
+        <location filename="../ui/settings_window.py" line="2251"/>
         <source>Could not store Last.fm credentials</source>
         <translation>Nepodařilo se uložit přihlašovací údaje Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2230"/>
+        <location filename="../ui/settings_window.py" line="2253"/>
         <source>Refrain could not store your Last.fm credentials, neither in the system keyring nor in {path}.
 
 Scrobbling works for this session, but you will have to connect Last.fm again after a restart.</source>
@@ -2225,22 +2230,22 @@ Pokračovat bez stavu na Discordu?</translation>
 <context>
     <name>app</name>
     <message>
-        <location filename="../app.py" line="884"/>
+        <location filename="../app.py" line="904"/>
         <source>Already running</source>
         <translation>Již běží</translation>
     </message>
     <message>
-        <location filename="../app.py" line="885"/>
+        <location filename="../app.py" line="905"/>
         <source>Refrain is already running.</source>
         <translation>Refrain už běží.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="896"/>
+        <location filename="../app.py" line="916"/>
         <source>D-Bus session bus unavailable</source>
         <translation>Relační sběrnice D-Bus nedostupná</translation>
     </message>
     <message>
-        <location filename="../app.py" line="897"/>
+        <location filename="../app.py" line="917"/>
         <source>Refrain needs a working D-Bus session bus to run (it&apos;s used for the single-instance lock, MPRIS metadata from your browser, and the Plasma-panel media-controls publication).
 
 Underlying error: {error}
@@ -2253,22 +2258,22 @@ Podkladová chyba: {error}
 V desktopové relaci by to obvykle mělo být dostupné automaticky. Zkontrolujte, že běží dbus-daemon a že je ve vašem prostředí nastavena proměnná DBUS_SESSION_BUS_ADDRESS.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="928"/>
+        <location filename="../app.py" line="948"/>
         <source>Refrain can&apos;t start</source>
         <translation>Refrain se nemůže spustit</translation>
     </message>
     <message>
-        <location filename="../app.py" line="929"/>
+        <location filename="../app.py" line="949"/>
         <source>This desktop has no system tray, and Refrain lives in one. On GNOME, install the AppIndicator extension; on other desktops, use a bar with StatusNotifierItem support.</source>
         <translation>Toto prostředí nemá systémovou lištu a Refrain žije právě v ní. V GNOME nainstalujte rozšíření AppIndicator, v jiných prostředích použijte lištu s podporou StatusNotifierItem.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="938"/>
+        <location filename="../app.py" line="958"/>
         <source>No system tray</source>
         <translation>Žádná systémová lišta</translation>
     </message>
     <message>
-        <location filename="../app.py" line="939"/>
+        <location filename="../app.py" line="959"/>
         <source>No system tray available. Refrain lives in the tray, so it needs a StatusNotifierItem-aware host. Common fixes:
 
 • GNOME — install the &apos;AppIndicator and KStatusNotifierItem Support&apos; extension, then re-run Refrain.
@@ -2285,29 +2290,29 @@ V desktopové relaci by to obvykle mělo být dostupné automaticky. Zkontrolujt
 • KDE Plasma / Cinnamon / LXQt / Budgie — mělo by fungovat rovnou; pokud ne, váš panel/lišta možná spadly — zkuste se odhlásit a znovu přihlásit.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1166"/>
-        <location filename="../app.py" line="1173"/>
-        <location filename="../app.py" line="1575"/>
+        <location filename="../app.py" line="1224"/>
+        <location filename="../app.py" line="1231"/>
+        <location filename="../app.py" line="1636"/>
         <source>Updates</source>
         <translation>Aktualizace</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1167"/>
+        <location filename="../app.py" line="1225"/>
         <source>You&apos;re already on the latest version ({version}).</source>
         <translation>Už máte nejnovější verzi ({version}).</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1297"/>
+        <location filename="../app.py" line="1355"/>
         <source>Refrain keeps running in the tray.</source>
         <translation>Refrain běží dál v systémové liště.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1327"/>
+        <location filename="../app.py" line="1388"/>
         <source>Refrain closed unexpectedly last time. Click to open the report.</source>
         <translation>Refrain se naposledy neočekávaně ukončil. Kliknutím otevřete hlášení.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1387"/>
+        <location filename="../app.py" line="1448"/>
         <source>All Refrain data and the Last.fm keyring credentials were removed. Refrain will now close.
 
 To remove the program itself, run:
@@ -2320,7 +2325,7 @@ Chcete-li odstranit samotný program, spusťte:
   {cmd}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1394"/>
+        <location filename="../app.py" line="1455"/>
         <source>All Refrain data was removed, but the Last.fm credentials may still be in your keyring. Unlock it and uninstall again, or delete the entries labelled “Refrain” in your keyring app.
 
 Refrain will now close.
@@ -2337,17 +2342,17 @@ Chcete-li odstranit samotný program, spusťte:
   {cmd}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1405"/>
+        <location filename="../app.py" line="1466"/>
         <source>Some files could not be removed:</source>
         <translation>Některé soubory se nepodařilo odstranit:</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1409"/>
+        <location filename="../app.py" line="1470"/>
         <source>Uninstall</source>
         <translation>Odinstalovat</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1576"/>
+        <location filename="../app.py" line="1637"/>
         <source>No update information available yet. Try again in a moment.</source>
         <translation>Zatím nejsou k dispozici žádné informace o aktualizacích. Zkuste to za chvíli znovu.</translation>
     </message>

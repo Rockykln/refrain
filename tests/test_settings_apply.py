@@ -404,3 +404,15 @@ def test_without_animations_apply_simply_appears(win, monkeypatch):
         assert not window.apply_btn.isVisibleTo(window)
     finally:
         window.hide()
+
+
+def test_the_pro_notice_is_hidden_until_lastfm_asks_for_it(win):
+    """A key that still answers must not carry the warning."""
+    window, _config, _sent = win
+    # isHidden, not isVisible: the row sits on a tab that is not the current
+    # one, so it is never "visible" whatever its own flag says.
+    assert window.lastfm_pro_hint.isHidden()
+    window.set_lastfm_pro_required(True)
+    assert not window.lastfm_pro_hint.isHidden()
+    window.set_lastfm_pro_required(False)
+    assert window.lastfm_pro_hint.isHidden()

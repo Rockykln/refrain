@@ -508,32 +508,32 @@
 <context>
     <name>OverlayWindow</name>
     <message>
-        <location filename="../ui/overlay_window.py" line="260"/>
+        <location filename="../ui/overlay_window.py" line="295"/>
         <source>Previous song</source>
         <translation>前の曲</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="263"/>
+        <location filename="../ui/overlay_window.py" line="298"/>
         <source>Play or pause</source>
         <translation>再生または一時停止</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="266"/>
+        <location filename="../ui/overlay_window.py" line="301"/>
         <source>Next song</source>
         <translation>次の曲</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="269"/>
+        <location filename="../ui/overlay_window.py" line="304"/>
         <source>Back to the Status window</source>
         <translation>ステータスウィンドウに戻る</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="403"/>
+        <location filename="../ui/overlay_window.py" line="445"/>
         <source>Nothing playing</source>
         <translation>再生中の曲はありません</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="455"/>
+        <location filename="../ui/overlay_window.py" line="514"/>
         <source>Estimated from where the song was before Refrain restarted</source>
         <translation>Refrain の再起動前の再生位置からの推定</translation>
     </message>
@@ -573,8 +573,8 @@
     <message>
         <location filename="../ui/settings_window.py" line="639"/>
         <location filename="../ui/settings_window.py" line="969"/>
-        <location filename="../ui/settings_window.py" line="1772"/>
-        <location filename="../ui/settings_window.py" line="1847"/>
+        <location filename="../ui/settings_window.py" line="1795"/>
+        <location filename="../ui/settings_window.py" line="1870"/>
         <source>Last.fm</source>
         <translation>Last.fm</translation>
     </message>
@@ -593,10 +593,10 @@
         <location filename="../ui/settings_window.py" line="933"/>
         <location filename="../ui/settings_window.py" line="944"/>
         <location filename="../ui/settings_window.py" line="961"/>
-        <location filename="../ui/settings_window.py" line="1536"/>
-        <location filename="../ui/settings_window.py" line="1635"/>
-        <location filename="../ui/settings_window.py" line="1709"/>
-        <location filename="../ui/settings_window.py" line="2148"/>
+        <location filename="../ui/settings_window.py" line="1559"/>
+        <location filename="../ui/settings_window.py" line="1658"/>
+        <location filename="../ui/settings_window.py" line="1732"/>
+        <location filename="../ui/settings_window.py" line="2171"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -874,7 +874,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1036"/>
-        <location filename="../ui/settings_window.py" line="1740"/>
+        <location filename="../ui/settings_window.py" line="1763"/>
         <source>Not connected</source>
         <translation>未接続</translation>
     </message>
@@ -885,8 +885,8 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1039"/>
-        <location filename="../ui/settings_window.py" line="1738"/>
-        <location filename="../ui/settings_window.py" line="1741"/>
+        <location filename="../ui/settings_window.py" line="1761"/>
+        <location filename="../ui/settings_window.py" line="1764"/>
         <source>Connect…</source>
         <translation>接続…</translation>
     </message>
@@ -901,327 +901,327 @@
         <translation>「再生中」の更新も送信</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1051"/>
+        <location filename="../ui/settings_window.py" line="1065"/>
         <source>Register a free API account, paste the key + secret, then Connect to authorize in your browser. The shared secret and the session token are stored in your system keyring, never in plain text.</source>
         <translation>無料の API アカウントを登録し、キーと共有シークレットを貼り付けてから、「接続…」をクリックしてブラウザで許可してください。共有シークレットとセッショントークンはシステムのキーリングに保存され、平文で保存されることはありません。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1060"/>
+        <location filename="../ui/settings_window.py" line="1074"/>
         <source>Scrobbling via Last.fm</source>
         <translation>Last.fm でスクロブル</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1080"/>
+        <location filename="../ui/settings_window.py" line="1094"/>
         <source>Apple Music Web (browser)</source>
         <translation>Apple Music Web（ブラウザ）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1081"/>
+        <location filename="../ui/settings_window.py" line="1095"/>
         <source>Enable browser source</source>
         <translation>ブラウザソースを有効化</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1126"/>
+        <location filename="../ui/settings_window.py" line="1140"/>
         <source>e.g. waterfox, palemoon</source>
         <translation>例: waterfox, palemoon</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1127"/>
+        <location filename="../ui/settings_window.py" line="1141"/>
         <source>Other (comma-separated):</source>
         <translation>その他（カンマ区切り）:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1141"/>
+        <location filename="../ui/settings_window.py" line="1155"/>
         <source>Bluetooth (AVRCP)</source>
         <translation>Bluetooth (AVRCP)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1142"/>
+        <location filename="../ui/settings_window.py" line="1156"/>
         <source>Enable Bluetooth source</source>
         <translation>Bluetooth ソースを有効化</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1148"/>
+        <location filename="../ui/settings_window.py" line="1162"/>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1156"/>
+        <location filename="../ui/settings_window.py" line="1170"/>
         <source>Device:</source>
         <translation>デバイス:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1160"/>
+        <location filename="../ui/settings_window.py" line="1174"/>
         <source>Pick a paired device, or leave on auto-detect to read whichever AVRCP-capable source is currently connected.</source>
         <translation>ペアリング済みのデバイスを選択してください。「自動検出」のままにすると、現在接続されている AVRCP 対応のソースを読み取ります。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1173"/>
-        <location filename="../ui/settings_window.py" line="1185"/>
-        <location filename="../ui/settings_window.py" line="1986"/>
+        <location filename="../ui/settings_window.py" line="1187"/>
+        <location filename="../ui/settings_window.py" line="1199"/>
+        <location filename="../ui/settings_window.py" line="2009"/>
         <source>(auto-detect)</source>
         <translation>（自動検出）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1187"/>
+        <location filename="../ui/settings_window.py" line="1201"/>
         <source>(unknown device)</source>
         <translation>（不明なデバイス）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1190"/>
+        <location filename="../ui/settings_window.py" line="1204"/>
         <source>● {label} (connected)</source>
         <translation>● {label}（接続済み）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1210"/>
+        <location filename="../ui/settings_window.py" line="1224"/>
         <source>just now</source>
         <translation>たった今</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1213"/>
+        <location filename="../ui/settings_window.py" line="1227"/>
         <source>%n minute(s) ago</source>
         <translation>
             <numerusform>%n 分前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1216"/>
+        <location filename="../ui/settings_window.py" line="1230"/>
         <source>%n hour(s) ago</source>
         <translation>
             <numerusform>%n 時間前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1218"/>
+        <location filename="../ui/settings_window.py" line="1232"/>
         <source>%n day(s) ago</source>
         <translation>
             <numerusform>%n 日前</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1231"/>
+        <location filename="../ui/settings_window.py" line="1245"/>
         <source>never</source>
         <translation>未確認</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1243"/>
+        <location filename="../ui/settings_window.py" line="1257"/>
         <source>Update checking</source>
         <translation>アップデートの確認</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1246"/>
+        <location filename="../ui/settings_window.py" line="1260"/>
         <source>Automatically check on startup (max once per day)</source>
         <translation>起動時に自動確認（1 日 1 回まで）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1251"/>
+        <location filename="../ui/settings_window.py" line="1265"/>
         <source>Current version:</source>
         <translation>現在のバージョン:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1253"/>
+        <location filename="../ui/settings_window.py" line="1267"/>
         <source>—</source>
         <translation>—</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1254"/>
+        <location filename="../ui/settings_window.py" line="1268"/>
         <source>Latest known:</source>
         <translation>既知の最新バージョン:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1257"/>
+        <location filename="../ui/settings_window.py" line="1271"/>
         <source>Last checked:</source>
         <translation>最終確認:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1261"/>
+        <location filename="../ui/settings_window.py" line="1275"/>
         <source>Check for updates now</source>
         <translation>今すぐアップデートを確認</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1268"/>
+        <location filename="../ui/settings_window.py" line="1282"/>
         <source>Refrain queries the GitHub Releases API. Update behavior depends on how Refrain was installed (AppImage / pip / Flatpak / AUR).</source>
         <translation>Refrain は GitHub Releases API を照会します。アップデートの動作は Refrain のインストール方法（AppImage / pip / Flatpak / AUR）によって異なります。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1287"/>
+        <location filename="../ui/settings_window.py" line="1301"/>
         <source>Latest release notes</source>
         <translation>最新のリリースノート</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1293"/>
+        <location filename="../ui/settings_window.py" line="1307"/>
         <source>_Click_ **Check for updates now** _to fetch the latest changelog from GitHub._</source>
         <translation>**今すぐアップデートを確認** _をクリックすると、GitHub から最新の変更履歴を取得します。_</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1316"/>
+        <location filename="../ui/settings_window.py" line="1339"/>
         <source>(check failed)</source>
         <translation>（確認に失敗）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1318"/>
+        <location filename="../ui/settings_window.py" line="1341"/>
         <source>_Could not reach GitHub. Check your network and try again._</source>
         <translation>_GitHub に接続できませんでした。ネットワークを確認して再試行してください。_</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1323"/>
+        <location filename="../ui/settings_window.py" line="1346"/>
         <source>{version} (update available)</source>
         <translation>{version}（アップデートあり）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1327"/>
+        <location filename="../ui/settings_window.py" line="1350"/>
         <source>{version} (up to date)</source>
         <translation>{version}（最新）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1329"/>
+        <location filename="../ui/settings_window.py" line="1352"/>
         <source>_No release notes provided._</source>
         <translation>_リリースノートはありません。_</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1339"/>
+        <location filename="../ui/settings_window.py" line="1362"/>
         <source>Performance</source>
         <translation>パフォーマンス</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1345"/>
+        <location filename="../ui/settings_window.py" line="1368"/>
         <source>Poll interval:</source>
         <translation>ポーリング間隔:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1352"/>
+        <location filename="../ui/settings_window.py" line="1375"/>
         <source>Notification delay:</source>
         <translation>通知の遅延:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1356"/>
+        <location filename="../ui/settings_window.py" line="1379"/>
         <source>The poll interval is how often Refrain asks the player what&apos;s playing: lower reacts faster but uses a little more CPU. The notification delay gives the cover time to load.</source>
         <translation>ポーリング間隔とは、Refrain がプレーヤーに再生中の曲を問い合わせる頻度です。値を小さくすると反応が速くなりますが、CPU 使用量が少し増えます。通知の遅延は、カバーの読み込みに時間を与えます。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1369"/>
+        <location filename="../ui/settings_window.py" line="1392"/>
         <source>Localization</source>
         <translation>言語設定</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1372"/>
+        <location filename="../ui/settings_window.py" line="1395"/>
         <source>System default</source>
         <translation>システムのデフォルト</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1389"/>
+        <location filename="../ui/settings_window.py" line="1412"/>
         <source>Language:</source>
         <translation>言語:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1396"/>
+        <location filename="../ui/settings_window.py" line="1419"/>
         <source>Logging</source>
         <translation>ログ</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1400"/>
+        <location filename="../ui/settings_window.py" line="1423"/>
         <source>Detailed (DEBUG)</source>
         <translation>詳細 (DEBUG)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1401"/>
+        <location filename="../ui/settings_window.py" line="1424"/>
         <source>Normal (INFO)</source>
         <translation>通常 (INFO)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1402"/>
+        <location filename="../ui/settings_window.py" line="1425"/>
         <source>Warnings only</source>
         <translation>警告のみ</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1403"/>
+        <location filename="../ui/settings_window.py" line="1426"/>
         <source>Errors only</source>
         <translation>エラーのみ</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1406"/>
+        <location filename="../ui/settings_window.py" line="1429"/>
         <source>Choose Detailed when you report a bug.</source>
         <translation>バグを報告するときは「詳細」を選んでください。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1407"/>
+        <location filename="../ui/settings_window.py" line="1430"/>
         <source>Log level:</source>
         <translation>ログレベル:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1409"/>
+        <location filename="../ui/settings_window.py" line="1432"/>
         <source>Open live-log window</source>
         <translation>ライブログウィンドウを開く</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1411"/>
+        <location filename="../ui/settings_window.py" line="1434"/>
         <source>Open log folder</source>
         <translation>ログフォルダを開く</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1420"/>
+        <location filename="../ui/settings_window.py" line="1443"/>
         <source>Overlay</source>
         <translation>オーバーレイ</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1421"/>
+        <location filename="../ui/settings_window.py" line="1444"/>
         <source>Set up the window rule</source>
         <translation>ウィンドウルールを設定</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1437"/>
+        <location filename="../ui/settings_window.py" line="1460"/>
         <source>Maintenance</source>
         <translation>メンテナンス</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1438"/>
-        <location filename="../ui/settings_window.py" line="2145"/>
+        <location filename="../ui/settings_window.py" line="1461"/>
+        <location filename="../ui/settings_window.py" line="2168"/>
         <source>Restart Refrain</source>
         <translation>Refrain を再起動</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1440"/>
+        <location filename="../ui/settings_window.py" line="1463"/>
         <source>Reset all settings to defaults</source>
         <translation>すべての設定をデフォルトにリセット</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1443"/>
+        <location filename="../ui/settings_window.py" line="1466"/>
         <source>Uninstall Refrain…</source>
         <translation>Refrain をアンインストール…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1458"/>
+        <location filename="../ui/settings_window.py" line="1481"/>
         <source>Developer</source>
         <translation>開発者</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1459"/>
-        <location filename="../ui/settings_window.py" line="1523"/>
+        <location filename="../ui/settings_window.py" line="1482"/>
+        <location filename="../ui/settings_window.py" line="1546"/>
         <source>Developer mode</source>
         <translation>開発者モード</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1464"/>
+        <location filename="../ui/settings_window.py" line="1487"/>
         <source>Measures timings and how you use Refrain, on this computer only. Nothing is ever sent. The results are in the live-log window.</source>
         <translation>このコンピューター上でのみ、処理時間と Refrain の使い方を計測します。何も送信されません。結果はライブログウィンドウで確認できます。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1477"/>
+        <location filename="../ui/settings_window.py" line="1500"/>
         <source>The window rule is set up</source>
         <translation>ウィンドウルールを設定しました</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1486"/>
+        <location filename="../ui/settings_window.py" line="1509"/>
         <source>The window rule could not be written. The live log says why.</source>
         <translation>ウィンドウルールを書き込めませんでした。理由はライブログにあります。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1524"/>
+        <location filename="../ui/settings_window.py" line="1547"/>
         <source>Turn on developer mode?</source>
         <translation>開発者モードをオンにしますか？</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1527"/>
+        <location filename="../ui/settings_window.py" line="1550"/>
         <source>Refrain then measures its own timings and how you use it: which windows, tabs and buttons, and for how long. Never song titles or anything you type.
 
 Everything stays on this computer and is never sent anywhere. Measuring costs a little performance. You can turn it off again under Advanced.</source>
@@ -1230,22 +1230,22 @@ Everything stays on this computer and is never sent anywhere. Measuring costs a 
 すべてこのコンピューターにとどまり、どこにも送信されません。計測には多少のパフォーマンスコストがかかります。「詳細設定」でいつでもオフにできます。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1535"/>
+        <location filename="../ui/settings_window.py" line="1558"/>
         <source>Turn on</source>
         <translation>オンにする</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1599"/>
+        <location filename="../ui/settings_window.py" line="1622"/>
         <source>Checking…</source>
         <translation>確認中…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1619"/>
+        <location filename="../ui/settings_window.py" line="1642"/>
         <source>Reset all settings</source>
         <translation>すべての設定をリセット</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1622"/>
+        <location filename="../ui/settings_window.py" line="1645"/>
         <source>Reset every setting to its default? All three Discord Application IDs (default + per-source), your connected Last.fm account and your Recently played list stay untouched — everything else (sources, privacy, autostart, advanced) goes back to the shipped defaults.
 
 The reset is saved right away, and changes you haven&apos;t saved yet are dropped.</source>
@@ -1254,47 +1254,47 @@ The reset is saved right away, and changes you haven&apos;t saved yet are droppe
 リセットはすぐに保存され、まだ保存していない変更は失われます。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1634"/>
+        <location filename="../ui/settings_window.py" line="1657"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1661"/>
+        <location filename="../ui/settings_window.py" line="1684"/>
         <source>Unsaved changes</source>
         <translation>未保存の変更</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1662"/>
+        <location filename="../ui/settings_window.py" line="1685"/>
         <source>You changed settings that aren&apos;t saved yet.</source>
         <translation>保存されていない設定の変更があります。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1663"/>
+        <location filename="../ui/settings_window.py" line="1686"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1664"/>
+        <location filename="../ui/settings_window.py" line="1687"/>
         <source>Discard</source>
         <translation>破棄</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1665"/>
+        <location filename="../ui/settings_window.py" line="1688"/>
         <source>Keep editing</source>
         <translation>編集を続ける</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1692"/>
+        <location filename="../ui/settings_window.py" line="1715"/>
         <source>(no data files found)</source>
         <translation>（データファイルが見つかりません）</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1698"/>
+        <location filename="../ui/settings_window.py" line="1721"/>
         <source>Uninstall Refrain</source>
         <translation>Refrain をアンインストール</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1701"/>
+        <location filename="../ui/settings_window.py" line="1724"/>
         <source>This permanently deletes all Refrain data and the Last.fm credentials from your keyring:
 
 {listing}
@@ -1317,67 +1317,67 @@ Refrain will close. This cannot be undone.</source>
 Refrain は終了します。この操作は元に戻せません。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1708"/>
+        <location filename="../ui/settings_window.py" line="1731"/>
         <source>Uninstall</source>
         <translation>アンインストール</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1726"/>
+        <location filename="../ui/settings_window.py" line="1749"/>
         <source>Connected as {user}</source>
         <translation>{user} として接続済み</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1729"/>
+        <location filename="../ui/settings_window.py" line="1752"/>
         <source>Connected</source>
         <translation>接続済み</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1781"/>
+        <location filename="../ui/settings_window.py" line="1804"/>
         <source>Requesting authorization token…</source>
         <translation>認証トークンをリクエスト中…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1840"/>
+        <location filename="../ui/settings_window.py" line="1863"/>
         <source>Connected as {user}. Scrobbling starts with the next song.</source>
         <translation>{user} として接続済み。次の曲からスクロブルが始まります。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1844"/>
+        <location filename="../ui/settings_window.py" line="1867"/>
         <source>Connected. Scrobbling starts with the next song.</source>
         <translation>接続済み。次の曲からスクロブルが始まります。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1846"/>
+        <location filename="../ui/settings_window.py" line="1869"/>
         <source>It stays paused while Privacy is set to Off.</source>
         <translation>プライバシーが「オフ」の間は一時停止したままです。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2139"/>
+        <location filename="../ui/settings_window.py" line="2162"/>
         <source>Refrain restarts to apply the new language.</source>
         <translation>新しい言語を適用するには Refrain を再起動します。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2147"/>
+        <location filename="../ui/settings_window.py" line="2170"/>
         <source>Save and restart</source>
         <translation>保存して再起動</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2173"/>
+        <location filename="../ui/settings_window.py" line="2196"/>
         <source>No browser selected</source>
         <translation>ブラウザが選択されていません</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2175"/>
+        <location filename="../ui/settings_window.py" line="2198"/>
         <source>Pick at least one browser, or turn the browser source off to read none at all.</source>
         <translation>ブラウザを少なくとも 1 つ選んでください。まったく読み取らない場合は、ブラウザソースをオフにしてください。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2228"/>
+        <location filename="../ui/settings_window.py" line="2251"/>
         <source>Could not store Last.fm credentials</source>
         <translation>Last.fm の認証情報を保存できませんでした</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2230"/>
+        <location filename="../ui/settings_window.py" line="2253"/>
         <source>Refrain could not store your Last.fm credentials, neither in the system keyring nor in {path}.
 
 Scrobbling works for this session, but you will have to connect Last.fm again after a restart.</source>
@@ -1387,7 +1387,7 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="943"/>
-        <location filename="../ui/settings_window.py" line="1730"/>
+        <location filename="../ui/settings_window.py" line="1753"/>
         <source>Disconnect</source>
         <translation>切断</translation>
     </message>
@@ -1412,48 +1412,53 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
         <translation>再生中に Refrain が共有する内容。オフは Last.fm も停止します。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1086"/>
+        <location filename="../ui/settings_window.py" line="1052"/>
+        <source>Last.fm answers the song-length lookup only while the owner of the API key has Pro. Scrobbling is unaffected; lengths then come from Apple’s catalog alone.</source>
+        <translation>Last.fm は API キーの所有者が Pro を持っている間だけ曲の長さの照会に応答します。スクロブルに影響はありません。長さはその場合 Apple のカタログからのみ取得されます。</translation>
+    </message>
+    <message>
+        <location filename="../ui/settings_window.py" line="1100"/>
         <source>Browsers Refrain knows:</source>
         <translation>Refrain が知っているブラウザ:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1131"/>
+        <location filename="../ui/settings_window.py" line="1145"/>
         <source>Refrain only picks up browsers whose process name or desktop entry contains one of these substrings. Tick what you use. One has to stay — to read no browser at all, turn the source off above.</source>
         <translation>Refrain は、プロセス名またはデスクトップエントリにこれらの文字列を含むブラウザのみを認識します。使用するものをチェックしてください。1 つは残す必要があります。ブラウザをまったく読み取らない場合は、上のソースをオフにしてください。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1391"/>
+        <location filename="../ui/settings_window.py" line="1414"/>
         <source>A new language needs a restart; Refrain asks before it restarts.</source>
         <translation>新しい言語には再起動が必要です。Refrain は再起動前に確認します。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1425"/>
+        <location filename="../ui/settings_window.py" line="1448"/>
         <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
         <translation>Wayland ではウィンドウが自分で最前面に留まることも、置かれた位置を覚えておくこともできません。これは、オーバーレイを最前面に保ち、すべての仮想デスクトップに表示して、同じ位置に戻す Plasma のウィンドウルールを追加します。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1449"/>
+        <location filename="../ui/settings_window.py" line="1472"/>
         <source>Uninstall deletes all Refrain data and the Last.fm credentials, then shows the command that removes the program. This cannot be undone.</source>
         <translation>アンインストールすると、すべての Refrain のデータと Last.fm の認証情報が削除され、その後プログラムを削除するコマンドが表示されます。この操作は元に戻せません。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1736"/>
+        <location filename="../ui/settings_window.py" line="1759"/>
         <source>Not connected — re-enter the API key + secret, then Connect</source>
         <translation>未接続 — API キーとシークレットを入力し直してから「接続…」をクリックしてください</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1774"/>
+        <location filename="../ui/settings_window.py" line="1797"/>
         <source>Enter your Last.fm API key and shared secret first. Use “Create API account” to register one (free).</source>
         <translation>まず Last.fm の API キーと共有シークレットを入力してください。「API アカウントを作成」から無料で登録できます。</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1820"/>
-        <location filename="../ui/settings_window.py" line="1864"/>
+        <location filename="../ui/settings_window.py" line="1843"/>
+        <location filename="../ui/settings_window.py" line="1887"/>
         <source>Last.fm connection failed</source>
         <translation>Last.fm への接続に失敗しました</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1865"/>
+        <location filename="../ui/settings_window.py" line="1888"/>
         <source>Could not connect to Last.fm:
 
 {error}</source>
@@ -1462,12 +1467,12 @@ Scrobbling works for this session, but you will have to connect Last.fm again af
 {error}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2214"/>
+        <location filename="../ui/settings_window.py" line="2237"/>
         <source>Could not save settings</source>
         <translation>設定を保存できませんでした</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2216"/>
+        <location filename="../ui/settings_window.py" line="2239"/>
         <source>Refrain could not write to {path}:
 
 {error}
@@ -2205,22 +2210,22 @@ Discord ステータスなしで続行しますか？</translation>
 <context>
     <name>app</name>
     <message>
-        <location filename="../app.py" line="884"/>
+        <location filename="../app.py" line="904"/>
         <source>Already running</source>
         <translation>すでに実行中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="885"/>
+        <location filename="../app.py" line="905"/>
         <source>Refrain is already running.</source>
         <translation>Refrain はすでに実行されています。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="896"/>
+        <location filename="../app.py" line="916"/>
         <source>D-Bus session bus unavailable</source>
         <translation>D-Bus セッションバスが利用できません</translation>
     </message>
     <message>
-        <location filename="../app.py" line="897"/>
+        <location filename="../app.py" line="917"/>
         <source>Refrain needs a working D-Bus session bus to run (it&apos;s used for the single-instance lock, MPRIS metadata from your browser, and the Plasma-panel media-controls publication).
 
 Underlying error: {error}
@@ -2233,22 +2238,22 @@ On a desktop session this should normally be available automatically. Check that
 デスクトップセッションでは通常、これは自動的に利用可能です。dbus-daemon が実行されていること、環境変数 DBUS_SESSION_BUS_ADDRESS が設定されていることを確認してください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="928"/>
+        <location filename="../app.py" line="948"/>
         <source>Refrain can&apos;t start</source>
         <translation>Refrain を起動できません</translation>
     </message>
     <message>
-        <location filename="../app.py" line="929"/>
+        <location filename="../app.py" line="949"/>
         <source>This desktop has no system tray, and Refrain lives in one. On GNOME, install the AppIndicator extension; on other desktops, use a bar with StatusNotifierItem support.</source>
         <translation>このデスクトップにはシステムトレイがなく、Refrain はトレイに常駐します。GNOME では AppIndicator 拡張機能をインストールし、他のデスクトップでは StatusNotifierItem に対応したバーを使ってください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="938"/>
+        <location filename="../app.py" line="958"/>
         <source>No system tray</source>
         <translation>システムトレイがありません</translation>
     </message>
     <message>
-        <location filename="../app.py" line="939"/>
+        <location filename="../app.py" line="959"/>
         <source>No system tray available. Refrain lives in the tray, so it needs a StatusNotifierItem-aware host. Common fixes:
 
 • GNOME — install the &apos;AppIndicator and KStatusNotifierItem Support&apos; extension, then re-run Refrain.
@@ -2265,29 +2270,29 @@ On a desktop session this should normally be available automatically. Check that
 • KDE Plasma / Cinnamon / LXQt / Budgie — 通常はそのまま動作するはずです。動作しない場合はパネルやバーがクラッシュしている可能性があるため、ログアウトしてから再度ログインしてみてください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1166"/>
-        <location filename="../app.py" line="1173"/>
-        <location filename="../app.py" line="1575"/>
+        <location filename="../app.py" line="1224"/>
+        <location filename="../app.py" line="1231"/>
+        <location filename="../app.py" line="1636"/>
         <source>Updates</source>
         <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1167"/>
+        <location filename="../app.py" line="1225"/>
         <source>You&apos;re already on the latest version ({version}).</source>
         <translation>すでに最新バージョン（{version}）です。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1297"/>
+        <location filename="../app.py" line="1355"/>
         <source>Refrain keeps running in the tray.</source>
         <translation>Refrain はトレイに常駐し続けます。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1327"/>
+        <location filename="../app.py" line="1388"/>
         <source>Refrain closed unexpectedly last time. Click to open the report.</source>
         <translation>前回、Refrain は予期せず終了しました。クリックしてレポートを開いてください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1387"/>
+        <location filename="../app.py" line="1448"/>
         <source>All Refrain data and the Last.fm keyring credentials were removed. Refrain will now close.
 
 To remove the program itself, run:
@@ -2300,7 +2305,7 @@ To remove the program itself, run:
   {cmd}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1394"/>
+        <location filename="../app.py" line="1455"/>
         <source>All Refrain data was removed, but the Last.fm credentials may still be in your keyring. Unlock it and uninstall again, or delete the entries labelled “Refrain” in your keyring app.
 
 Refrain will now close.
@@ -2317,17 +2322,17 @@ Refrain はまもなく終了します。
   {cmd}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1405"/>
+        <location filename="../app.py" line="1466"/>
         <source>Some files could not be removed:</source>
         <translation>一部のファイルを削除できませんでした:</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1409"/>
+        <location filename="../app.py" line="1470"/>
         <source>Uninstall</source>
         <translation>アンインストール</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1576"/>
+        <location filename="../app.py" line="1637"/>
         <source>No update information available yet. Try again in a moment.</source>
         <translation>アップデート情報はまだありません。少し待って再試行してください。</translation>
     </message>

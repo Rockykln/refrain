@@ -513,32 +513,32 @@
 <context>
     <name>OverlayWindow</name>
     <message>
-        <location filename="../ui/overlay_window.py" line="260"/>
+        <location filename="../ui/overlay_window.py" line="295"/>
         <source>Previous song</source>
         <translation>Morceau précédent</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="263"/>
+        <location filename="../ui/overlay_window.py" line="298"/>
         <source>Play or pause</source>
         <translation>Lecture ou pause</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="266"/>
+        <location filename="../ui/overlay_window.py" line="301"/>
         <source>Next song</source>
         <translation>Morceau suivant</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="269"/>
+        <location filename="../ui/overlay_window.py" line="304"/>
         <source>Back to the Status window</source>
         <translation>Retour à la fenêtre État</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="403"/>
+        <location filename="../ui/overlay_window.py" line="445"/>
         <source>Nothing playing</source>
         <translation>Rien en lecture</translation>
     </message>
     <message>
-        <location filename="../ui/overlay_window.py" line="455"/>
+        <location filename="../ui/overlay_window.py" line="514"/>
         <source>Estimated from where the song was before Refrain restarted</source>
         <translation>Estimation à partir de l’endroit où en était le morceau avant le redémarrage de Refrain</translation>
     </message>
@@ -578,8 +578,8 @@
     <message>
         <location filename="../ui/settings_window.py" line="639"/>
         <location filename="../ui/settings_window.py" line="969"/>
-        <location filename="../ui/settings_window.py" line="1772"/>
-        <location filename="../ui/settings_window.py" line="1847"/>
+        <location filename="../ui/settings_window.py" line="1795"/>
+        <location filename="../ui/settings_window.py" line="1870"/>
         <source>Last.fm</source>
         <translation>Last.fm</translation>
     </message>
@@ -598,10 +598,10 @@
         <location filename="../ui/settings_window.py" line="933"/>
         <location filename="../ui/settings_window.py" line="944"/>
         <location filename="../ui/settings_window.py" line="961"/>
-        <location filename="../ui/settings_window.py" line="1536"/>
-        <location filename="../ui/settings_window.py" line="1635"/>
-        <location filename="../ui/settings_window.py" line="1709"/>
-        <location filename="../ui/settings_window.py" line="2148"/>
+        <location filename="../ui/settings_window.py" line="1559"/>
+        <location filename="../ui/settings_window.py" line="1658"/>
+        <location filename="../ui/settings_window.py" line="1732"/>
+        <location filename="../ui/settings_window.py" line="2171"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -879,7 +879,7 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1036"/>
-        <location filename="../ui/settings_window.py" line="1740"/>
+        <location filename="../ui/settings_window.py" line="1763"/>
         <source>Not connected</source>
         <translation>Non connecté</translation>
     </message>
@@ -890,8 +890,8 @@
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1039"/>
-        <location filename="../ui/settings_window.py" line="1738"/>
-        <location filename="../ui/settings_window.py" line="1741"/>
+        <location filename="../ui/settings_window.py" line="1761"/>
+        <location filename="../ui/settings_window.py" line="1764"/>
         <source>Connect…</source>
         <translation>Connecter…</translation>
     </message>
@@ -906,84 +906,84 @@
         <translation>Envoyer aussi une mise à jour «&#xa0;En cours d’écoute&#xa0;»</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1051"/>
+        <location filename="../ui/settings_window.py" line="1065"/>
         <source>Register a free API account, paste the key + secret, then Connect to authorize in your browser. The shared secret and the session token are stored in your system keyring, never in plain text.</source>
         <translation>Créez un compte API gratuit, collez la clé et le secret, puis cliquez sur Connecter… pour autoriser dans votre navigateur. Le secret partagé et le jeton de session sont stockés dans le trousseau système, jamais en clair.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1060"/>
+        <location filename="../ui/settings_window.py" line="1074"/>
         <source>Scrobbling via Last.fm</source>
         <translation>Scrobbling via Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1080"/>
+        <location filename="../ui/settings_window.py" line="1094"/>
         <source>Apple Music Web (browser)</source>
         <translation>Apple Music Web (navigateur)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1081"/>
+        <location filename="../ui/settings_window.py" line="1095"/>
         <source>Enable browser source</source>
         <translation>Activer la source navigateur</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1126"/>
+        <location filename="../ui/settings_window.py" line="1140"/>
         <source>e.g. waterfox, palemoon</source>
         <translation>p. ex. waterfox, palemoon</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1127"/>
+        <location filename="../ui/settings_window.py" line="1141"/>
         <source>Other (comma-separated):</source>
         <translation>Autres (séparés par des virgules)&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1141"/>
+        <location filename="../ui/settings_window.py" line="1155"/>
         <source>Bluetooth (AVRCP)</source>
         <translation>Bluetooth (AVRCP)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1142"/>
+        <location filename="../ui/settings_window.py" line="1156"/>
         <source>Enable Bluetooth source</source>
         <translation>Activer la source Bluetooth</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1148"/>
+        <location filename="../ui/settings_window.py" line="1162"/>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1156"/>
+        <location filename="../ui/settings_window.py" line="1170"/>
         <source>Device:</source>
         <translation>Appareil&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1160"/>
+        <location filename="../ui/settings_window.py" line="1174"/>
         <source>Pick a paired device, or leave on auto-detect to read whichever AVRCP-capable source is currently connected.</source>
         <translation>Choisissez un appareil appairé, ou laissez la détection automatique pour lire la source compatible AVRCP actuellement connectée.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1173"/>
-        <location filename="../ui/settings_window.py" line="1185"/>
-        <location filename="../ui/settings_window.py" line="1986"/>
+        <location filename="../ui/settings_window.py" line="1187"/>
+        <location filename="../ui/settings_window.py" line="1199"/>
+        <location filename="../ui/settings_window.py" line="2009"/>
         <source>(auto-detect)</source>
         <translation>(détection auto.)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1187"/>
+        <location filename="../ui/settings_window.py" line="1201"/>
         <source>(unknown device)</source>
         <translation>(appareil inconnu)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1190"/>
+        <location filename="../ui/settings_window.py" line="1204"/>
         <source>● {label} (connected)</source>
         <translation>● {label} (connecté)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1210"/>
+        <location filename="../ui/settings_window.py" line="1224"/>
         <source>just now</source>
         <translation>à l’instant</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1213"/>
+        <location filename="../ui/settings_window.py" line="1227"/>
         <source>%n minute(s) ago</source>
         <translation>
             <numerusform>il y a %n minute</numerusform>
@@ -991,7 +991,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1216"/>
+        <location filename="../ui/settings_window.py" line="1230"/>
         <source>%n hour(s) ago</source>
         <translation>
             <numerusform>il y a %n heure</numerusform>
@@ -999,7 +999,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/settings_window.py" line="1218"/>
+        <location filename="../ui/settings_window.py" line="1232"/>
         <source>%n day(s) ago</source>
         <translation>
             <numerusform>il y a %n jour</numerusform>
@@ -1007,229 +1007,229 @@
         </translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1231"/>
+        <location filename="../ui/settings_window.py" line="1245"/>
         <source>never</source>
         <translation>jamais</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1243"/>
+        <location filename="../ui/settings_window.py" line="1257"/>
         <source>Update checking</source>
         <translation>Vérification des mises à jour</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1246"/>
+        <location filename="../ui/settings_window.py" line="1260"/>
         <source>Automatically check on startup (max once per day)</source>
         <translation>Vérifier automatiquement au démarrage (au plus une fois par jour)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1251"/>
+        <location filename="../ui/settings_window.py" line="1265"/>
         <source>Current version:</source>
         <translation>Version actuelle&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1253"/>
+        <location filename="../ui/settings_window.py" line="1267"/>
         <source>—</source>
         <translation>—</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1254"/>
+        <location filename="../ui/settings_window.py" line="1268"/>
         <source>Latest known:</source>
         <translation>Dernière version connue&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1257"/>
+        <location filename="../ui/settings_window.py" line="1271"/>
         <source>Last checked:</source>
         <translation>Dernière vérification&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1261"/>
+        <location filename="../ui/settings_window.py" line="1275"/>
         <source>Check for updates now</source>
         <translation>Vérifier maintenant</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1268"/>
+        <location filename="../ui/settings_window.py" line="1282"/>
         <source>Refrain queries the GitHub Releases API. Update behavior depends on how Refrain was installed (AppImage / pip / Flatpak / AUR).</source>
         <translation>Refrain interroge l’API GitHub Releases. Le comportement de mise à jour dépend de la façon dont Refrain a été installé (AppImage / pip / Flatpak / AUR).</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1287"/>
+        <location filename="../ui/settings_window.py" line="1301"/>
         <source>Latest release notes</source>
         <translation>Notes de la dernière version</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1293"/>
+        <location filename="../ui/settings_window.py" line="1307"/>
         <source>_Click_ **Check for updates now** _to fetch the latest changelog from GitHub._</source>
         <translation>_Cliquez sur_ **Vérifier maintenant** _pour récupérer le dernier journal des modifications depuis GitHub._</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1316"/>
+        <location filename="../ui/settings_window.py" line="1339"/>
         <source>(check failed)</source>
         <translation>(échec de la vérification)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1318"/>
+        <location filename="../ui/settings_window.py" line="1341"/>
         <source>_Could not reach GitHub. Check your network and try again._</source>
         <translation>_Impossible de contacter GitHub. Vérifiez votre réseau et réessayez._</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1323"/>
+        <location filename="../ui/settings_window.py" line="1346"/>
         <source>{version} (update available)</source>
         <translation>{version} (mise à jour disponible)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1327"/>
+        <location filename="../ui/settings_window.py" line="1350"/>
         <source>{version} (up to date)</source>
         <translation>{version} (à jour)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1329"/>
+        <location filename="../ui/settings_window.py" line="1352"/>
         <source>_No release notes provided._</source>
         <translation>_Aucune note de version fournie._</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1339"/>
+        <location filename="../ui/settings_window.py" line="1362"/>
         <source>Performance</source>
         <translation>Performances</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1345"/>
+        <location filename="../ui/settings_window.py" line="1368"/>
         <source>Poll interval:</source>
         <translation>Intervalle d’interrogation&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1352"/>
+        <location filename="../ui/settings_window.py" line="1375"/>
         <source>Notification delay:</source>
         <translation>Délai de notification&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1356"/>
+        <location filename="../ui/settings_window.py" line="1379"/>
         <source>The poll interval is how often Refrain asks the player what&apos;s playing: lower reacts faster but uses a little more CPU. The notification delay gives the cover time to load.</source>
         <translation>L’intervalle d’interrogation est la fréquence à laquelle Refrain demande au lecteur ce qui joue&#xa0;: plus bas réagit plus vite mais utilise un peu plus de CPU. Le délai de notification laisse le temps à la pochette de se charger.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1369"/>
+        <location filename="../ui/settings_window.py" line="1392"/>
         <source>Localization</source>
         <translation>Langue</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1372"/>
+        <location filename="../ui/settings_window.py" line="1395"/>
         <source>System default</source>
         <translation>Langue du système</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1389"/>
+        <location filename="../ui/settings_window.py" line="1412"/>
         <source>Language:</source>
         <translation>Langue&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1396"/>
+        <location filename="../ui/settings_window.py" line="1419"/>
         <source>Logging</source>
         <translation>Journalisation</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1400"/>
+        <location filename="../ui/settings_window.py" line="1423"/>
         <source>Detailed (DEBUG)</source>
         <translation>Détaillé (DEBUG)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1401"/>
+        <location filename="../ui/settings_window.py" line="1424"/>
         <source>Normal (INFO)</source>
         <translation>Normal (INFO)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1402"/>
+        <location filename="../ui/settings_window.py" line="1425"/>
         <source>Warnings only</source>
         <translation>Avertissements seulement</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1403"/>
+        <location filename="../ui/settings_window.py" line="1426"/>
         <source>Errors only</source>
         <translation>Erreurs seulement</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1406"/>
+        <location filename="../ui/settings_window.py" line="1429"/>
         <source>Choose Detailed when you report a bug.</source>
         <translation>Choisissez Détaillé pour signaler un bug.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1407"/>
+        <location filename="../ui/settings_window.py" line="1430"/>
         <source>Log level:</source>
         <translation>Niveau de journalisation&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1409"/>
+        <location filename="../ui/settings_window.py" line="1432"/>
         <source>Open live-log window</source>
         <translation>Ouvrir la fenêtre du journal en direct</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1411"/>
+        <location filename="../ui/settings_window.py" line="1434"/>
         <source>Open log folder</source>
         <translation>Ouvrir le dossier des journaux</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1420"/>
+        <location filename="../ui/settings_window.py" line="1443"/>
         <source>Overlay</source>
         <translation>Superposition</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1421"/>
+        <location filename="../ui/settings_window.py" line="1444"/>
         <source>Set up the window rule</source>
         <translation>Créer la règle de fenêtre</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1437"/>
+        <location filename="../ui/settings_window.py" line="1460"/>
         <source>Maintenance</source>
         <translation>Maintenance</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1438"/>
-        <location filename="../ui/settings_window.py" line="2145"/>
+        <location filename="../ui/settings_window.py" line="1461"/>
+        <location filename="../ui/settings_window.py" line="2168"/>
         <source>Restart Refrain</source>
         <translation>Redémarrer Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1440"/>
+        <location filename="../ui/settings_window.py" line="1463"/>
         <source>Reset all settings to defaults</source>
         <translation>Réinitialiser tous les paramètres aux valeurs par défaut</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1443"/>
+        <location filename="../ui/settings_window.py" line="1466"/>
         <source>Uninstall Refrain…</source>
         <translation>Désinstaller Refrain…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1458"/>
+        <location filename="../ui/settings_window.py" line="1481"/>
         <source>Developer</source>
         <translation>Développeur</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1459"/>
-        <location filename="../ui/settings_window.py" line="1523"/>
+        <location filename="../ui/settings_window.py" line="1482"/>
+        <location filename="../ui/settings_window.py" line="1546"/>
         <source>Developer mode</source>
         <translation>Mode développeur</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1464"/>
+        <location filename="../ui/settings_window.py" line="1487"/>
         <source>Measures timings and how you use Refrain, on this computer only. Nothing is ever sent. The results are in the live-log window.</source>
         <translation>Mesure les temps et la façon dont vous utilisez Refrain, sur cet ordinateur uniquement. Rien n’est jamais envoyé. Les résultats se trouvent dans la fenêtre du journal en direct.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1477"/>
+        <location filename="../ui/settings_window.py" line="1500"/>
         <source>The window rule is set up</source>
         <translation>La règle de fenêtre est en place</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1486"/>
+        <location filename="../ui/settings_window.py" line="1509"/>
         <source>The window rule could not be written. The live log says why.</source>
         <translation>La règle de fenêtre n’a pas pu être écrite. Le journal en direct dit pourquoi.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1524"/>
+        <location filename="../ui/settings_window.py" line="1547"/>
         <source>Turn on developer mode?</source>
         <translation>Activer le mode développeur&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1527"/>
+        <location filename="../ui/settings_window.py" line="1550"/>
         <source>Refrain then measures its own timings and how you use it: which windows, tabs and buttons, and for how long. Never song titles or anything you type.
 
 Everything stays on this computer and is never sent anywhere. Measuring costs a little performance. You can turn it off again under Advanced.</source>
@@ -1238,22 +1238,22 @@ Everything stays on this computer and is never sent anywhere. Measuring costs a 
 Tout reste sur cet ordinateur et n’est jamais envoyé nulle part. Mesurer coûte un peu de performance. Vous pouvez le désactiver à nouveau dans Avancé.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1535"/>
+        <location filename="../ui/settings_window.py" line="1558"/>
         <source>Turn on</source>
         <translation>Activer</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1599"/>
+        <location filename="../ui/settings_window.py" line="1622"/>
         <source>Checking…</source>
         <translation>Vérification…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1619"/>
+        <location filename="../ui/settings_window.py" line="1642"/>
         <source>Reset all settings</source>
         <translation>Réinitialiser tous les paramètres</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1622"/>
+        <location filename="../ui/settings_window.py" line="1645"/>
         <source>Reset every setting to its default? All three Discord Application IDs (default + per-source), your connected Last.fm account and your Recently played list stay untouched — everything else (sources, privacy, autostart, advanced) goes back to the shipped defaults.
 
 The reset is saved right away, and changes you haven&apos;t saved yet are dropped.</source>
@@ -1262,47 +1262,47 @@ The reset is saved right away, and changes you haven&apos;t saved yet are droppe
 La réinitialisation est enregistrée immédiatement, et les modifications que vous n’avez pas encore enregistrées sont perdues.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1634"/>
+        <location filename="../ui/settings_window.py" line="1657"/>
         <source>Reset</source>
         <translation>Réinitialiser</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1661"/>
+        <location filename="../ui/settings_window.py" line="1684"/>
         <source>Unsaved changes</source>
         <translation>Modifications non enregistrées</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1662"/>
+        <location filename="../ui/settings_window.py" line="1685"/>
         <source>You changed settings that aren&apos;t saved yet.</source>
         <translation>Vous avez modifié des paramètres qui ne sont pas encore enregistrés.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1663"/>
+        <location filename="../ui/settings_window.py" line="1686"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1664"/>
+        <location filename="../ui/settings_window.py" line="1687"/>
         <source>Discard</source>
         <translation>Abandonner</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1665"/>
+        <location filename="../ui/settings_window.py" line="1688"/>
         <source>Keep editing</source>
         <translation>Continuer la modification</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1692"/>
+        <location filename="../ui/settings_window.py" line="1715"/>
         <source>(no data files found)</source>
         <translation>(aucun fichier de données trouvé)</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1698"/>
+        <location filename="../ui/settings_window.py" line="1721"/>
         <source>Uninstall Refrain</source>
         <translation>Désinstaller Refrain</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1701"/>
+        <location filename="../ui/settings_window.py" line="1724"/>
         <source>This permanently deletes all Refrain data and the Last.fm credentials from your keyring:
 
 {listing}
@@ -1325,67 +1325,67 @@ Elle ne retire PAS le programme lui-même — exécutez ensuite&#xa0;:
 Refrain va se fermer. Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1708"/>
+        <location filename="../ui/settings_window.py" line="1731"/>
         <source>Uninstall</source>
         <translation>Désinstaller</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1726"/>
+        <location filename="../ui/settings_window.py" line="1749"/>
         <source>Connected as {user}</source>
         <translation>Connecté en tant que {user}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1729"/>
+        <location filename="../ui/settings_window.py" line="1752"/>
         <source>Connected</source>
         <translation>Connecté</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1781"/>
+        <location filename="../ui/settings_window.py" line="1804"/>
         <source>Requesting authorization token…</source>
         <translation>Demande du jeton d’autorisation…</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1840"/>
+        <location filename="../ui/settings_window.py" line="1863"/>
         <source>Connected as {user}. Scrobbling starts with the next song.</source>
         <translation>Connecté en tant que {user}. Le scrobbling commence avec le prochain morceau.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1844"/>
+        <location filename="../ui/settings_window.py" line="1867"/>
         <source>Connected. Scrobbling starts with the next song.</source>
         <translation>Connecté. Le scrobbling commence avec le prochain morceau.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1846"/>
+        <location filename="../ui/settings_window.py" line="1869"/>
         <source>It stays paused while Privacy is set to Off.</source>
         <translation>Il reste en pause tant que Confidentialité est réglé sur Désactivé.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2139"/>
+        <location filename="../ui/settings_window.py" line="2162"/>
         <source>Refrain restarts to apply the new language.</source>
         <translation>Refrain redémarre pour appliquer la nouvelle langue.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2147"/>
+        <location filename="../ui/settings_window.py" line="2170"/>
         <source>Save and restart</source>
         <translation>Enregistrer et redémarrer</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2173"/>
+        <location filename="../ui/settings_window.py" line="2196"/>
         <source>No browser selected</source>
         <translation>Aucun navigateur sélectionné</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2175"/>
+        <location filename="../ui/settings_window.py" line="2198"/>
         <source>Pick at least one browser, or turn the browser source off to read none at all.</source>
         <translation>Choisissez au moins un navigateur, ou désactivez la source navigateur pour n’en lire aucun.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2228"/>
+        <location filename="../ui/settings_window.py" line="2251"/>
         <source>Could not store Last.fm credentials</source>
         <translation>Impossible d’enregistrer les identifiants Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2230"/>
+        <location filename="../ui/settings_window.py" line="2253"/>
         <source>Refrain could not store your Last.fm credentials, neither in the system keyring nor in {path}.
 
 Scrobbling works for this session, but you will have to connect Last.fm again after a restart.</source>
@@ -1395,7 +1395,7 @@ Le scrobbling fonctionne pour cette session, mais vous devrez vous reconnecter �
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="943"/>
-        <location filename="../ui/settings_window.py" line="1730"/>
+        <location filename="../ui/settings_window.py" line="1753"/>
         <source>Disconnect</source>
         <translation>Déconnecter</translation>
     </message>
@@ -1420,48 +1420,53 @@ Le scrobbling fonctionne pour cette session, mais vous devrez vous reconnecter �
         <translation>Ce que Refrain partage pendant la lecture. Désactivé arrête aussi Last.fm.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1086"/>
+        <location filename="../ui/settings_window.py" line="1052"/>
+        <source>Last.fm answers the song-length lookup only while the owner of the API key has Pro. Scrobbling is unaffected; lengths then come from Apple’s catalog alone.</source>
+        <translation>Last.fm ne répond à la recherche de durée que tant que le titulaire de la clé API possède Pro. Le scrobbling n’est pas affecté ; les durées proviennent alors uniquement du catalogue Apple.</translation>
+    </message>
+    <message>
+        <location filename="../ui/settings_window.py" line="1100"/>
         <source>Browsers Refrain knows:</source>
         <translation>Navigateurs que Refrain connaît&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1131"/>
+        <location filename="../ui/settings_window.py" line="1145"/>
         <source>Refrain only picks up browsers whose process name or desktop entry contains one of these substrings. Tick what you use. One has to stay — to read no browser at all, turn the source off above.</source>
         <translation>Refrain ne détecte que les navigateurs dont le nom de processus ou l’entrée de bureau contient l’une de ces sous-chaînes. Cochez ceux que vous utilisez. Il doit en rester un&#xa0;: pour n’en lire aucun, désactivez la source ci-dessus.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1391"/>
+        <location filename="../ui/settings_window.py" line="1414"/>
         <source>A new language needs a restart; Refrain asks before it restarts.</source>
         <translation>Une nouvelle langue nécessite un redémarrage&#xa0;; Refrain le demande avant de redémarrer.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1425"/>
+        <location filename="../ui/settings_window.py" line="1448"/>
         <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
         <translation>Sous Wayland, une fenêtre ne peut ni se maintenir au-dessus des autres ni se souvenir de l’endroit où elle a été placée. Ceci crée une règle de fenêtre Plasma qui garde la superposition au premier plan, l’affiche sur tous les bureaux virtuels et la remet au même endroit.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1449"/>
+        <location filename="../ui/settings_window.py" line="1472"/>
         <source>Uninstall deletes all Refrain data and the Last.fm credentials, then shows the command that removes the program. This cannot be undone.</source>
         <translation>Désinstaller supprime toutes les données de Refrain et les identifiants Last.fm, puis affiche la commande qui supprime le programme. Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1736"/>
+        <location filename="../ui/settings_window.py" line="1759"/>
         <source>Not connected — re-enter the API key + secret, then Connect</source>
         <translation>Non connecté — saisissez à nouveau la clé d’API et le secret, puis cliquez sur Connecter</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1774"/>
+        <location filename="../ui/settings_window.py" line="1797"/>
         <source>Enter your Last.fm API key and shared secret first. Use “Create API account” to register one (free).</source>
         <translation>Saisissez d’abord votre clé d’API et votre secret partagé Last.fm. Utilisez «&#xa0;Créer un compte API&#xa0;» pour en enregistrer un gratuitement.</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1820"/>
-        <location filename="../ui/settings_window.py" line="1864"/>
+        <location filename="../ui/settings_window.py" line="1843"/>
+        <location filename="../ui/settings_window.py" line="1887"/>
         <source>Last.fm connection failed</source>
         <translation>Échec de la connexion à Last.fm</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="1865"/>
+        <location filename="../ui/settings_window.py" line="1888"/>
         <source>Could not connect to Last.fm:
 
 {error}</source>
@@ -1470,12 +1475,12 @@ Le scrobbling fonctionne pour cette session, mais vous devrez vous reconnecter �
 {error}</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2214"/>
+        <location filename="../ui/settings_window.py" line="2237"/>
         <source>Could not save settings</source>
         <translation>Impossible d’enregistrer les paramètres</translation>
     </message>
     <message>
-        <location filename="../ui/settings_window.py" line="2216"/>
+        <location filename="../ui/settings_window.py" line="2239"/>
         <source>Refrain could not write to {path}:
 
 {error}
@@ -2215,22 +2220,22 @@ Continuer sans statut Discord&#xa0;?</translation>
 <context>
     <name>app</name>
     <message>
-        <location filename="../app.py" line="884"/>
+        <location filename="../app.py" line="904"/>
         <source>Already running</source>
         <translation>Déjà en cours d’exécution</translation>
     </message>
     <message>
-        <location filename="../app.py" line="885"/>
+        <location filename="../app.py" line="905"/>
         <source>Refrain is already running.</source>
         <translation>Refrain est déjà en cours d’exécution.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="896"/>
+        <location filename="../app.py" line="916"/>
         <source>D-Bus session bus unavailable</source>
         <translation>Bus de session D-Bus indisponible</translation>
     </message>
     <message>
-        <location filename="../app.py" line="897"/>
+        <location filename="../app.py" line="917"/>
         <source>Refrain needs a working D-Bus session bus to run (it&apos;s used for the single-instance lock, MPRIS metadata from your browser, and the Plasma-panel media-controls publication).
 
 Underlying error: {error}
@@ -2243,22 +2248,22 @@ Erreur sous-jacente&#xa0;: {error}
 Dans une session de bureau, cela devrait normalement être disponible automatiquement. Vérifiez que dbus-daemon est en cours d’exécution et que DBUS_SESSION_BUS_ADDRESS est définie dans votre environnement.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="928"/>
+        <location filename="../app.py" line="948"/>
         <source>Refrain can&apos;t start</source>
         <translation>Refrain ne peut pas démarrer</translation>
     </message>
     <message>
-        <location filename="../app.py" line="929"/>
+        <location filename="../app.py" line="949"/>
         <source>This desktop has no system tray, and Refrain lives in one. On GNOME, install the AppIndicator extension; on other desktops, use a bar with StatusNotifierItem support.</source>
         <translation>Ce bureau n’a pas de zone de notification, et Refrain vit dans l’une d’elles. Sous GNOME, installez l’extension AppIndicator ; sur les autres bureaux, utilisez une barre compatible StatusNotifierItem.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="938"/>
+        <location filename="../app.py" line="958"/>
         <source>No system tray</source>
         <translation>Aucune zone de notification</translation>
     </message>
     <message>
-        <location filename="../app.py" line="939"/>
+        <location filename="../app.py" line="959"/>
         <source>No system tray available. Refrain lives in the tray, so it needs a StatusNotifierItem-aware host. Common fixes:
 
 • GNOME — install the &apos;AppIndicator and KStatusNotifierItem Support&apos; extension, then re-run Refrain.
@@ -2275,29 +2280,29 @@ Dans une session de bureau, cela devrait normalement être disponible automatiqu
 • KDE Plasma / Cinnamon / LXQt / Budgie — cela devrait fonctionner sans configuration&#xa0;; sinon, votre panneau ou barre a peut-être planté — déconnectez-vous puis reconnectez-vous.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1166"/>
-        <location filename="../app.py" line="1173"/>
-        <location filename="../app.py" line="1575"/>
+        <location filename="../app.py" line="1224"/>
+        <location filename="../app.py" line="1231"/>
+        <location filename="../app.py" line="1636"/>
         <source>Updates</source>
         <translation>Mises à jour</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1167"/>
+        <location filename="../app.py" line="1225"/>
         <source>You&apos;re already on the latest version ({version}).</source>
         <translation>Vous avez déjà la dernière version ({version}).</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1297"/>
+        <location filename="../app.py" line="1355"/>
         <source>Refrain keeps running in the tray.</source>
         <translation>Refrain continue de fonctionner dans la zone de notification.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1327"/>
+        <location filename="../app.py" line="1388"/>
         <source>Refrain closed unexpectedly last time. Click to open the report.</source>
         <translation>Refrain s’est fermé de manière inattendue la dernière fois. Cliquez pour ouvrir le rapport.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1387"/>
+        <location filename="../app.py" line="1448"/>
         <source>All Refrain data and the Last.fm keyring credentials were removed. Refrain will now close.
 
 To remove the program itself, run:
@@ -2310,7 +2315,7 @@ Pour retirer le programme lui-même, exécutez&#xa0;:
   {cmd}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1394"/>
+        <location filename="../app.py" line="1455"/>
         <source>All Refrain data was removed, but the Last.fm credentials may still be in your keyring. Unlock it and uninstall again, or delete the entries labelled “Refrain” in your keyring app.
 
 Refrain will now close.
@@ -2327,17 +2332,17 @@ Pour retirer le programme lui-même, exécutez :
   {cmd}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1405"/>
+        <location filename="../app.py" line="1466"/>
         <source>Some files could not be removed:</source>
         <translation>Certains fichiers n’ont pas pu être supprimés&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1409"/>
+        <location filename="../app.py" line="1470"/>
         <source>Uninstall</source>
         <translation>Désinstaller</translation>
     </message>
     <message>
-        <location filename="../app.py" line="1576"/>
+        <location filename="../app.py" line="1637"/>
         <source>No update information available yet. Try again in a moment.</source>
         <translation>Aucune information de mise à jour disponible pour l’instant. Réessayez dans un instant.</translation>
     </message>

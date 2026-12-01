@@ -1045,6 +1045,20 @@ class SettingsWindow(QDialog):
         self.lastfm_nowplaying_box = QCheckBox(self.tr("Also send a “Now playing” update"))
         lf.addRow(self.lastfm_nowplaying_box)
 
+        # Only shown once Last.fm has actually refused a query for want of
+        # Pro, so a key that still answers never carries the warning.
+        self.lastfm_pro_hint = _hint(
+            self.tr(
+                "Last.fm answers the song-length lookup only while the owner of "
+                "the API key has Pro. Scrobbling is unaffected; lengths then come "
+                "from Apple\u2019s catalog alone."
+            )
+        )
+        lf.addRow(self.lastfm_pro_hint)
+        # After the row, not before: a widget hidden first is shown again
+        # by the layout that takes it.
+        self.lastfm_pro_hint.setVisible(False)
+
         lf.addRow(
             _hint(
                 self.tr(
@@ -1300,6 +1314,10 @@ class SettingsWindow(QDialog):
         return w
 
     # External hooks for the update orchestrator
+
+    def set_lastfm_pro_required(self, needed: bool) -> None:
+        """Show the Pro notice, wired from ``app.py`` to the startup check."""
+        self.lastfm_pro_hint.setVisible(bool(needed))
 
     def set_latest_release(self, release: ReleaseInfo | None) -> None:
         """Update the in-tab release-notes pane + the latest-known label.
