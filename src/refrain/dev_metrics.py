@@ -18,6 +18,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
 from PySide6.QtWidgets import QAbstractButton, QApplication, QDialog, QMessageBox, QTabBar, QWidget
+from shiboken6 import isValid
 
 from refrain import __version__
 from refrain.paths import make_private_dir, state_dir
@@ -456,7 +457,9 @@ class QtCollector(QObject):
 
         pending, self._layout_pending = self._layout_pending, {}
         for key, window in pending.items():
-            if key in self._open and window.isVisible():
+            # A row deleted between the event and this tick leaves its
+            # Python wrapper behind; touching it raises.
+            if key in self._open and isValid(window) and window.isVisible():
                 findings = check_layout(window)
                 self._rec.layout_findings(type(window).__name__, [f.message() for f in findings])
 

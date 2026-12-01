@@ -453,3 +453,22 @@ def test_the_waits_stand_unless_both_switches_are_set():
         assert dev_metrics.grace(2.0) == 2.0
     finally:
         dev_metrics.set_grace_waits(True)
+
+
+def test_a_row_deleted_before_the_layout_check_is_skipped(collector):
+    """Its Python wrapper outlives the widget, and touching it raises."""
+    from PySide6.QtCore import QCoreApplication
+    from shiboken6 import Shiboken
+
+    window = QWidget()
+    window.show()
+    QApplication.processEvents()
+    key = id(window)
+    window.deleteLater()
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    assert not Shiboken.isValid(window)
+    # A row can go without a hide event, and then it stays on both lists.
+    collector._open[key] = dev_metrics._OpenWindow()
+    collector._layout_pending[key] = window
+    collector._check_layouts()  # must not raise
+    assert collector._layout_pending == {}
