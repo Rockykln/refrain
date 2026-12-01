@@ -1122,7 +1122,7 @@
     <message>
         <location filename="../ui/settings_window.py" line="1420"/>
         <source>Overlay</source>
-        <translation>Yer paylaşımı</translation>
+        <translation>Kaplama</translation>
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1421"/>
@@ -1247,7 +1247,7 @@
     <message>
         <location filename="../ui/settings_window.py" line="1425"/>
         <source>On Wayland a window cannot keep itself above the others, or remember where it was put. This adds a Plasma window rule that holds the overlay on top, shows it on every virtual desktop and brings it back to the same spot.</source>
-        <translation>Wayland’de bir pencere ne kendini diğerlerinin üstünde tutabilir ne de nereye konulduğunu hatırlayabilir. Bu, yer paylaşımını en üstte tutan, her sanal masaüstünde gösteren ve aynı konuma geri getiren bir Plasma pencere kuralı ekler.</translation>
+        <translation>Wayland’de bir pencere ne kendini diğerlerinin üstünde tutabilir ne de nereye konulduğunu hatırlayabilir. Bu, kaplamayı en üstte tutan, her sanal masaüstünde gösteren ve aynı konuma geri getiren bir Plasma pencere kuralı ekler.</translation>
     </message>
     <message>
         <location filename="../ui/settings_window.py" line="1437"/>
@@ -1818,7 +1818,7 @@ Scrobble bu oturum için çalışır, ancak yeniden başlattıktan sonra Last.fm
         <location filename="../ui/tray.py" line="177"/>
         <location filename="../ui/tray.py" line="419"/>
         <source>Switch to the overlay</source>
-        <translation>Yer paylaşımına geç</translation>
+        <translation>Kaplamaya geç</translation>
     </message>
     <message>
         <location filename="../ui/tray.py" line="198"/>
