@@ -41,6 +41,9 @@ ERR_INVALID_TOKEN = 4
 ERR_SERVICE_OFFLINE = 11
 ERR_SERVICE_UNAVAILABLE = 16
 ERR_RATE_LIMIT = 29
+# Since 1 December 2026 every method but scrobbling and auth needs the owner
+# of the API key to hold Last.fm Pro. Retrying cannot help.
+ERR_PRO_REQUIRED = 33
 # Only these say something about the tracks themselves. A bad API key or
 # signature, a suspended key or "operation failed" would reject every
 # track the same way, so the queue waits for them to be fixed instead.
@@ -69,6 +72,10 @@ class LastfmError(Exception):
     @property
     def invalid_session(self) -> bool:
         return self.code == ERR_INVALID_SESSION
+
+    @property
+    def pro_required(self) -> bool:
+        return self.code == ERR_PRO_REQUIRED
 
     @property
     def retryable(self) -> bool:
@@ -463,6 +470,7 @@ class Scrobbler:
         self._drain_inflight = False
         self._last_drain_mono = 0.0
         self._session_invalid = False
+        self._pro_required = False
 
     # helpers
 
@@ -508,8 +516,10 @@ class Scrobbler:
                 # than counting from zero after every Apply.
                 return
             self._client = self._make_client(cfg)
-            # A fresh session key clears a previous "invalid" latch.
+            # A fresh session key clears a previous "invalid" latch, and a
+            # different key may well belong to an account that has Pro.
             self._session_invalid = False
+            self._pro_required = False
             # Dropping the in-progress track on a config change is the
             # safe choice: the user may have just turned scrobbling off
             # or switched accounts — don't scrobble the half-played
@@ -550,9 +560,10 @@ class Scrobbler:
 
     @property
     def looks_up_lengths(self) -> bool:
-        """Whether `check_length` may ask Last.fm: enabled and with a key."""
+        """Whether `check_length` may ask Last.fm: enabled, with a key, and
+        not already told that the key needs Pro."""
         with self._lock:
-            return bool(self._cfg.enabled and self._cfg.api_key.strip())
+            return bool(self._cfg.enabled and self._cfg.api_key.strip() and not self._pro_required)
 
     def check_length(
         self, artist: str, title: str, on_answer: Callable[[int | None], None]
@@ -915,6 +926,18 @@ class Scrobbler:
         try:
             length_ms: int | None = client.track_duration_ms(artist, title)
         except LastfmError as e:
+            if e.pro_required:
+                with self._lock:
+                    first = not self._pro_required
+                    self._pro_required = True
+                if first:
+                    log.warning(
+                        "Last.fm will not answer track.getInfo: the owner of this API key "
+                        "needs Last.fm Pro. Song lengths will come from the catalogue alone; "
+                        "scrobbling is unaffected."
+                    )
+                on_answer(None)
+                return
             # A code is Last.fm's answer (mostly "track not found"); none
             # means it was not reached, and the next play may ask again.
             length_ms = 0 if e.code is not None else None

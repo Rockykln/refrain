@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 
@@ -84,6 +85,47 @@ def test_install_desktop_writes_entry_and_icon(home, capsys):
     out = capsys.readouterr().out
     assert str(home["desktop"]) in out
     assert "--uninstall-desktop" in out
+
+
+def test_an_installed_icon_from_an_older_version_is_replaced(home, caplog):
+    """--install-desktop copied the icon once and nothing refreshed it, so a
+    user who updated kept the old drawing in the menu for good."""
+    home["icon"].parent.mkdir(parents=True, exist_ok=True)
+    home["icon"].write_text("<svg>the drawing of an older version</svg>", encoding="utf-8")
+
+    with caplog.at_level(logging.INFO):
+        app.refresh_installed_icon()
+
+    assert home["icon"].read_bytes() == (app.assets_dir() / "icons" / "refrain.svg").read_bytes()
+    assert "Refreshed" in caplog.text
+
+
+def test_an_icon_that_already_matches_is_left_alone(home):
+    app.install_desktop_files()
+    before = home["icon"].stat().st_mtime_ns
+    app.refresh_installed_icon()
+    assert home["icon"].stat().st_mtime_ns == before
+
+
+def test_without_an_installed_icon_nothing_is_written(home):
+    app.refresh_installed_icon()
+    assert not home["icon"].exists()
+
+
+def test_an_icon_that_cannot_be_written_does_not_stop_the_start(home, monkeypatch, caplog):
+    """A read-only data directory is the user's business, not a reason to fail."""
+    home["icon"].parent.mkdir(parents=True, exist_ok=True)
+    home["icon"].write_text("<svg>older</svg>", encoding="utf-8")
+
+    def _refuse(_src, _dst):
+        raise OSError("read-only file system")
+
+    monkeypatch.setattr(app.shutil, "copy2", _refuse)
+    with caplog.at_level(logging.DEBUG, logger="refrain.app"):
+        app.refresh_installed_icon()
+
+    assert home["icon"].read_text(encoding="utf-8") == "<svg>older</svg>"
+    assert "Could not refresh" in caplog.text
 
 
 def test_uninstall_desktop_removes_what_install_wrote(home, capsys):

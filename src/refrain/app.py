@@ -253,6 +253,25 @@ def _user_icons_dir() -> Path:
     return _xdg("XDG_DATA_HOME", ".local/share") / "icons" / "hicolor" / "scalable" / "apps"
 
 
+def refresh_installed_icon() -> None:
+    """Keep the icon that --install-desktop copied in step with the bundled one.
+
+    The copy was written once and nothing ever touched it again, so whoever
+    installed the menu entry kept that day's drawing in the menu, the dash and
+    the window switcher for good.
+    """
+    dst = _user_icons_dir() / "refrain.svg"
+    src = assets_dir() / "icons" / "refrain.svg"
+    try:
+        if not dst.is_file() or dst.read_bytes() == src.read_bytes():
+            return
+        shutil.copy2(src, dst)
+    except OSError as e:
+        log.debug("Could not refresh the installed icon: %s", e)
+        return
+    log.info("Refreshed the installed application icon at %s", dst)
+
+
 def install_desktop_files() -> int:
     apps = _user_apps_dir()
     icons = _user_icons_dir()
@@ -800,6 +819,7 @@ def main() -> int:
 
 def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     """The app itself, from the config on — with logging and crash.log up."""
+    refresh_installed_icon()
     log_bridge = attach_qt_log_bridge()
     qInstallMessageHandler(_qt_message_handler)
 

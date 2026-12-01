@@ -13,6 +13,7 @@ from refrain.startup_check import (
     INVALID,
     MARKER,
     OK,
+    PRO_REQUIRED,
     UNREACHABLE,
     check_discord,
     check_lastfm,
@@ -85,6 +86,23 @@ def test_lastfm_revoked_session_demands_attention(monkeypatch, caplog):
     assert result.state == INVALID
     assert result.needs_attention
     assert "REJECTED" in caplog.text
+
+
+def test_a_key_without_pro_is_not_reported_as_unreachable(monkeypatch, caplog):
+    """Last.fm has needed Pro for user.getInfo since 1 December 2026. Calling
+    that "could not verify right now" sends the user hunting for a fault."""
+    import refrain.scrobble as scrobble
+
+    def _boom(self):
+        raise scrobble.LastfmError("Last.fm error 33: Pro Required", code=scrobble.ERR_PRO_REQUIRED)
+
+    monkeypatch.setattr(scrobble.LastfmClient, "validate_session", _boom, raising=True)
+    with caplog.at_level(logging.WARNING):
+        result = check_lastfm(FakeLastfmCfg())
+    assert result.state == PRO_REQUIRED
+    assert not result.needs_attention
+    assert "Pro" in caplog.text
+    assert "Scrobbling still works" in caplog.text
 
 
 def test_lastfm_network_failure_is_not_reported_as_invalid(monkeypatch):

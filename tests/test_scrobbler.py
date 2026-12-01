@@ -621,3 +621,49 @@ def test_a_song_without_a_length_is_logged_instead_of_silently_skipped(tmp_path,
         "Not scrobbled: Art — Teaser (shorter than 30 seconds)",
     ]
     sc.shutdown()
+
+
+# Last.fm Pro requirement (since 1 December 2026)
+
+
+def test_a_pro_required_answer_stops_further_length_lookups(tmp_path, caplog):
+    """Last.fm answers track.getInfo only for Pro keys now. Asking again every
+    song would spend a request per play to be told the same thing."""
+    from refrain.scrobble import ERR_PRO_REQUIRED
+
+    sc, _ = _scrobbler(tmp_path)
+    assert sc.looks_up_lengths
+
+    class _NoPro:
+        def track_duration_ms(self, artist, track):
+            raise LastfmError("Last.fm error 33: Pro Required", code=ERR_PRO_REQUIRED)
+
+    answers: list[int | None] = []
+    with caplog.at_level(logging.WARNING):
+        sc._do_check_length(_NoPro(), "Mara Keel", "Glass Tides", answers.append)
+
+    assert answers == [None]
+    assert not sc.looks_up_lengths
+    assert "Pro" in caplog.text
+    # Said once, not once per song.
+    caplog.clear()
+    with caplog.at_level(logging.WARNING):
+        sc._do_check_length(_NoPro(), "Mara Keel", "Neon Harbor", answers.append)
+    assert caplog.text == ""
+
+
+def test_other_credentials_may_have_pro(tmp_path):
+    """The latch belongs to the key that was refused, not to the installation."""
+    from refrain.scrobble import ERR_PRO_REQUIRED
+
+    sc, _ = _scrobbler(tmp_path)
+
+    class _NoPro:
+        def track_duration_ms(self, artist, track):
+            raise LastfmError("Last.fm error 33: Pro Required", code=ERR_PRO_REQUIRED)
+
+    sc._do_check_length(_NoPro(), "Mara Keel", "Glass Tides", lambda _ms: None)
+    assert not sc.looks_up_lengths
+
+    sc.reconfigure(_cfg(api_key="OTHER", session_key="OTHER"))
+    assert sc.looks_up_lengths

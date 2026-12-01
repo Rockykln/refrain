@@ -18,6 +18,7 @@ OK = "ok"
 DISABLED = "disabled"  # not configured — not a problem
 UNREACHABLE = "unreachable"  # network/client down — probably temporary
 INVALID = "invalid"  # credentials rejected — the user must act
+PRO_REQUIRED = "pro_required"  # key works for scrobbling, but not for queries
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,19 @@ def check_lastfm(cfg) -> CheckResult:
                 e,
             )
             return CheckResult(INVALID, str(e))
+        if e.pro_required:
+            # Since 1 December 2026 Last.fm answers only scrobbling and auth
+            # without Pro, so the session cannot be confirmed either way.
+            # Saying "unreachable" would send the user looking for a fault
+            # that is not theirs.
+            log.warning(
+                "%s Last.fm: cannot be checked — this API key needs Last.fm Pro "
+                "for user.getInfo. Scrobbling still works; song lengths now come "
+                "from the catalogue alone (%s)",
+                MARKER,
+                e,
+            )
+            return CheckResult(PRO_REQUIRED, str(e))
         log.info("%s Last.fm: could not verify right now (%s)", MARKER, e)
         return CheckResult(UNREACHABLE, str(e))
     except Exception as e:  # pragma: no cover - defensive

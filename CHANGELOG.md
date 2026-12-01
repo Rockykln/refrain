@@ -44,6 +44,22 @@ lists every version and why.
 
 ### Fixed
 
+- **Last.fm needs Pro for song lengths now.** Since 1 December 2026
+  Last.fm answers only scrobbling and signing in unless the owner of the
+  API key has a Pro subscription. Scrobbling therefore carries on
+  untouched, but the second source for a song's length is gone. Refrain
+  recognises the refusal: it stops asking for lengths until the
+  credentials change, and the check at startup now says what is actually
+  the matter instead of reporting Last.fm as unreachable.
+- **The record grooves stayed inside the icon.** Qt's SVG renderer
+  ignores a clip path on a group, so the faint rings also showed in the
+  transparent margin around the rounded square — in the window switcher,
+  behind the placeholder cover and on the notification icon. The mask is
+  cut to the icon's own shape now.
+- **The icon in the application menu follows an update.** It was copied
+  once by `--install-desktop` and never touched again, so the menu, the
+  dash and the window switcher kept the drawing of that day. Refrain
+  replaces the copy at start when it differs from the one it ships.
 - **The Refrain icon on the Discord card is the current one again.**
   It had been pinned to the drawing from v0.2.1, whose own rounded
   corners left dark gaps inside Discord's. The card now gets a drawing
