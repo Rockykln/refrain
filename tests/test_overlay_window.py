@@ -259,6 +259,23 @@ def test_a_bluetooth_song_shows_its_place_but_cannot_be_moved(window):
     assert window.bar.isEnabled(), "and the browser takes one again"
 
 
+def test_without_a_length_the_bar_lines_up_with_the_text_above_it(window, app):
+    """Emptied clocks would keep their width and leave the bar indented."""
+    window.set_track(_track(duration_ms=0))
+    window.show()
+    window.grab()  # only a real layout gives the widgets their own geometry
+    assert not window.elapsed.isVisibleTo(window)
+    assert not window.length.isVisibleTo(window)
+    bar_x = window.bar.mapTo(window, QPoint(0, 0)).x()
+    assert bar_x == window.title.mapTo(window, QPoint(0, 0)).x()
+    assert window.bar.width() == window.title.width()
+
+    window.set_progress(74000, 214000)
+    window.grab()
+    assert window.elapsed.isVisibleTo(window)
+    assert window.bar.width() < window.title.width(), "the clocks take their room back"
+
+
 def test_a_read_out_bar_shows_no_grip_to_grab(window):
     """A grip on a switched-off bar can only ever drag the window."""
     window.set_track(_track(source="bluetooth", duration_ms=200000, position_ms=60000))

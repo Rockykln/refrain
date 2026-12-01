@@ -484,8 +484,11 @@ class OverlayWindow(QWidget):
         if duration:
             self._set_clocks(position, duration)
         else:
+            # Emptying them is not enough: a label keeps its width and spacing.
             self.elapsed.setText("")
             self.length.setText("")
+            self.elapsed.setVisible(False)
+            self.length.setVisible(False)
         self._apply_icons()
         for button in (self.previous_btn, self.play_btn, self.next_btn):
             button.setEnabled(track.has_track)
@@ -528,6 +531,8 @@ class OverlayWindow(QWidget):
             else ""
         )
         self.length.setText(_mmss(duration_ms))
+        self.elapsed.setVisible(True)
+        self.length.setVisible(True)
 
     def set_cover(self, url: str, local_path: str = "") -> None:
         """The cover the fetcher just announced, kept until the next one."""
