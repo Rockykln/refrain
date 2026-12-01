@@ -709,6 +709,25 @@ def test_a_seek_reaches_the_source_with_its_position(rig):
     assert "seek_to" in player.src.controls
 
 
+def test_a_seek_is_never_handed_to_another_player(rig):
+    """A position belongs to one song: Bluetooth cannot seek, and that is that."""
+    worker, player, clock = rig(behavior={"cover_art": False})
+    player.play()
+    player.tick()
+    player.pause()
+    bt = Player(worker, clock, source="bluetooth")
+    bt.play(title="Undertow")
+    bt.tick()
+    assert worker._active_source == "bluetooth"
+    # The real BluetoothSource has no seek_to at all; the fake stands in
+    # for every source that cannot take a position.
+    bt.src.seek_to = None
+    before = list(player.src.seeks)
+    worker.control_seek(42_000)
+    assert bt.src.seeks == [], "Bluetooth cannot seek"
+    assert player.src.seeks == before, "and the browser's song was left where it was"
+
+
 def test_a_skipped_song_teaches_no_length(rig):
     worker, player, _ = rig(behavior={"cover_art": False})
     for _ in range(2):

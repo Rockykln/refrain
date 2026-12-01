@@ -772,13 +772,14 @@ class DaemonWorker(QObject):
     @Slot(int)
     def control_seek(self, position_ms: int) -> None:
         # A source that cannot seek has no such method, and _control
-        # reads that as "did not take it" like any other refusal.
-        self._control("seek_to", position_ms)
+        # reads that as "did not take it" like any other refusal — but
+        # here that must not fall through to another player.
+        self._control("seek_to", position_ms, active_only=True)
 
     def _queue_control(self, slot: str) -> None:
         QMetaObject.invokeMethod(self, slot, Qt.ConnectionType.QueuedConnection)
 
-    def _control(self, action: str, *args: object) -> None:
+    def _control(self, action: str, *args: object, active_only: bool = False) -> None:
         active = self._active_source
         log.debug("control %s → active=%s", action, active)
 
@@ -804,6 +805,10 @@ class DaemonWorker(QObject):
             and _try(self._bluetooth, "bluetooth")
         ):
             dispatched = True
+        elif active_only:
+            # A position belongs to one song: handing it to whichever
+            # other player answers would move the wrong one.
+            log.debug("control %s: the active source did not take it", action)
         elif self._config.sources.mpris_enabled and _try(self._mpris, "mpris"):
             self._active_source = "mpris"
             dispatched = True

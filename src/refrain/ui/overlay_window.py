@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QLayout,
     QSlider,
     QStyle,
+    QStyleOptionSlider,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -46,7 +47,7 @@ _EDGE = 1
 # The window is larger than the panel by this much on every side: the
 # shadow is painted there, and a frameless window gets none from a
 # decoration.
-_SHADOW = 10
+_SHADOW = 12
 
 
 def _mmss(ms: int) -> str:
@@ -86,13 +87,14 @@ def rounded_cover(source: QPixmap, px: int = _COVER_PX, radius: int = _COVER_RAD
 class _SeekBar(QSlider):
     """A progress bar you can click, whose grip only shows while in use."""
 
-    clickedAt = Signal(int)
-
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(Qt.Orientation.Horizontal, parent)
         self.setRange(0, 0)
         self.setFixedHeight(12)
         self.setPageStep(5000)
+        # The wheel and the arrow keys would move the bar without ever
+        # asking the player, and the next tick would snap it back.
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._grip = False
         self._restyle()
 
@@ -133,20 +135,49 @@ class _SeekBar(QSlider):
             self._set_grip(False)
         super().leaveEvent(event)
 
+    def _value_at(self, x: float) -> int:
+        """Where the grip would sit: Qt keeps it inside the groove, so
+        reading the width alone drifts by half a grip."""
+        option = QStyleOptionSlider()
+        self.initStyleOption(option)
+        handle = self.style().subControlRect(
+            QStyle.ComplexControl.CC_Slider, option, QStyle.SubControl.SC_SliderHandle, self
+        )
+        span = max(1, self.width() - handle.width())
+        return QStyle.sliderValueFromPosition(
+            0, self.maximum(), round(x - handle.width() / 2), span
+        )
+
+    def wheelEvent(self, event) -> None:
+        event.ignore()
+
     def mousePressEvent(self, event: QMouseEvent) -> None:
         # A slider pages towards the click by default, which on a song
-        # means "a bit later" rather than "here".
+        # means "a bit later" rather than "here". Taking it in hand also
+        # makes the press the start of a drag.
         if event.button() == Qt.MouseButton.LeftButton and self.maximum() > 0:
             self._set_grip(True)
-            span = max(1, self.width())
-            where = round(self.maximum() * event.position().x() / span)
-            self.setValue(max(0, min(self.maximum(), where)))
-            self.clickedAt.emit(self.value())
+            self.setSliderDown(True)
+            self.setValue(self._value_at(event.position().x()))
             event.accept()
             return
         super().mousePressEvent(event)
 
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        if self.isSliderDown() and self.maximum() > 0:
+            self.setValue(self._value_at(event.position().x()))
+            event.accept()
+            return
+        super().mouseMoveEvent(event)
+
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        if self.isSliderDown() and event.button() == Qt.MouseButton.LeftButton:
+            self.setValue(self._value_at(event.position().x()))
+            self.setSliderDown(False)  # this is what sends sliderReleased
+            if not self.underMouse():
+                self._set_grip(False)
+            event.accept()
+            return
         super().mouseReleaseEvent(event)
         if not self.underMouse():
             self._set_grip(False)
@@ -214,6 +245,8 @@ class OverlayWindow(QWidget):
         self._cover_file = ""
         self._cover_dpr = 0.0
         self._estimated = False
+        self._seekable = False
+        self._cover_given = False
 
         self.cover = QLabel()
         self.cover.setFixedSize(_COVER_PX, _COVER_PX)
@@ -231,13 +264,13 @@ class OverlayWindow(QWidget):
         self.artist.setObjectName("overlayArtist")
         self.artist.setStyleSheet("color: palette(placeholder-text);")
         self.elapsed = QLabel()
-        self.remaining = QLabel()
-        for clock in (self.elapsed, self.remaining):
+        self.length = QLabel()
+        for clock in (self.elapsed, self.length):
             clock.setObjectName("overlayClock")
             clock.setStyleSheet("color: palette(placeholder-text);")
-        for label in (self.artist, self.elapsed, self.remaining):
+        for label in (self.artist, self.elapsed, self.length):
             label.setFont(quiet)
-        for label in (self.title, self.artist, self.elapsed, self.remaining):
+        for label in (self.title, self.artist, self.elapsed, self.length):
             label.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
 
         self.previous_btn = QToolButton()
@@ -259,7 +292,6 @@ class OverlayWindow(QWidget):
             button.setFixedSize(_BUTTON_PX, _BUTTON_PX)
 
         self.bar = _SeekBar()
-        self.bar.clickedAt.connect(self.seekRequested.emit)
         self.bar.sliderReleased.connect(lambda: self.seekRequested.emit(self.bar.value()))
 
         timeline = QHBoxLayout()
@@ -267,7 +299,7 @@ class OverlayWindow(QWidget):
         timeline.setSpacing(6)
         timeline.addWidget(self.elapsed)
         timeline.addWidget(self.bar, 1)
-        timeline.addWidget(self.remaining)
+        timeline.addWidget(self.length)
 
         text = QVBoxLayout()
         text.setContentsMargins(0, 0, 0, 0)
@@ -342,6 +374,10 @@ class OverlayWindow(QWidget):
         self._fade.setEndValue(0.0)
         self._fade.start()
 
+    def is_going_away(self) -> bool:
+        """Still on screen, but on its way out: the fade is running."""
+        return self._going_away
+
     def showEvent(self, event) -> None:
         super().showEvent(event)
         self._show_cover()
@@ -389,23 +425,26 @@ class OverlayWindow(QWidget):
         self.artist.setText(track.artist)
         self.artist.setVisible(bool(track.artist))
         if cover is not None:
+            # Remembered, or the next redraw finds no URL and clears it.
             self._cover_source = ""
             self._cover_file = ""
             self._cover_url = ""
             self._cover_dpr = 0.0
+            self._cover_given = not cover.isNull()
             self.cover.setPixmap(rounded_cover(cover))
-            self.cover.setVisible(not cover.isNull())
+            self.cover.setVisible(self._cover_given)
         else:
             # Not "no cover": the fetcher announces one only when it
             # changes, and two songs off one album share theirs. The
             # window keeps what it was given until a new announcement.
             self._show_cover()
 
-        # Without a length there is nothing to seek within, so the bar
-        # has no range and the click handler leaves it alone.
+        # No length, nothing to seek within. Bluetooth cannot take a
+        # position at all, so there the bar is a read-out.
         duration = max(0, track.duration_ms)
         position = max(0, min(duration, track.position_ms)) if duration else 0
-        self.bar.setEnabled(bool(duration))
+        self._seekable = bool(duration) and track.source != "bluetooth"
+        self.bar.setEnabled(self._seekable)
         self.bar.setRange(0, duration)
         if not self.bar.isSliderDown():
             self.bar.setValue(position)
@@ -413,7 +452,7 @@ class OverlayWindow(QWidget):
             self._set_clocks(position, duration)
         else:
             self.elapsed.setText("")
-            self.remaining.setText("")
+            self.length.setText("")
         self._apply_icons()
         for button in (self.previous_btn, self.play_btn, self.next_btn):
             button.setEnabled(track.has_track)
@@ -423,10 +462,12 @@ class OverlayWindow(QWidget):
         if duration_ms <= 0 or position_ms < 0:
             return
         self._track = replace(self._track, position_ms=position_ms, duration_ms=duration_ms)
+        # A length the track lacked still makes the bar usable.
+        self._seekable = self._track.source != "bluetooth"
         if not self.bar.isSliderDown():
             self.bar.setRange(0, duration_ms)
             self.bar.setValue(min(position_ms, duration_ms))
-            self.bar.setEnabled(True)
+            self.bar.setEnabled(self._seekable)
             self._set_clocks(min(position_ms, duration_ms), duration_ms)
 
     def set_progress_estimated(self, estimated: bool) -> None:
@@ -441,10 +482,11 @@ class OverlayWindow(QWidget):
             if self._estimated
             else ""
         )
-        self.remaining.setText(_mmss(duration_ms))
+        self.length.setText(_mmss(duration_ms))
 
     def set_cover(self, url: str, local_path: str = "") -> None:
         """The cover the fetcher just announced, kept until the next one."""
+        self._cover_given = False
         self._cover_source = url
         self._cover_file = local_path
         self._show_cover()
@@ -463,6 +505,8 @@ class OverlayWindow(QWidget):
 
     def _show_cover(self) -> None:
         """Draw the remembered cover, cache first, the fetcher's file second."""
+        if self._cover_given:
+            return
         url = self._cover_source
         dpr = self._cover_dpr_now()
         if url and url == self._cover_url and dpr == self._cover_dpr:

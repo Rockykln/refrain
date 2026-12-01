@@ -18,6 +18,7 @@ from PySide6.QtGui import (  # noqa: E402
     QMouseEvent,
     QPixmap,
     QPointingDevice,
+    QWheelEvent,
 )
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
@@ -168,6 +169,17 @@ def _shown_window(window, app) -> None:
     app.processEvents()
 
 
+def test_the_window_says_while_it_is_on_its_way_out(window, app):
+    """Mid-fade it is still mapped, and whoever asks has to be able to tell."""
+    window.fade_in()
+    app.processEvents()
+    assert window.is_going_away() is False
+    window.fade_out()
+    assert window.is_going_away() is (window._animation_ms() > 0)
+    _wait_for_fade(app, window)
+    assert window.is_going_away() is False
+
+
 def test_a_name_too_long_for_the_panel_scrolls_past_instead_of_widening_it(window, app):
     _shown_window(window, app)
     window.set_track(_track(title=_LONG_TITLE))
@@ -236,18 +248,39 @@ def test_a_cover_is_shown_rounded_and_an_empty_one_hides_the_label(window):
     assert not window.cover.isVisibleTo(window)
 
 
+def test_a_bluetooth_song_shows_its_place_but_cannot_be_moved(window):
+    """BlueZ has no way to take a position, so the bar is a read-out there."""
+    window.set_track(_track(source="bluetooth", duration_ms=200000, position_ms=60000))
+    assert window.bar.value() == 60000
+    assert not window.bar.isEnabled(), "a click that does nothing is worse than no click"
+    window.set_progress(70000, 200000)
+    assert not window.bar.isEnabled()
+    window.set_track(_track(duration_ms=200000, position_ms=60000))
+    assert window.bar.isEnabled(), "and the browser takes one again"
+
+
+def test_the_click_lands_where_the_grip_is_painted(bar, app):
+    """Qt keeps the grip inside the groove; reading the width alone drifts by half of it."""
+    _shown_bar(bar, app)
+    bar._set_grip(True)
+    bar.ensurePolished()
+    assert bar._value_at(0) == 0
+    assert bar._value_at(bar.width()) == bar.maximum()
+    assert bar._value_at(bar.width() / 2) == pytest.approx(bar.maximum() / 2, abs=2000)
+
+
 def test_a_song_without_a_length_leaves_the_timeline_empty_and_disabled(window):
     window.set_track(_track(duration_ms=0, position_ms=5000))
     assert not window.bar.isEnabled()
     assert window.elapsed.text() == ""
-    assert window.remaining.text() == ""
+    assert window.length.text() == ""
 
 
 def test_the_timeline_shows_position_and_length(window):
     window.set_track(_track(duration_ms=200000, position_ms=74000))
     assert window.bar.isEnabled()
     assert window.elapsed.text() == "1:14"
-    assert window.remaining.text() == "3:20"
+    assert window.length.text() == "3:20"
     assert window.bar.maximum() == 200000
     assert window.bar.value() == 74000
 
@@ -269,20 +302,63 @@ def test_a_position_that_is_dragged_is_not_pulled_back_by_a_new_track(window):
         window.bar.setSliderDown(False)
 
 
+def _heard(bar) -> list[int]:
+    out: list[int] = []
+    bar.sliderReleased.connect(lambda: out.append(bar.value()))
+    return out
+
+
 def test_a_click_in_the_middle_of_the_bar_seeks_to_about_half(bar, app):
     _shown_bar(bar, app)
-    heard: list[int] = []
-    bar.clickedAt.connect(heard.append)
+    heard = _heard(bar)
     QTest.mouseClick(bar, Qt.MouseButton.LeftButton, pos=QPoint(bar.width() // 2, 6))
     assert len(heard) == 1
     assert heard[0] == pytest.approx(100000, abs=2000)
     assert bar.value() == heard[0]
 
 
+def test_the_bar_can_be_dragged_and_asks_once_it_is_let_go(bar, app):
+    """Pressing takes the bar over; what follows is a drag, not a second click."""
+    _shown_bar(bar, app)
+    heard = _heard(bar)
+    QTest.mousePress(bar, Qt.MouseButton.LeftButton, pos=QPoint(bar.width() // 4, 6))
+    assert bar.isSliderDown(), "the bar is in hand while the button is down"
+    assert heard == [], "nothing is asked of the player mid-drag"
+    QTest.mouseMove(bar, QPoint(bar.width() - 10, 6))
+    app.processEvents()
+    assert bar.value() > 150000, "the bar follows the pointer"
+    QTest.mouseRelease(bar, Qt.MouseButton.LeftButton, pos=QPoint(bar.width() - 10, 6))
+    assert len(heard) == 1 and heard[0] == bar.value()
+    assert not bar.isSliderDown()
+
+
+def test_the_pointer_passing_over_the_bar_moves_nothing(bar, app):
+    _shown_bar(bar, app)
+    bar.setValue(50000)
+    QTest.mouseMove(bar, QPoint(bar.width() - 5, 6))
+    app.processEvents()
+    bar.mouseMoveEvent(_mouse_event(QEvent.Type.MouseMove, bar.width() - 5, 6))
+    assert bar.value() == 50000
+
+
+def test_the_players_clock_leaves_a_bar_in_hand_alone(window, app):
+    """A tick mid-drag would drag the grip back out from under the pointer."""
+    window.set_track(_track(duration_ms=200000, position_ms=0))
+    window.show()
+    app.processEvents()
+    QTest.mousePress(window.bar, Qt.MouseButton.LeftButton, pos=QPoint(window.bar.width() - 5, 6))
+    held = window.bar.value()
+    assert held > 150000, "the press moved it"
+    window.set_progress(1000, 200000)
+    assert window.bar.value() == held
+    QTest.mouseRelease(window.bar, Qt.MouseButton.LeftButton, pos=QPoint(window.bar.width() - 5, 6))
+    window.set_progress(1000, 200000)
+    assert window.bar.value() == 1000, "and takes over again once it is let go"
+
+
 def test_a_click_beyond_the_ends_stays_within_the_range(bar, app):
     _shown_bar(bar, app)
-    heard: list[int] = []
-    bar.clickedAt.connect(heard.append)
+    heard = _heard(bar)
     QTest.mouseClick(bar, Qt.MouseButton.LeftButton, pos=QPoint(-50, 6))
     QTest.mouseClick(bar, Qt.MouseButton.LeftButton, pos=QPoint(bar.width() + 50, 6))
     assert heard == [0, 200000]
@@ -290,16 +366,14 @@ def test_a_click_beyond_the_ends_stays_within_the_range(bar, app):
 
 def test_a_click_on_a_bar_without_a_range_sends_nothing(bar, app):
     _shown_bar(bar, app, maximum=0)
-    heard: list[int] = []
-    bar.clickedAt.connect(heard.append)
+    heard = _heard(bar)
     QTest.mouseClick(bar, Qt.MouseButton.LeftButton, pos=QPoint(bar.width() // 2, 6))
     assert heard == []
 
 
 def test_only_the_left_button_seeks(bar, app):
     _shown_bar(bar, app)
-    heard: list[int] = []
-    bar.clickedAt.connect(heard.append)
+    heard = _heard(bar)
     QTest.mouseClick(bar, Qt.MouseButton.RightButton, pos=QPoint(bar.width() // 2, 6))
     assert heard == []
 
@@ -485,7 +559,7 @@ def test_the_players_clock_moves_the_bar(window):
     assert window.bar.maximum() == 200000
     assert window.bar.value() == 74000
     assert window.elapsed.text() == "1:14"
-    assert window.remaining.text() == "3:20"
+    assert window.length.text() == "3:20"
 
 
 def test_the_players_clock_is_held_at_the_length(window):
@@ -625,7 +699,14 @@ def test_a_song_without_a_cover_clears_the_one_before(window, tmp_path, monkeypa
 def test_the_cover_is_decoded_for_the_screen_not_for_the_hidden_window(window, monkeypatch):
     """A window the compositor has not mapped yet reports 1.0 whatever the screen does."""
     monkeypatch.setattr(type(window), "devicePixelRatioF", lambda _self: 1.0)
-    assert window._cover_dpr_now() == window.screen().devicePixelRatio()
+    monkeypatch.setattr(type(window.screen()), "devicePixelRatio", lambda _self: 2.0)
+    assert window._cover_dpr_now() == 2.0
+
+
+def test_without_a_screen_the_window_is_all_there_is_to_go_on(window, monkeypatch):
+    monkeypatch.setattr(type(window), "screen", lambda _self: None)
+    monkeypatch.setattr(type(window), "devicePixelRatioF", lambda _self: 1.5)
+    assert window._cover_dpr_now() == 1.5
 
 
 def test_a_cover_is_read_at_the_size_that_ratio_asks_for(window, tmp_path, monkeypatch):
@@ -694,3 +775,34 @@ def test_coming_and_going_is_told(window):
     window.show()
     window.hide()
     assert seen == [True, False]
+
+
+def test_a_cover_handed_over_directly_survives_the_window_opening(window, app):
+    """The render script hands one in; a redraw must not wipe it."""
+    pixmap = QPixmap(80, 80)
+    pixmap.fill(QColor("#336699"))
+    window.set_track(_track(), pixmap)
+    window.show()
+    app.processEvents()
+    assert window.cover.isVisibleTo(window)
+    assert not window.cover.pixmap().isNull()
+
+
+def test_the_wheel_does_not_move_the_bar(bar, app):
+    """It would move the song's mark without ever asking the player."""
+    _shown_bar(bar, app)
+    bar.setValue(50000)
+    bar.wheelEvent(
+        QWheelEvent(
+            QPointF(10, 6),
+            QPointF(10, 6),
+            QPoint(0, 0),
+            QPoint(0, 120),
+            Qt.MouseButton.NoButton,
+            Qt.KeyboardModifier.NoModifier,
+            Qt.ScrollPhase.NoScrollPhase,
+            False,
+        )
+    )
+    assert bar.value() == 50000
+    assert bar.focusPolicy() == Qt.FocusPolicy.NoFocus, "and the arrow keys never reach it"
