@@ -13,19 +13,19 @@ lists every version and why.
 
 - **An overlay window with the controls.** The button next to Previous,
   Play and Next in the Status window switches to a small frameless
-  window that holds the cover, the song, a seek bar with both times and
-  the same controls. The Refrain windows step aside while it is up, and
-  its right-hand button brings them back. Desktops can bind a key to it:
-  `ToggleOverlay` on `io.github.Rockykln.Refrain` shows it and hides it
-  again. Notifications stay quiet while it is on screen, as they already
-  do for the Status window. Keeping it above other windows and on every
-  virtual desktop is the desktop's to grant — on Plasma, *Settings →
-  Advanced → Overlay* writes that window rule for you, and
-  [docs/interface.md](docs/interface.md) shows the manual way. The same
-  rule keeps the spot you drag it to: Wayland gives a window no way to
-  place itself, so the compositor is asked to remember it. The panel has
-  one size and no handles, and a song title too long for it scrolls past
-  twice, the way the Status window does it.
+  window that holds the cover, the song, a seek bar with the elapsed and
+  total time, and the same controls. The Refrain windows step aside
+  while it is up, and its right-hand button brings them back. Desktops
+  can bind a key to it: `ToggleOverlay` on `io.github.Rockykln.Refrain`
+  shows it and hides it again. Notifications stay quiet while it is on
+  screen, as they already do for the Status window. Keeping it above
+  other windows and on every virtual desktop is the desktop's to grant —
+  on Plasma, *Settings → Advanced → Overlay* writes that window rule for
+  you, and [docs/interface.md](docs/interface.md) shows the manual way.
+  The same rule keeps the spot you drag it to: Wayland gives a window no
+  way to place itself, so the compositor is asked to remember it. The
+  panel has one size and no handles, and a song title too long for it
+  scrolls past twice, the way the Status window does it.
 - **The tray menu switches to the overlay too.** The entry under Next
   says where the click leads and turns into *Back to the Status window*
   while the overlay is up.
