@@ -259,6 +259,48 @@ def test_a_bluetooth_song_shows_its_place_but_cannot_be_moved(window):
     assert window.bar.isEnabled(), "and the browser takes one again"
 
 
+def test_a_read_out_bar_shows_no_grip_to_grab(window):
+    """A grip on a switched-off bar can only ever drag the window."""
+    window.set_track(_track(source="bluetooth", duration_ms=200000, position_ms=60000))
+    _enter(window.bar)
+    assert "width: 0px" in window.bar.styleSheet()
+    window.set_track(_track(duration_ms=200000, position_ms=60000))
+    _enter(window.bar)
+    assert "width: 10px" in window.bar.styleSheet(), "and a bar that seeks offers one again"
+
+
+@pytest.mark.parametrize(
+    "track_fields",
+    [
+        {"source": "bluetooth", "duration_ms": 200000},
+        {"duration_ms": 0},
+    ],
+    ids=["bluetooth", "no length"],
+)
+def test_a_switched_off_control_is_no_window_handle(window, app, track_fields):
+    """Qt gives it no press of its own, so the press would reach the window."""
+    moves = []
+
+    class _Handle:
+        @staticmethod
+        def startSystemMove() -> None:
+            moves.append(1)
+
+    window.windowHandle = _Handle
+    window.set_track(_track(position_ms=60000, **track_fields))
+    window.resize(420, 150)
+    window.show()
+    app.processEvents()
+    assert not window.bar.isEnabled()
+
+    on_bar = window.bar.mapTo(window, window.bar.rect().center())
+    window.mousePressEvent(_mouse_event(QEvent.Type.MouseButtonPress, on_bar.x(), on_bar.y()))
+    assert moves == [], "grabbing the bar must not move the window"
+
+    window.mousePressEvent(_mouse_event(QEvent.Type.MouseButtonPress, 2, 2))
+    assert moves == [1], "while the background still carries the window"
+
+
 def test_the_click_lands_where_the_grip_is_painted(bar, app):
     """Qt keeps the grip inside the groove; reading the width alone drifts by half of it."""
     _shown_bar(bar, app)

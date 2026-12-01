@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PySide6.QtCore import (
     QEasingCurve,
+    QPoint,
     QPropertyAnimation,
     QRectF,
     QSize,
@@ -143,7 +144,9 @@ class _SeekBar(QSlider):
             self._restyle()
 
     def enterEvent(self, event) -> None:
-        self._set_grip(True)
+        # Qt hands a switched-off widget the hover, but not the press.
+        if self.isEnabled():
+            self._set_grip(True)
         super().enterEvent(event)
 
     def leaveEvent(self, event) -> None:
@@ -425,6 +428,14 @@ class OverlayWindow(QWidget):
 
     # the surface is the handle
 
+    def _over_a_control(self, point: QPoint) -> bool:
+        """A switched-off control gets no press of its own, so grabbing one
+        would reach this window and drag it."""
+        return any(
+            widget.isVisibleTo(self) and widget.rect().contains(widget.mapFrom(self, point))
+            for widget in (self.bar, *self.controls)
+        )
+
     def mousePressEvent(self, event: QMouseEvent) -> None:
         """Drag the window by its background.
 
@@ -433,7 +444,8 @@ class OverlayWindow(QWidget):
         """
         handle = self.windowHandle()
         if event.button() == Qt.MouseButton.LeftButton and handle is not None:
-            handle.startSystemMove()
+            if not self._over_a_control(event.position().toPoint()):
+                handle.startSystemMove()
             event.accept()
             return
         super().mousePressEvent(event)
