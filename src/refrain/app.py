@@ -1051,9 +1051,16 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
             # read as "put it away" twice.
             _show_overlay()
 
+    def _tray_overlay_clicked() -> None:
+        """The menu entry says where it leads, so it has to lead there."""
+        if overlay.isVisible() and not overlay.is_going_away():
+            _show_status()
+        else:
+            _show_overlay()
+
     status_window.overlayRequested.connect(_show_overlay)
     overlay.closeRequested.connect(_show_status)
-    tray.overlayRequested.connect(_toggle_overlay)
+    tray.overlayRequested.connect(_tray_overlay_clicked)
     overlay.visibilityChanged.connect(tray.set_overlay_shown)
 
     # A second start asks this one, over the bus name it holds, to come

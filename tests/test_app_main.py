@@ -1579,14 +1579,18 @@ def test_a_key_binding_can_show_the_overlay_and_put_it_away(h):
     assert h.status.called("show") == [()], "the shortcut is about the overlay alone"
 
 
-def test_the_tray_switches_to_the_overlay_and_shows_whether_it_is_up(h):
+def test_the_tray_switches_to_the_overlay_and_back_to_the_status_window(h):
+    """The entry says "Back to the Status window", so it has to bring it back."""
     h.run()
+    h.settings.show()
     h.tray.overlayRequested.emit()
     assert h.overlay.called("fade_in") == [()]
     assert h.tray.called("set_overlay_shown")[-1] == (True,)
     h.tray.overlayRequested.emit()
     assert h.overlay.called("fade_out") == [()]
     assert h.tray.called("set_overlay_shown")[-1] == (False,)
+    assert h.status.called("show")[-1] == ()
+    assert h.settings.called("show")[-1] == (), "and what it sent away comes back too"
 
 
 def test_the_overlay_follows_the_song_like_the_other_windows(h):
