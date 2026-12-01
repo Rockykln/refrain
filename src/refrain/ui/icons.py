@@ -30,6 +30,7 @@ _FALLBACKS: dict[str, tuple[str, ...]] = {
     "network-connect": ("network-transmit-receive", "network-idle"),
     "internet-web-browser": ("web-browser",),
     "applications-development": ("applications-engineering", "system-run"),
+    "window-minimize-pip": ("view-restore", "window-restore"),
 }
 
 # Last resort for names with no widely available standard equivalent.

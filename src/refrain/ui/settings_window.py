@@ -51,7 +51,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from refrain import __version__, dev_metrics
+from refrain import __version__, dev_metrics, kwin_rule
 from refrain.config import HISTORY_LIMIT_CHOICES, HISTORY_LIMIT_MAX, Config
 from refrain.discord_app import (
     FOUND,
@@ -1416,6 +1416,24 @@ class SettingsWindow(QDialog):
         v.addWidget(log_group)
         _align_labels(pf, lf, lgf)
 
+        # Overlay group — Plasma only: nowhere else is there a rule to write.
+        self.overlay_group, of = _new_group(self.tr("Overlay"))
+        self.overlay_rule_btn = QPushButton(self.tr("Set up the window rule"))
+        self.overlay_rule_btn.clicked.connect(self._on_overlay_rule_clicked)
+        of.addRow(_row_with_buttons(self.overlay_rule_btn))
+        self.overlay_rule_hint = _hint(
+            self.tr(
+                "On Wayland a window cannot keep itself above the others. This adds a "
+                "Plasma window rule that holds the overlay on top and shows it on every "
+                "virtual desktop."
+            )
+        )
+        of.addRow(self.overlay_rule_hint)
+        self.overlay_group.setVisible(kwin_rule.is_plasma())
+        if kwin_rule.is_installed():
+            self._overlay_rule_is_set()
+        v.addWidget(self.overlay_group)
+
         # Maintenance group
         maint_group, mf = _new_group(self.tr("Maintenance"))
         restart_btn = QPushButton(self.tr("Restart Refrain"))
@@ -1454,6 +1472,18 @@ class SettingsWindow(QDialog):
 
         v.addStretch(1)
         return w
+
+    def _overlay_rule_is_set(self) -> None:
+        self.overlay_rule_btn.setEnabled(False)
+        self.overlay_rule_btn.setText(self.tr("The window rule is set up"))
+
+    def _on_overlay_rule_clicked(self) -> None:
+        if kwin_rule.install():
+            self._overlay_rule_is_set()
+            return
+        self.overlay_rule_hint.setText(
+            self.tr("The window rule could not be written. The live log says why.")
+        )
 
     def _on_version_clicked(self) -> None:
         now = time.monotonic()

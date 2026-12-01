@@ -100,6 +100,11 @@ def autostart_path() -> Path:
     return _xdg("XDG_CONFIG_HOME", ".config") / "autostart" / "refrain.desktop"
 
 
+def kwin_rules_path() -> Path:
+    """Plasma's window rules — not Refrain's file, only one Refrain adds to."""
+    return _xdg("XDG_CONFIG_HOME", ".config") / "kwinrulesrc"
+
+
 def desktop_entry() -> str:
     """Basename of the .desktop file this copy was installed with."""
     return os.environ.get("FLATPAK_ID") or "refrain"

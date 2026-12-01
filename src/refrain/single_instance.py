@@ -91,24 +91,35 @@ def activate_running(bus) -> bool:
 
 
 class _Activator(dbus.service.Object):
-    def __init__(self, bus, on_activate) -> None:
+    def __init__(self, bus, on_activate, on_toggle_overlay=None) -> None:
         self._on_activate = on_activate
+        self._on_toggle_overlay = on_toggle_overlay
         super().__init__(bus, OBJECT_PATH)
 
     @dbus.service.method(INTERFACE, in_signature="", out_signature="")
     def Activate(self) -> None:
         self._on_activate()
 
+    @dbus.service.method(INTERFACE, in_signature="", out_signature="")
+    def ToggleOverlay(self) -> None:
+        """Bring the overlay up, or put it away again.
 
-def listen_for_activation(bus, on_activate) -> object | None:
-    """Export ``Activate`` on ``bus``; keep the result referenced.
+        Refrain claims no key combination of its own: on Wayland those
+        belong to the desktop, which can call this instead.
+        """
+        if self._on_toggle_overlay is not None:
+            self._on_toggle_overlay()
 
-    ``on_activate`` runs on the thread that dispatches the bus — the GUI
+
+def listen_for_activation(bus, on_activate, on_toggle_overlay=None) -> object | None:
+    """Export ``Activate`` and ``ToggleOverlay`` on ``bus``; keep the result referenced.
+
+    The callbacks run on the thread that dispatches the bus — the GUI
     thread once Qt's GLib loop drives it. Without a main loop on the bus
     nothing can be exported, and a second start falls back to a message.
     """
     try:
-        return _Activator(bus, on_activate)
+        return _Activator(bus, on_activate, on_toggle_overlay)
     except Exception as e:
         log.info("Second starts cannot bring up the window: %s", e)
         return None

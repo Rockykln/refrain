@@ -460,6 +460,7 @@ class StatusWindow(QDialog):
     playPauseRequested = Signal()
     nextRequested = Signal()
     previousRequested = Signal()
+    overlayRequested = Signal()
 
     def __init__(self, locale: QLocale | None = None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -560,6 +561,13 @@ class StatusWindow(QDialog):
             button.setFixedSize(30, 28)
             controls.addWidget(button)
         controls.addStretch(1)
+        self.overlay_btn = QToolButton()
+        self.overlay_btn.setToolTip(self.tr("Switch to a small window with just the controls"))
+        self.overlay_btn.setAutoRaise(True)
+        self.overlay_btn.setIconSize(QSize(20, 20))
+        self.overlay_btn.setFixedSize(30, 28)
+        self.overlay_btn.clicked.connect(self.overlayRequested.emit)
+        controls.addWidget(self.overlay_btn)
         layout.addLayout(controls)
 
         layout.addWidget(_separator())
@@ -717,6 +725,7 @@ class StatusWindow(QDialog):
         self.previous_btn.setIcon(icons.themed_icon("media-skip-backward"))
         self.next_btn.setIcon(icons.themed_icon("media-skip-forward"))
         self.settings_btn.setIcon(icons.themed_icon("configure"))
+        self.overlay_btn.setIcon(icons.themed_icon("window-minimize-pip"))
 
     def _apply_github_icon(self) -> None:
         from refrain.ui.settings_window import themed_svg_icon

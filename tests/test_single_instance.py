@@ -107,6 +107,20 @@ def test_activate_runs_the_callback(monkeypatch):
     assert shown == [True]
 
 
+def test_toggle_overlay_runs_its_own_callback(monkeypatch):
+    monkeypatch.setattr(si.dbus.service.Object, "__init__", lambda self, conn, path: None)
+    toggled = []
+    activator = si.listen_for_activation("bus", lambda: None, lambda: toggled.append(True))
+    activator.ToggleOverlay()
+    assert toggled == [True]
+
+
+def test_toggling_the_overlay_without_a_callback_is_no_error(monkeypatch):
+    """An older caller only asked for Activate."""
+    monkeypatch.setattr(si.dbus.service.Object, "__init__", lambda self, conn, path: None)
+    si.listen_for_activation("bus", lambda: None).ToggleOverlay()
+
+
 def test_a_bus_without_a_main_loop_only_costs_the_second_start_its_window(monkeypatch, caplog):
     def refuse(self, conn, path):
         raise RuntimeError("To make asynchronous calls, receive signals or export objects...")

@@ -550,3 +550,21 @@ def test_a_palette_change_refetches_the_menu_icons_once(app, tray, monkeypatch):
             w.close()
             w.deleteLater()
         app.processEvents()
+
+
+def test_the_menu_entry_says_which_way_the_click_goes(tray):
+    assert tray._overlay_action.text() == "Switch to the overlay"
+    assert tray._overlay_icon() == "window-minimize-pip"
+    tray.set_overlay_shown(True)
+    assert tray._overlay_action.text() == "Back to the Status window"
+    assert tray._overlay_icon() == "view-fullscreen"
+    tray.set_overlay_shown(False)
+    assert tray._overlay_action.text() == "Switch to the overlay"
+    assert tray._overlay_icon() == "window-minimize-pip"
+
+
+def test_the_overlay_entry_asks_for_the_switch(tray):
+    asked = []
+    tray.overlayRequested.connect(lambda: asked.append(True))
+    tray._overlay_action.trigger()
+    assert asked == [True]

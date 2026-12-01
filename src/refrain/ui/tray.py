@@ -92,6 +92,7 @@ class TrayIcon(QObject):
     updateRequested = Signal()
     logRequested = Signal()
     historyRequested = Signal()
+    overlayRequested = Signal()
     developerRequested = Signal()
     sharingToggled = Signal(bool)  # True = pause sharing
 
@@ -170,6 +171,12 @@ class TrayIcon(QObject):
         self._play_pause_action.triggered.connect(self._request_play_pause)
         self._next_action = QAction(self.tr("Next"))
         self._next_action.triggered.connect(self.nextRequested.emit)
+        # One entry, both ways: it says where the click leads, and
+        # follows the overlay whoever put it up — Status window,
+        # shortcut or this menu.
+        self._overlay_action = QAction(self.tr("Switch to the overlay"))
+        self._overlay_action.triggered.connect(self.overlayRequested.emit)
+        self._overlay_shown = False
 
         menu = QMenu()
         menu.addAction(self._title_action)
@@ -180,6 +187,7 @@ class TrayIcon(QObject):
         menu.addAction(self._previous_action)
         menu.addAction(self._play_pause_action)
         menu.addAction(self._next_action)
+        menu.addAction(self._overlay_action)
         menu.addSeparator()
         # Hidden by default — only shown when an update has been detected.
         # Blue up-arrow icon (KDE Breeze accent) instead of a plain
@@ -267,6 +275,7 @@ class TrayIcon(QObject):
             (self._developer_action, "applications-development"),
             (self._previous_action, "media-skip-backward"),
             (self._next_action, "media-skip-forward"),
+            (self._overlay_action, self._overlay_icon()),
             (self._history_action, "document-open-recent"),
             (self._settings_action, "configure"),
             (self._more_menu.menuAction(), "tools-report-bug"),
@@ -400,6 +409,16 @@ class TrayIcon(QObject):
 
     def set_developer_mode(self, on: bool) -> None:
         self._developer_action.setVisible(on)
+
+    def _overlay_icon(self) -> str:
+        return "view-fullscreen" if self._overlay_shown else "window-minimize-pip"
+
+    def set_overlay_shown(self, shown: bool) -> None:
+        self._overlay_shown = shown
+        self._overlay_action.setText(
+            self.tr("Back to the Status window") if shown else self.tr("Switch to the overlay")
+        )
+        self._overlay_action.setIcon(icons.themed_icon(self._overlay_icon()))
 
     def set_history_enabled(self, enabled: bool) -> None:
         self._history_action.setVisible(enabled)

@@ -460,3 +460,48 @@ def test_the_quiet_buttons_react_to_the_mouse_like_the_github_mark(win):
     legal = next(b for b in win.findChildren(QToolButton) if b.text() == "Legal")
     assert legal.autoRaise()
     assert win._github_btn.autoRaise()
+
+
+# The Plasma window rule the overlay needs
+
+
+@pytest.mark.parametrize(("desktop", "offered"), [("KDE", True), ("GNOME", False)])
+def test_the_window_rule_is_offered_on_plasma_only(monkeypatch, boxes, desktop, offered):
+    """Nowhere else is there a rule to write, so the group would only confuse."""
+    QApplication.instance() or QApplication(sys.argv)
+    monkeypatch.setenv("XDG_CURRENT_DESKTOP", desktop)
+    monkeypatch.setattr(sw.SettingsWindow, "_lookup_application_name", lambda self: None)
+    window = sw.SettingsWindow(Config())
+    try:
+        assert window.overlay_group.isHidden() is not offered
+    finally:
+        window._mark_clean()
+        window.close()
+        window.deleteLater()
+
+
+def test_setting_up_the_rule_says_so_and_cannot_be_done_twice(monkeypatch, win):
+    asked = []
+    monkeypatch.setattr(sw.kwin_rule, "install", lambda: asked.append(1) or True)
+    win.overlay_rule_btn.click()
+    assert asked == [1]
+    assert win.overlay_rule_btn.isEnabled() is False
+    assert "set up" in win.overlay_rule_btn.text()
+
+
+def test_a_rule_that_cannot_be_written_says_where_to_look(monkeypatch, win):
+    monkeypatch.setattr(sw.kwin_rule, "install", lambda: False)
+    win.overlay_rule_btn.click()
+    assert win.overlay_rule_btn.isEnabled() is True
+    assert "live log" in win.overlay_rule_hint.text()
+
+
+def test_a_rule_that_is_already_there_is_not_offered_again(monkeypatch):
+    monkeypatch.setattr(sw.kwin_rule, "is_installed", lambda: True)
+    window = sw.SettingsWindow(Config())
+    try:
+        assert window.overlay_rule_btn.isEnabled() is False
+    finally:
+        window._mark_clean()
+        window.close()
+        window.deleteLater()

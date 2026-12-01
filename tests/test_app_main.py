@@ -119,6 +119,7 @@ class FakeTray(_Recorder):
     logRequested = Signal()
     historyRequested = Signal()
     developerRequested = Signal()
+    overlayRequested = Signal()
 
     def __init__(self, icon="white"):
         super().__init__()
@@ -151,11 +152,55 @@ class FakeTray(_Recorder):
     def set_history_enabled(self, on):
         self._rec("set_history_enabled", on)
 
+    def set_overlay_shown(self, shown):
+        self._rec("set_overlay_shown", shown)
+
     def set_developer_mode(self, on):
         self._rec("set_developer_mode", on)
 
     def set_update_available(self, on, version):
         self._rec("set_update_available", on, version)
+
+
+class FakeOverlay(_Window):
+    playPauseRequested = Signal()
+    nextRequested = Signal()
+    previousRequested = Signal()
+    seekRequested = Signal(int)
+    closeRequested = Signal()
+    visibilityChanged = Signal(bool)
+
+    def __init__(self):
+        super().__init__()
+        self.visible = False
+
+    def fade_in(self):
+        self.visible = True
+        self._rec("fade_in")
+        self.visibilityChanged.emit(True)
+
+    def fade_out(self):
+        self.visible = False
+        self._rec("fade_out")
+        self.visibilityChanged.emit(False)
+
+    def isVisible(self):
+        return self.visible
+
+    def set_track(self, t):
+        self._rec("set_track", t)
+
+    def set_playback(self, s):
+        self._rec("set_playback", s)
+
+    def set_progress(self, position_ms, duration_ms):
+        self._rec("set_progress", position_ms, duration_ms)
+
+    def set_progress_estimated(self, on):
+        self._rec("set_progress_estimated", on)
+
+    def set_cover(self, url):
+        self._rec("set_cover", url)
 
 
 class FakeWorker(_Recorder):
@@ -181,6 +226,9 @@ class FakeWorker(_Recorder):
 
     def control_previous(self):
         self._rec("previous")
+
+    def control_seek(self, position_ms):
+        self._rec("seek", position_ms)
 
     def update_config(self, c):
         self._rec("update_config", c)
@@ -244,6 +292,7 @@ class FakeStatus(_Window):
     historyRequested = Signal()
     updateRequested = Signal()
     sharingToggled = Signal(bool)
+    overlayRequested = Signal()
 
     def __init__(self):
         super().__init__()
@@ -427,6 +476,7 @@ class Harness:
         mp.setattr(app, "HistoryWindow", lambda loc, size: self._keep("history", FakeHistory()))
         mp.setattr(app, "WelcomeDialog", lambda: self._keep("welcome", FakeWelcome()))
         mp.setattr(app, "StatusWindow", lambda locale: self._keep("status", FakeStatus()))
+        mp.setattr(app, "OverlayWindow", lambda: self._keep("overlay", FakeOverlay()))
         mp.setattr(app, "listen_for_activation", self._listen)
 
         class Updater(app.UpdateOrchestrator):
@@ -455,8 +505,9 @@ class Harness:
         setattr(self, name, obj)
         return obj
 
-    def _listen(self, bus, on_activate):
+    def _listen(self, bus, on_activate, on_toggle_overlay=None):
         self.activation = (bus, on_activate)
+        self.toggle_overlay = on_toggle_overlay
         return "activator"
 
     def _acquire(self, **kwargs):
@@ -896,8 +947,8 @@ def test_app_name_is_refreshed_off_the_ui_thread(h, monkeypatch):
     seen = []
     done = threading.Event()
 
-    def _refresh(config):
-        seen.append((config, threading.current_thread().name))
+    def _refresh(config, force=False):
+        seen.append((config, threading.current_thread().name, force))
         done.set()
         raise RuntimeError("offline")
 
@@ -908,7 +959,24 @@ def test_app_name_is_refreshed_off_the_ui_thread(h, monkeypatch):
     assert timer.timeout.slots == [h.shot(3000)]
     h.shot(3000)()
     assert done.wait(5)
-    assert seen == [(h.config, "refrain-appname")]
+    assert seen == [(h.config, "refrain-appname", False)]
+
+
+def test_apply_looks_the_application_up_again(h, monkeypatch):
+    """A new icon for the same ID changes nothing Refrain could notice by itself."""
+    seen = []
+    done = threading.Event()
+
+    def _refresh(config, force=False):
+        seen.append(force)
+        done.set()
+        return ""
+
+    monkeypatch.setattr(app, "refresh_application", _refresh)
+    h.run()
+    h.settings.applied.emit(h.config)
+    assert done.wait(5)
+    assert seen == [True]
 
 
 def _restart(h):
@@ -1413,3 +1481,94 @@ def test_a_desktop_without_the_portal_bindings_starts_anyway(h, monkeypatch, cap
     with caplog.at_level(logging.DEBUG, logger="refrain.app"):
         assert h.run() == 0
     assert "Not following the desktop colour scheme" in caplog.text
+
+
+def test_the_overlay_takes_the_place_of_the_windows(h):
+    h.run()
+    h.status.overlayRequested.emit()
+    assert h.overlay.called("fade_in") == [()]
+    assert h.overlay.called("raise_") == [()]
+    for window in (h.status, h.settings, h.history, h.log_window):
+        assert window.called("hide") == [()], "no Refrain window stays behind the overlay"
+
+
+def test_closing_the_overlay_brings_the_status_window_back(h):
+    h.run()
+    h.status.overlayRequested.emit()
+    h.overlay.closeRequested.emit()
+    assert h.overlay.called("fade_out") == [()]
+    assert h.status.called("show") == [(), ()]
+    assert h.status.called("activateWindow") == [(), ()]
+
+
+def test_anything_that_opens_the_status_window_puts_the_overlay_away(h):
+    """Both at once would be two windows for one song."""
+    h.run()
+    h.status.overlayRequested.emit()
+    h.tray.statusRequested.emit()
+    assert h.overlay.called("fade_out") == [()]
+
+
+def test_the_overlay_silences_the_notifications_like_the_status_window(h):
+    h.run()
+    worker = h.daemon.worker
+    h.status.overlayRequested.emit()
+    # The Status window going away must not unmute what the overlay mutes.
+    h.status.visibilityChanged.emit(False)
+    assert worker.called("set_notifications_muted")[-1] == (True,)
+    # Back on the Status window it stays muted for the same reason;
+    # only with both away do notifications come back.
+    h.overlay.closeRequested.emit()
+    assert worker.called("set_notifications_muted")[-1] == (True,)
+    h.status.visible = False
+    h.status.visibilityChanged.emit(False)
+    assert worker.called("set_notifications_muted")[-1] == (False,)
+
+
+def test_the_overlay_controls_reach_the_player(h):
+    h.run()
+    worker = h.daemon.worker
+    h.overlay.playPauseRequested.emit()
+    h.overlay.nextRequested.emit()
+    h.overlay.previousRequested.emit()
+    h.overlay.seekRequested.emit(42_000)
+    assert worker.called("play_pause") == [()]
+    assert worker.called("next") == [()]
+    assert worker.called("previous") == [()]
+    assert worker.called("seek") == [(42_000,)]
+
+
+def test_a_key_binding_can_show_the_overlay_and_put_it_away(h):
+    """Refrain claims no combination itself; the desktop calls ToggleOverlay."""
+    h.run()
+    h.toggle_overlay()
+    assert h.overlay.called("fade_in") == [()]
+    assert h.status.called("hide") == [()]
+    h.toggle_overlay()
+    assert h.overlay.called("fade_out") == [()]
+    assert h.status.called("show") == [()], "the shortcut is about the overlay alone"
+
+
+def test_the_tray_switches_to_the_overlay_and_shows_whether_it_is_up(h):
+    h.run()
+    h.tray.overlayRequested.emit()
+    assert h.overlay.called("fade_in") == [()]
+    assert h.tray.called("set_overlay_shown")[-1] == (True,)
+    h.tray.overlayRequested.emit()
+    assert h.overlay.called("fade_out") == [()]
+    assert h.tray.called("set_overlay_shown")[-1] == (False,)
+
+
+def test_the_overlay_follows_the_song_like_the_other_windows(h):
+    h.run()
+    worker = h.daemon.worker
+    worker.trackChanged.emit("track")
+    worker.statusChanged.emit("playing")
+    worker.progressTick.emit(1000, 2000)
+    worker.progressEstimated.emit(True)
+    worker.coverChanged.emit("https://example.invalid/cover.jpg")
+    assert h.overlay.called("set_track") == [("track",)]
+    assert h.overlay.called("set_playback") == [("playing",)]
+    assert h.overlay.called("set_progress") == [(1000, 2000)]
+    assert h.overlay.called("set_progress_estimated") == [(True,)]
+    assert h.overlay.called("set_cover") == [("https://example.invalid/cover.jpg",)]

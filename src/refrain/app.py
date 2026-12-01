@@ -31,7 +31,7 @@ from PySide6.QtCore import (
     qInstallMessageHandler,
 )
 from PySide6.QtGui import QDesktopServices, QIcon
-from PySide6.QtWidgets import QApplication, QMessageBox, QSystemTrayIcon
+from PySide6.QtWidgets import QApplication, QMessageBox, QSystemTrayIcon, QWidget
 
 from refrain import __version__, desktop_notice, dev_metrics, qt_libraries
 from refrain.autostart import disable as autostart_disable
@@ -60,6 +60,7 @@ from refrain.ui import status_window as status_window_mod
 from refrain.ui.cursors import install_global_interactive_cursors
 from refrain.ui.history_window import HistoryWindow
 from refrain.ui.log_window import LogWindow
+from refrain.ui.overlay_window import OverlayWindow
 from refrain.ui.settings_window import SettingsWindow
 from refrain.ui.status_window import StatusWindow
 from refrain.ui.tray import TrayIcon
@@ -998,18 +999,52 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     status_window.playPauseRequested.connect(daemon.worker.control_play_pause)
     status_window.nextRequested.connect(daemon.worker.control_next)
     status_window.previousRequested.connect(daemon.worker.control_previous)
+
+    overlay = OverlayWindow()
+    daemon.worker.trackChanged.connect(overlay.set_track)
+    daemon.worker.statusChanged.connect(overlay.set_playback)
+    daemon.worker.progressTick.connect(overlay.set_progress)
+    daemon.worker.progressEstimated.connect(overlay.set_progress_estimated)
+    daemon.worker.coverChanged.connect(overlay.set_cover)
+    overlay.playPauseRequested.connect(daemon.worker.control_play_pause)
+    overlay.nextRequested.connect(daemon.worker.control_next)
+    overlay.previousRequested.connect(daemon.worker.control_previous)
+    overlay.seekRequested.connect(daemon.worker.control_seek)
     daemon.worker.discordStateChanged.connect(services.set_discord)
     daemon.worker.lastfmStateChanged.connect(services.set_lastfm)
     services.changed.connect(tray.set_service_status)
     services.changed.connect(status_window.set_status)
 
     def _show_status() -> None:
+        # The overlay stands in for the windows, so anything that brings
+        # a window back puts it away.
+        if overlay.isVisible():
+            overlay.fade_out()
         status_window.show()
         status_window.raise_()
         status_window.activateWindow()
 
-    # A second start asks this one, over the bus name it holds, to come forward.
-    _pin(app, activator=listen_for_activation(bus_lock, _show_status))
+    def _show_overlay() -> None:
+        for window in (status_window, settings, history_window, log_window):
+            window.hide()
+        overlay.fade_in()
+        overlay.raise_()
+
+    def _toggle_overlay() -> None:
+        """What a key binding reaches: the overlay alone, up or away."""
+        if overlay.isVisible():
+            overlay.fade_out()
+        else:
+            _show_overlay()
+
+    status_window.overlayRequested.connect(_show_overlay)
+    overlay.closeRequested.connect(_show_status)
+    tray.overlayRequested.connect(_toggle_overlay)
+    overlay.visibilityChanged.connect(tray.set_overlay_shown)
+
+    # A second start asks this one, over the bus name it holds, to come
+    # forward; the same interface carries the overlay toggle.
+    _pin(app, activator=listen_for_activation(bus_lock, _show_status, _toggle_overlay))
     tray.statusRequested.connect(_show_status)
 
     def _show_settings(page: str = "") -> None:
@@ -1077,15 +1112,18 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     # HTTPS request, and only when the cache has aged out — the refresh
     # decides that itself, so the timer can stay dumb. Off the GUI
     # thread: it is a network call.
-    def _refresh_app_name_blocking() -> None:
+    def _refresh_app_name_blocking(force: bool) -> None:
         # Nothing here is worth taking the app down for: the name is a
         # convenience, and refresh_application already logs.
         with contextlib.suppress(Exception):
-            refresh_application(config)
+            refresh_application(config, force=force)
 
-    def _refresh_app_name() -> None:
+    def _refresh_app_name(force: bool = False) -> None:
         threading.Thread(
-            target=_refresh_app_name_blocking, name="refrain-appname", daemon=True
+            target=_refresh_app_name_blocking,
+            args=(force,),
+            name="refrain-appname",
+            daemon=True,
         ).start()
 
     app_name_timer = QTimer(app)
@@ -1109,7 +1147,9 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     settings.applied.connect(lambda c: tray.set_icon(c.behavior.tray_icon))
     # Ticking the name lookup has to reach the profile before the next
     # four-hourly refresh; the lookup decides for itself whether to ask.
-    settings.applied.connect(lambda _c: _refresh_app_name())
+    # Apply is the moment to look again: the application's icon can
+    # change without anything in Refrain changing with it.
+    settings.applied.connect(lambda _c: _refresh_app_name(force=True))
 
     # Updater wireup — Settings button = manual check (always shows feedback);
     # the auto-check on startup goes through maybe_check_on_startup() which
@@ -1264,8 +1304,13 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
         settings.use_config(new)
         settings.applied.emit(new)
 
-    # A popup over the window that already shows the song helps nobody.
-    status_window.visibilityChanged.connect(daemon.worker.set_notifications_muted)
+    # A popup over a window that already shows the song helps nobody —
+    # and the overlay is one of those windows.
+    def _mute_notifications(shown: bool, other: QWidget) -> None:
+        daemon.worker.set_notifications_muted(shown or other.isVisible())
+
+    status_window.visibilityChanged.connect(lambda shown: _mute_notifications(shown, overlay))
+    overlay.visibilityChanged.connect(lambda shown: _mute_notifications(shown, status_window))
     daemon.worker.coverChanged.connect(status_window.set_cover)
 
     status_window.finished.connect(_hint_tray_once)

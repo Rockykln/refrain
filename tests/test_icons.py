@@ -111,12 +111,13 @@ def test_kde_name_wins_when_the_theme_has_it(app, icon_theme):
         ("edit-clear-history", "edit-clear"),
         ("network-disconnect", "network-offline"),
         ("network-connect", "network-transmit-receive"),
+        ("window-minimize-pip", "view-restore"),
     ],
 )
 def test_falls_back_to_the_standard_name_for_every_kde_only_icon(
     app, icon_theme, kde_name, fallback
 ):
-    """The exact 9 KDE-only names found on Mint/Cinnamon, one by one."""
+    """The KDE-only names, one by one."""
     icon_theme([fallback])
     icon = icons.themed_icon(kde_name)
     assert not icon.isNull()
