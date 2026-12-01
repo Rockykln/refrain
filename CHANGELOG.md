@@ -30,9 +30,12 @@ lists every version and why.
   says where the click leads and turns into *Back to the Status window*
   while the overlay is up.
 - **The seek bar seeks.** Click anywhere on it, or drag it, and the song
-  jumps there. The player it came from is the only one asked: a position
-  belongs to one song, unlike Play or Next. A player that says it cannot
-  seek is not asked at all, and a position past the end lands on the end.
+  jumps there once you let go. The player it came from is the only one
+  asked: a position belongs to one song, unlike Play or Next, so nothing
+  is handed on to whichever other player would answer. A player that
+  says it cannot seek is not asked at all, a position past the end lands
+  on the end, and over Bluetooth — where no player can be given a
+  position — the bar only shows where the song stands.
 
 ### Fixed
 

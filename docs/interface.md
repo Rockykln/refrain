@@ -113,8 +113,9 @@ long for it scrolls past twice and then stands elided, and hovering it
 sends it round once more.
 
 Click anywhere on the seek bar, or drag it, to jump to that point in the
-song. The grip only appears while the pointer is on the bar. A player
-that cannot seek — Bluetooth, for one — shows the bar without it.
+song; the song is asked once, when you let go. The grip only appears
+while the pointer is on the bar. Over Bluetooth there is no way to hand
+a player a position, so there the bar only shows where the song stands.
 
 ### A key of your own
 
@@ -151,8 +152,10 @@ runs; after a logout it starts over.
 
 By hand it is *System Settings → Window Management → Window Rules*: add
 a rule, use *Detect Window Properties*, pick the overlay, then set
-*Keep above other windows* to **Force / Yes**, *Virtual Desktops* to
-**Force / All Desktops** and *Position* to **Remember**.
+*Keep above other windows* to **Apply Initially / Yes**, *Virtual
+Desktops* to **Apply Initially / All Desktops** and *Position* to
+**Remember** — the same three the button writes. Apply Initially rather
+than Force, so you can still push the window around yourself.
 
 Other desktops have no equivalent, so the group is not shown there.
 
