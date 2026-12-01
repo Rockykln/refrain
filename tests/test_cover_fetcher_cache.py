@@ -212,6 +212,18 @@ def test_a_dropped_temp_image_is_downloaded_again_when_needed(fetcher, downloads
     assert downloads == [COVER, COVER]
 
 
+def test_an_image_already_on_its_way_is_not_fetched_twice(fetcher, downloads):
+    """A download already running for an image is not started a second time."""
+    fetcher._image_inflight.add(COVER)
+    fetcher._download_again(COVER)
+    fetcher._executor.submit(lambda: None).result(timeout=2)
+    assert downloads == []
+
+    fetcher._image_inflight.discard(COVER)
+    fetcher._download_again(COVER)
+    assert _wait(lambda: downloads == [COVER]), "and the next call goes out once it is done"
+
+
 def test_a_failed_download_is_not_retried_straight_away(fetcher, downloads, monkeypatch):
     missing = "https://example.org/covers/missing.jpg"
     monkeypatch.setattr(
