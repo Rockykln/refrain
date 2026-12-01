@@ -26,14 +26,23 @@ def squircle(cx, cy, a, n=4.6, steps=720):
     return "M" + " L".join(pts) + " Z"
 
 
+# How far past the bowl the leg reaches, as a share of the bowl's width. The
+# glyph is centred on this, not on the bowl, or it sits to the right.
+_LEG_END = 1.20
+
+
 def r_paths(x0, top, h, bowl_w):
-    """Monoline R: stem, round bowl over the top half, straight leg."""
+    """Monoline R: stem, round bowl over the top half, straight leg.
+
+    The leg starts on the round part of the bowl, not on the flat bar that
+    closes it, and its foot lands past the bowl's right edge.
+    """
     mid = top + h / 2
     rad = (mid - top) / 2
     bx = x0 + bowl_w - rad
     stem = f"M{x0:.1f},{top:.1f} L{x0:.1f},{top + h:.1f}"
     bowl = f"M{x0:.1f},{top:.1f} H{bx:.1f} A{rad:.1f},{rad:.1f} 0 0 1 {bx:.1f},{mid:.1f} H{x0:.1f}"
-    leg = f"M{x0 + bowl_w * 0.52:.1f},{mid:.1f} L{x0 + bowl_w * 0.98:.1f},{top + h:.1f}"
+    leg = f"M{x0 + bowl_w * 0.70:.1f},{mid:.1f} L{x0 + bowl_w * _LEG_END:.1f},{top + h:.1f}"
     return stem, bowl, leg
 
 
@@ -88,7 +97,7 @@ def icon(size=1024, stroke=88, with_grooves=True, full_bleed=False):
     h = size * 0.44
     bowl_w = size * 0.30
     top = c - h / 2
-    x0 = c - (s + bowl_w) / 2 + s * 0.5
+    x0 = c - bowl_w * _LEG_END / 2
     paths = r_paths(x0, top, h, bowl_w)
     drop = "" if full_bleed else ' filter="url(#drop)"'
 
@@ -122,7 +131,8 @@ def icon(size=1024, stroke=88, with_grooves=True, full_bleed=False):
 
 
 def write_png(svg_text, path, px=256):
-    """Rasterise. Discord cannot show an SVG on a presence card."""
+    """Rasterise, for the places that cannot show an SVG: the notification
+    fallback icon and the Discord presence card."""
     from PySide6.QtCore import QByteArray
     from PySide6.QtGui import QColor, QGuiApplication, QImage, QPainter
     from PySide6.QtSvg import QSvgRenderer
@@ -147,7 +157,9 @@ if __name__ == "__main__":
         raise SystemExit
     dest = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(dest, exist_ok=True)
+    full = icon(1024, stroke=88, with_grooves=True)
     with open(os.path.join(dest, "refrain.svg"), "w") as f:
-        f.write(icon(1024, stroke=88, with_grooves=True))
+        f.write(full)
     with open(os.path.join(dest, "refrain-small.svg"), "w") as f:
         f.write(icon(1024, stroke=128, with_grooves=False))
+    write_png(full, os.path.join(dest, "refrain.png"))

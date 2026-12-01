@@ -39,8 +39,8 @@ lists every version and why.
 - **A new icon.** A white monoline R on an orange squircle, with faint
   record grooves behind it. Below 64 px a second drawing takes over,
   with a heavier stroke and no grooves — at that size they only turn to
-  mush. `docs/logo.py` draws both and always produces the
-  same file.
+  mush. `docs/logo.py` draws both, and the raster copy with them,
+  always producing the same files.
 
 ### Fixed
 
