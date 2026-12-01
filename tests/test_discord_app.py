@@ -182,6 +182,19 @@ def test_a_fresh_cache_is_not_re_fetched(cfg, monkeypatch):
     assert refresh_application(cfg) == "Apple Musik"
 
 
+def test_force_asks_even_though_the_cache_is_fresh(cfg, monkeypatch):
+    """The icon can change under the same ID, so Apply has to be able to ask."""
+    cfg.discord.app_name = "Apple Musik"
+    cfg.discord.app_name_for_id = VALID_ID
+    cfg.discord.app_icon_for_id = VALID_ID
+    cfg.discord.app_name_checked_ts = int(time.time())
+    monkeypatch.setattr(
+        https_only.opener(), "open", _respond({"name": "Apple Musik", "icon": "newhash"})
+    )
+    assert refresh_application(cfg, force=True) == "Apple Musik"
+    assert cfg.discord.app_icon == "newhash"
+
+
 def test_a_stale_cache_is_re_fetched(cfg, monkeypatch):
     cfg.discord.app_name = "Old Name"
     cfg.discord.app_name_for_id = VALID_ID

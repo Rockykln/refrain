@@ -137,7 +137,7 @@ def remember_application_name(config, client_id: str, name: str, icon: str | Non
         log.debug("Could not persist the cached application name: %s", e)
 
 
-def refresh_application(config) -> str:
+def refresh_application(config, force: bool = False) -> str:
     """Re-check the cached name and icon if they have aged out. Returns the name.
 
     The whole job in one call, for the startup/periodic refresh: decides
@@ -149,13 +149,18 @@ def refresh_application(config) -> str:
     is no ID to describe, when Privacy is Off (that switch means "do not
     talk to Discord", and an exception for a small request would make it
     mean less), and when the cache is still fresh.
+
+    ``force`` asks anyway. A new icon for the same application changes
+    nothing Refrain can see, so without it a card would carry the old
+    picture until the cache ages out.
     """
     client_id = config.discord.client_id.strip()
     if not client_id or not config.discord.resolve_app_name or config.privacy.mode == "off":
         return ""
     d = config.discord
     if (
-        d.app_name
+        not force
+        and d.app_name
         and d.app_icon_for_id.strip() == client_id
         and cached_name_is_fresh(client_id, d.app_name_for_id, d.app_name_checked_ts, time.time())
     ):
