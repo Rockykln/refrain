@@ -7,6 +7,7 @@ refrain-small.svg  same R with a heavier stroke and no grooves; below 64 px
 The output is deterministic: running this again gives byte-identical files.
 
 python docs/logo.py src/refrain/assets/icons
+python docs/logo.py --card docs/discord-card-icon.png
 """
 
 import math
@@ -78,17 +79,18 @@ def grooves(size, c, out):
     out.append('<g clip-path="url(#clip)"><g mask="url(#sheen)">' + "".join(rings) + "</g></g>")
 
 
-def icon(size=1024, stroke=88, with_grooves=True):
-    margin = size * 0.055  # room for the drop shadow
+def icon(size=1024, stroke=88, with_grooves=True, full_bleed=False):
+    margin = 0 if full_bleed else size * 0.055  # room for the drop shadow
     a = (size - 2 * margin) / 2
     c = size / 2
-    sq = squircle(c, c - size * 0.004, a)
+    sq = f"M0,0 H{size} V{size} H0 Z" if full_bleed else squircle(c, c - size * 0.004, a)
     s = stroke * size / 1024
     h = size * 0.44
     bowl_w = size * 0.30
     top = c - h / 2
     x0 = c - (s + bowl_w) / 2 + s * 0.5
     paths = r_paths(x0, top, h, bowl_w)
+    drop = "" if full_bleed else ' filter="url(#drop)"'
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">',
@@ -106,8 +108,8 @@ def icon(size=1024, stroke=88, with_grooves=True):
         shadow_filter("drop", "#000000", 0.26, size * 0.016, size * 0.012, 10),
         shadow_filter("glyphshadow", "#8A2300", 0.30, size * 0.012, size * 0.010, 20),
         "</defs>",
-        f'<g filter="url(#drop)"><path d="{sq}" fill="url(#bg)"/><path d="{sq}" fill="url(#shine)"/>'
-        f'<path d="{sq}" fill="url(#shade)"/></g>',
+        f'<g{drop}><path d="{sq}" fill="url(#bg)"/>'
+        f'<path d="{sq}" fill="url(#shine)"/><path d="{sq}" fill="url(#shade)"/></g>',
     ]
     if with_grooves:
         grooves(size, c, out)
@@ -119,7 +121,30 @@ def icon(size=1024, stroke=88, with_grooves=True):
     return "\n".join(out) + "\n"
 
 
+def write_png(svg_text, path, px=256):
+    """Rasterise. Discord cannot show an SVG on a presence card."""
+    from PySide6.QtCore import QByteArray
+    from PySide6.QtGui import QColor, QGuiApplication, QImage, QPainter
+    from PySide6.QtSvg import QSvgRenderer
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    # Qt needs an application object alive while it paints.
+    app = QGuiApplication.instance() or QGuiApplication([])
+    image = QImage(px, px, QImage.Format.Format_ARGB32)
+    image.fill(QColor(0, 0, 0, 0))
+    painter = QPainter(image)
+    QSvgRenderer(QByteArray(svg_text.encode())).render(painter)
+    painter.end()
+    written = image.save(path)
+    del app
+    if not written:
+        raise SystemExit(f"could not write {path}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--card"]:
+        write_png(icon(1024, stroke=88, with_grooves=True, full_bleed=True), sys.argv[2])
+        raise SystemExit
     dest = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(dest, exist_ok=True)
     with open(os.path.join(dest, "refrain.svg"), "w") as f:
