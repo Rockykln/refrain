@@ -12,7 +12,7 @@ pytest.importorskip("PySide6")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import Qt  # noqa: E402
-from PySide6.QtGui import QColor, QPalette  # noqa: E402
+from PySide6.QtGui import QColor, QIcon, QPalette  # noqa: E402
 from PySide6.QtWidgets import QApplication, QSystemTrayIcon, QWidget  # noqa: E402
 
 from refrain.service_status import DiscordStatus, LastfmStatus, StatusSnapshot  # noqa: E402
@@ -561,6 +561,24 @@ def test_the_menu_entry_says_which_way_the_click_goes(tray):
     tray.set_overlay_shown(False)
     assert tray._overlay_action.text() == "Switch to the overlay"
     assert tray._overlay_icon() == "window-minimize-pip"
+
+
+def test_the_entry_sits_with_the_player_controls(tray):
+    """Where people look for it: under Next, above the rest of the menu."""
+    actions = tray._menu.actions()
+    assert actions.index(tray._overlay_action) == actions.index(tray._next_action) + 1
+    assert actions[actions.index(tray._overlay_action) + 1].isSeparator()
+
+
+def test_a_theme_change_refetches_the_icon_the_entry_has_now(tray, monkeypatch):
+    """Both glyphs are symbolic, so a light/dark switch asks for them again."""
+    asked: list[str] = []
+    monkeypatch.setattr(tray_mod.icons, "themed_icon", lambda name: asked.append(name) or QIcon())
+    tray.set_overlay_shown(True)
+    asked.clear()
+    tray._apply_menu_icons()
+    assert "view-fullscreen" in asked
+    assert "window-minimize-pip" not in asked
 
 
 def test_the_overlay_entry_asks_for_the_switch(tray):

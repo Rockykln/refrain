@@ -1015,26 +1015,40 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     services.changed.connect(tray.set_service_status)
     services.changed.connect(status_window.set_status)
 
+    # What the overlay sent away comes back with the Status window: a
+    # hidden Settings window is one the user cannot reach again.
+    stepped_aside: list[QWidget] = []
+
     def _show_status() -> None:
         # The overlay stands in for the windows, so anything that brings
         # a window back puts it away.
         if overlay.isVisible():
             overlay.fade_out()
+        for window in stepped_aside:
+            if window is not status_window:
+                window.show()
+                window.raise_()
+        stepped_aside.clear()
         status_window.show()
         status_window.raise_()
         status_window.activateWindow()
 
     def _show_overlay() -> None:
+        stepped_aside.clear()
         for window in (status_window, settings, history_window, log_window):
+            if window.isVisible():
+                stepped_aside.append(window)
             window.hide()
         overlay.fade_in()
         overlay.raise_()
 
     def _toggle_overlay() -> None:
         """What a key binding reaches: the overlay alone, up or away."""
-        if overlay.isVisible():
+        if overlay.isVisible() and not overlay.is_going_away():
             overlay.fade_out()
         else:
+            # Mid-fade it is still on screen, so "visible" alone would
+            # read as "put it away" twice.
             _show_overlay()
 
     status_window.overlayRequested.connect(_show_overlay)
@@ -1043,8 +1057,19 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     overlay.visibilityChanged.connect(tray.set_overlay_shown)
 
     # A second start asks this one, over the bus name it holds, to come
-    # forward; the same interface carries the overlay toggle.
-    _pin(app, activator=listen_for_activation(bus_lock, _show_status, _toggle_overlay))
+    # forward; the same interface carries the overlay toggle. Both hand
+    # the work to the GUI thread: the call can arrive on the glib loop
+    # the MPRIS server runs.
+    def _activate_from_bus() -> None:
+        QTimer.singleShot(0, status_window, _show_status)
+
+    def _toggle_overlay_from_bus() -> None:
+        QTimer.singleShot(0, overlay, _toggle_overlay)
+
+    _pin(
+        app,
+        activator=listen_for_activation(bus_lock, _activate_from_bus, _toggle_overlay_from_bus),
+    )
     tray.statusRequested.connect(_show_status)
 
     def _show_settings(page: str = "") -> None:
@@ -1307,6 +1332,9 @@ def _run(args: argparse.Namespace, crashed_before: bool = False) -> int:
     # A popup over a window that already shows the song helps nobody —
     # and the overlay is one of those windows.
     def _mute_notifications(shown: bool, other: QWidget) -> None:
+        # Asking the other window takes a widget, so this runs on the
+        # GUI thread and tells the worker across the thread line — fine
+        # while that slot only stores a bool.
         daemon.worker.set_notifications_muted(shown or other.isVisible())
 
     status_window.visibilityChanged.connect(lambda shown: _mute_notifications(shown, overlay))

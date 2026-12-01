@@ -40,7 +40,14 @@ class _Recorder(QObject):
 
 
 class _Window(_Recorder):
+    """A window the app can ask whether it is on screen, like the real ones."""
+
+    def __init__(self):
+        super().__init__()
+        self.visible = False
+
     def show(self):
+        self._set_visible(True)
         self._rec("show")
 
     def raise_(self):
@@ -50,7 +57,20 @@ class _Window(_Recorder):
         self._rec("activateWindow")
 
     def hide(self):
+        self._set_visible(False)
         self._rec("hide")
+
+    def isVisible(self):
+        return self.visible
+
+    def _set_visible(self, shown: bool) -> None:
+        """Say so, like the real windows do from show/hideEvent."""
+        if shown == self.visible:
+            return
+        self.visible = shown
+        signal = getattr(self, "visibilityChanged", None)
+        if signal is not None:
+            signal.emit(shown)
 
     def set_developer_mode(self, on):
         self._rec("set_developer_mode", on)
@@ -187,6 +207,9 @@ class FakeOverlay(_Window):
     def isVisible(self):
         return self.visible
 
+    def is_going_away(self):
+        return False
+
     def set_track(self, t):
         self._rec("set_track", t)
 
@@ -199,8 +222,8 @@ class FakeOverlay(_Window):
     def set_progress_estimated(self, on):
         self._rec("set_progress_estimated", on)
 
-    def set_cover(self, url):
-        self._rec("set_cover", url)
+    def set_cover(self, url, local_path=""):
+        self._rec("set_cover", url, local_path)
 
 
 class FakeWorker(_Recorder):
@@ -211,7 +234,7 @@ class FakeWorker(_Recorder):
     discordStateChanged = Signal(str, str)
     lastfmStateChanged = Signal(str, str)
     historyChanged = Signal(object)
-    coverChanged = Signal(str)
+    coverChanged = Signal(str, str)
 
     _rpc = None
 
@@ -294,25 +317,14 @@ class FakeStatus(_Window):
     sharingToggled = Signal(bool)
     overlayRequested = Signal()
 
-    def __init__(self):
-        super().__init__()
-        self.visible = False
-
-    def show(self):
-        self.visible = True
-        self._rec("show")
-
-    def isVisible(self):
-        return self.visible
-
     def set_track(self, t):
         self._rec("set_track", t)
 
     def set_playback(self, s):
         self._rec("set_playback", s)
 
-    def set_cover(self, url):
-        self._rec("set_cover", url)
+    def set_cover(self, url, local_path=""):
+        self._rec("set_cover", url, local_path)
 
     def set_crash_report(self, path):
         self._rec("set_crash_report", path)
@@ -506,8 +518,19 @@ class Harness:
         return obj
 
     def _listen(self, bus, on_activate, on_toggle_overlay=None):
-        self.activation = (bus, on_activate)
-        self.toggle_overlay = on_toggle_overlay
+        # Both hand their work to the GUI thread rather than doing it on
+        # the bus thread, so the test has to run what they queued.
+        def _settled(call):
+            def _run():
+                queued = len(self.shots)
+                call()
+                for _ms, _context, fn in self.shots[queued:]:
+                    fn()
+
+            return _run
+
+        self.activation = (bus, _settled(on_activate))
+        self.toggle_overlay = _settled(on_toggle_overlay) if on_toggle_overlay else None
         return "activator"
 
     def _acquire(self, **kwargs):
@@ -693,7 +716,12 @@ def test_tray_buttons_reach_daemon_settings_and_app(h):
     h.tray.playPauseRequested.emit()
     h.tray.nextRequested.emit()
     h.tray.previousRequested.emit()
-    assert [c[0] for c in h.daemon.worker.calls] == ["play_pause", "next", "previous"]
+    steering = {"play_pause", "next", "previous"}
+    assert [c[0] for c in h.daemon.worker.calls if c[0] in steering] == [
+        "play_pause",
+        "next",
+        "previous",
+    ]
     h.tray.settingsRequested.emit()
     assert [c[0] for c in h.settings.calls[-3:]] == ["show", "raise_", "activateWindow"]
     h.tray.logRequested.emit()
@@ -1080,7 +1108,9 @@ def test_an_activation_from_a_second_start_brings_up_the_status_window(h):
     assert bus is h.lock
     assert h.app._refrain_activator == "activator"
     on_activate()
-    assert [c[0] for c in h.status.calls[-3:]] == ["show", "raise_", "activateWindow"]
+    names = [c[0] for c in h.status.calls]
+    last_show = len(names) - 1 - names[::-1].index("show")
+    assert names[last_show : last_show + 3] == ["show", "raise_", "activateWindow"]
 
 
 def test_tray_click_opens_the_status_window_and_the_menu_keeps_settings(h):
@@ -1566,9 +1596,46 @@ def test_the_overlay_follows_the_song_like_the_other_windows(h):
     worker.statusChanged.emit("playing")
     worker.progressTick.emit(1000, 2000)
     worker.progressEstimated.emit(True)
-    worker.coverChanged.emit("https://example.invalid/cover.jpg")
+    worker.coverChanged.emit("https://example.invalid/cover.jpg", "/tmp/held.jpg")
     assert h.overlay.called("set_track") == [("track",)]
     assert h.overlay.called("set_playback") == [("playing",)]
     assert h.overlay.called("set_progress") == [(1000, 2000)]
     assert h.overlay.called("set_progress_estimated") == [(True,)]
-    assert h.overlay.called("set_cover") == [("https://example.invalid/cover.jpg",)]
+    assert h.overlay.called("set_cover") == [
+        ("https://example.invalid/cover.jpg", "/tmp/held.jpg")
+    ], "the file the fetcher is still holding reaches the overlay too"
+
+
+def test_the_windows_the_overlay_sent_away_come_back_with_it(h):
+    """A hidden Settings window the user cannot reach again is worse than a crowded screen."""
+    h.run()
+    h.settings.show()
+    h.history.show()
+    h.status.overlayRequested.emit()
+    assert h.settings.called("hide") and h.history.called("hide")
+    h.overlay.closeRequested.emit()
+    assert h.settings.called("show")[-1] == ()
+    assert h.history.called("show")[-1] == ()
+    assert h.log_window.called("show") == [], "and one that was closed stays closed"
+
+
+def test_a_second_press_mid_fade_brings_the_overlay_back(h, monkeypatch):
+    """Half faded out it is still on screen, so "visible" must not read as "put it away"."""
+    h.run()
+    h.toggle_overlay()
+    assert h.overlay.called("fade_in") == [()]
+    monkeypatch.setattr(type(h.overlay), "is_going_away", lambda _self: True)
+    h.overlay.visible = True  # mid-fade the window is still mapped
+    h.toggle_overlay()
+    assert h.overlay.called("fade_in") == [(), ()], "it comes back rather than going away twice"
+
+
+def test_a_bus_call_is_handed_to_the_gui_thread(h):
+    """It can arrive on the glib loop the MPRIS server runs; widgets are not its to touch."""
+    h.run()
+    before = len(h.shots)
+    _bus, on_activate = h.activation
+    on_activate()
+    queued = h.shots[before:]
+    assert queued, "the bus thread queued the work rather than doing it"
+    assert all(ms == 0 for ms, _context, _fn in queued)
