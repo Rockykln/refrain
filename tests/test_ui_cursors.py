@@ -46,7 +46,7 @@ def missed(root) -> list[str]:
 
 
 def test_the_hand_follows_the_tabs_not_the_empty_strip(qapp):
-    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtGui import QMouseEvent, QPointingDevice
 
     root = QWidget()
     tabs = QTabWidget()
@@ -66,9 +66,11 @@ def test_the_hand_follows_the_tabs_not_the_empty_strip(qapp):
             QMouseEvent(
                 QEvent.Type.MouseMove,
                 QPointF(point),
+                QPointF(point),
                 Qt.MouseButton.NoButton,
                 Qt.MouseButton.NoButton,
                 Qt.KeyboardModifier.NoModifier,
+                QPointingDevice.primaryPointingDevice(),
             ),
         )
 
@@ -81,7 +83,7 @@ def test_the_hand_follows_the_tabs_not_the_empty_strip(qapp):
 
 
 def test_the_hand_leaves_the_tab_bar_along_with_the_mouse(qapp):
-    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtGui import QMouseEvent, QPointingDevice
 
     root = QWidget()
     tabs = QTabWidget()
@@ -98,9 +100,11 @@ def test_the_hand_leaves_the_tab_bar_along_with_the_mouse(qapp):
         QMouseEvent(
             QEvent.Type.MouseMove,
             QPointF(bar.tabRect(0).center()),
+            QPointF(bar.tabRect(0).center()),
             Qt.MouseButton.NoButton,
             Qt.MouseButton.NoButton,
             Qt.KeyboardModifier.NoModifier,
+            QPointingDevice.primaryPointingDevice(),
         ),
     )
     assert bar.cursor().shape() == Qt.CursorShape.PointingHandCursor
