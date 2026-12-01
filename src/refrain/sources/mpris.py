@@ -435,6 +435,56 @@ class MPRISSource:
     def previous(self) -> bool:
         return self._dispatch_action("Previous", "CanGoPrevious", deprioritise_plasma=True)
 
+    def seek_to(self, position_ms: int) -> bool:
+        """Jump to ``position_ms`` in the song the player is on.
+
+        This one cannot fall back to a second player the way the others
+        do: the position on screen belongs to the player that was read,
+        and MPRIS has a player drop a seek that names another player's
+        track handle. The handle is re-read here rather than carried
+        over, so a seek that arrives after a track change is dropped by
+        the player instead of landing in the wrong song.
+        """
+        name = self._last_player_name
+        if not name:
+            log.debug("MPRIS seek: no player has been read yet")
+            return False
+        try:
+            bus = self._session_bus()
+        except Exception as e:
+            log.debug("MPRIS seek: bus connect failed: %s", e)
+            self._drop_bus()
+            return False
+        try:
+            obj = bus.get_object(name, "/org/mpris/MediaPlayer2", introspect=False)
+            props = dbus.Interface(obj, "org.freedesktop.DBus.Properties")
+            if not bool(props.Get(_PLAYER_IFACE, "CanSeek", timeout=0.5)):
+                log.info("MPRIS seek: %s says it cannot seek", name)
+                return False
+            metadata = props.Get(_PLAYER_IFACE, "Metadata", timeout=0.5)
+            track_id = _safe_str(metadata.get("mpris:trackid", ""))
+            if not track_id:
+                log.info("MPRIS seek: %s names no track to seek in", name)
+                return False
+            # A player silently drops a position past the end, so clamp
+            # it here: the end of the bar means the end of the song, not
+            # a seek that quietly does nothing.
+            length_ms = _safe_ms(metadata.get("mpris:length", 0) or 0, 1000)
+            target_ms = max(0, position_ms)
+            if length_ms:
+                target_ms = min(target_ms, length_ms)
+            target_us = target_ms * 1000
+            player = dbus.Interface(obj, _PLAYER_IFACE)
+            player.SetPosition(dbus.ObjectPath(track_id), dbus.Int64(target_us))
+            log.info("MPRIS seek to %d ms dispatched on %s", target_ms, name)
+            return True
+        except dbus.DBusException as e:
+            log.debug("MPRIS seek on %s failed: %s", name, e)
+            return False
+        except Exception:
+            log.exception("MPRIS seek on %s unexpected error", name)
+            return False
+
     def _dispatch_action(
         self,
         method: str,
@@ -622,6 +672,7 @@ class MPRISSource:
                     # link labelled "Listen on Apple Music".
                     url=url if _looks_apple_music(url) else "",
                     player=identity or desktop_entry,
+                    track_id=_safe_str(metadata.get("mpris:trackid", "")),
                 ),
                 score,
                 "",

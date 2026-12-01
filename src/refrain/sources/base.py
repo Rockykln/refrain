@@ -31,6 +31,12 @@ class TrackInfo:
     # The player repeats this one track (AVRCP "singletrack"). A phone may
     # then count its position on across loops — see resolve_position.
     loop_track: bool = False
+    # The player's own handle for this track (MPRIS `mpris:trackid`).
+    # Seeking has to quote it back, and the player drops a seek that
+    # names a different one. Like `player`, it is not part of
+    # `fingerprint()`: a player that reissues the handle mid-song must
+    # not read as a new track.
+    track_id: str = ""
 
     @classmethod
     def empty(cls) -> TrackInfo:

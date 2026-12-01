@@ -701,6 +701,14 @@ def test_two_whole_plays_teach_the_length_of_a_song_the_catalog_lacks(rig):
     assert rpc().last[1]["end"] - rpc().last[1]["start"] == 150
 
 
+def test_a_seek_reaches_the_source_with_its_position(rig):
+    worker, player, _ = rig(behavior={"cover_art": False})
+    _play_whole(player, TITLE, 150)
+    worker.control_seek(42_000)
+    assert player.src.seeks == [42_000]
+    assert "seek_to" in player.src.controls
+
+
 def test_a_skipped_song_teaches_no_length(rig):
     worker, player, _ = rig(behavior={"cover_art": False})
     for _ in range(2):

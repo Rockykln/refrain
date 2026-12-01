@@ -114,6 +114,7 @@ class FakeSource:
         self.track = TrackInfo.empty()
         self.reads = 0
         self.controls: list[str] = []
+        self.seeks: list[int] = []
         self.accepts = True
         self.hints = None
         self.device = None
@@ -149,6 +150,10 @@ class FakeSource:
 
     def previous(self) -> bool:
         return self._control("previous")
+
+    def seek_to(self, position_ms: int) -> bool:
+        self.seeks.append(position_ms)
+        return self._control("seek_to")
 
 
 class FakeCovers:

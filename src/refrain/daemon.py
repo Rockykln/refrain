@@ -769,10 +769,16 @@ class DaemonWorker(QObject):
     def control_previous(self) -> None:
         self._control("previous")
 
+    @Slot(int)
+    def control_seek(self, position_ms: int) -> None:
+        # A source that cannot seek has no such method, and _control
+        # reads that as "did not take it" like any other refusal.
+        self._control("seek_to", position_ms)
+
     def _queue_control(self, slot: str) -> None:
         QMetaObject.invokeMethod(self, slot, Qt.ConnectionType.QueuedConnection)
 
-    def _control(self, action: str) -> None:
+    def _control(self, action: str, *args: object) -> None:
         active = self._active_source
         log.debug("control %s → active=%s", action, active)
 
@@ -784,7 +790,7 @@ class DaemonWorker(QObject):
             # itself can still TypeError if action ever drifts from
             # the source ABI.
             try:
-                return bool(getattr(src, action)())
+                return bool(getattr(src, action)(*args))
             except Exception as e:
                 log.debug("control %s on %s failed: %s", action, label, e)
                 return False
